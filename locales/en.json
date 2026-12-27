@@ -1,6 +1,6 @@
 {
   "language": "English",
-  "switchLanguage": "Change language",
+  "switchLanguage": "View in Korean",
   "intro": "AI Agent Researcher · Software Engineer",
   "degree": "Ph.D. in Computer Engineering, Korea Aerospace University · View dissertation",
   "nav": "Navigation",
@@ -29,7 +29,7 @@
     "home": "Website",
     "guide": "Maintaining this site",
     "research": "Browse articles, conference papers, posters, and theses by year or filter by publication type. Each record links to the paper or its publication details.",
-    "update": "Edit the project list and publications in {content}. Update the translated text in {locale}. Run {build} with Node.js 18 or later to regenerate the site and the README files. No packages are required.",
+    "update": "Edit the project list and publications in {content}. Update the translated text in {locale}. Run {build} with Node.js 18 or later to regenerate the site and README files in English and Korean. No packages are required.",
     "publish": "Commit the source files and the generated pages together. GitHub Pages publishes the contents of {main}. Only include material intended for public access.",
     "instructions": "Editing guide",
     "legal": "Keep the privacy policy and terms of service at their current URLs. Google Play uses both addresses."

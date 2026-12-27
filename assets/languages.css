@@ -1,22 +1,8 @@
-html:not(:lang(ko)) body{word-break:normal}
-html:is(:lang(ar),:lang(hi),:lang(th)) :is(h1,h2,h3){letter-spacing:normal;line-height:1.38}
-html:lang(ar) .identity h1{line-height:1.1}
-.top{position:relative;gap:12px;flex-wrap:wrap}
-.language{font-size:.9375rem;font-weight:600;line-height:1.45}
-.language summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 11px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line,#ffffff70);white-space:nowrap}
-.language summary::-webkit-details-marker{display:none}
-.language summary:focus-visible{outline:3px solid #ff9a2c;outline-offset:3px}
-.language[open] summary,.language summary:hover{background:var(--tint,#ffffff24)}
-.language[open] summary svg:last-child{transform:rotate(180deg)}
-.languages{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:8px;width:min(100%,360px);max-height:min(64vh,410px);overflow:auto;overscroll-behavior:contain;border-radius:18px;border:1px solid var(--line,#dce3fa);box-shadow:0 12px 40px #080e382b;background:var(--bg,#fff);color:var(--ink,#151c3d)}
-[dir=rtl] .languages{left:0;right:auto}
-.languages a{display:block;border-radius:10px;text-decoration:none;font-weight:500;padding:10px 12px;align-content:center;word-break:normal}
-.languages a[aria-current],.languages a:hover{background:var(--tint,#edf2ff);color:var(--link,#294ed4)}
-.languages a[aria-current]{font-weight:800}
-.languages a:focus-visible{outline-offset:-2px}
+html:lang(en) body{word-break:normal}
+.top{gap:12px;flex-wrap:wrap}
+.language{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line,#ffffff70);font-size:.9375rem;font-weight:600;line-height:1.45;white-space:nowrap;text-decoration:none}
+header .language:hover{background:var(--tint,#ffffff24)}
 @media (max-width:400px){
-  .language{font-size:.875rem}
-  .language summary{padding:5px 9px;gap:5px}
-  .languages a{padding:10px 7px}
+  .language{font-size:.875rem;padding:5px 10px;gap:5px}
 }
 @media print{.language{display:none}}
