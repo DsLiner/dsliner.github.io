@@ -1,57 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Research Briefing · DsLiner</title>
-<meta name="description" content="Explore trending AI papers from Hugging Face. Each daily briefing explains the question, method, results, and limitations.">
-<link rel="canonical" href="https://dsliner.github.io/ai-briefing/">
-<link rel="alternate" hreflang="en" href="https://dsliner.github.io/ai-briefing/">
-<link rel="alternate" hreflang="ko" href="https://dsliner.github.io/ai-briefing/ko/">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=0cd7093c22a7">
-<link rel="preload" href="/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pretendard.css">
-<link rel="stylesheet" href="/ai-briefing/assets/briefing.css?v=66b98977edfe">
-<meta property="og:title" content="AI Research Briefing · DsLiner">
-<meta property="og:description" content="Explore trending AI papers from Hugging Face. Each daily briefing explains the question, method, results, and limitations.">
-<meta property="og:image" content="https://dsliner.github.io/ai-briefing/assets/card-en.webp">
+<meta name="robots" content="noindex">
+<title>AI Research Briefing</title>
+<link rel="canonical" href="https://research-briefing-papers.dsliner.chatgpt.site/?lang=en">
+<noscript><meta http-equiv="refresh" content="0;url=https://research-briefing-papers.dsliner.chatgpt.site/?lang=en"></noscript>
+<script>
+  const url = new URL(document.querySelector('link[rel="canonical"]').href);
+  const params = new URLSearchParams(location.search);
+  const lang = params.get('lang');
+  if (lang === 'en' || lang === 'ko') url.searchParams.set('lang', lang);
+  const id = params.get('paper');
+  if (/^(?:[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?|vllm:[a-z0-9-]+)$/.test(id)) {
+    url.pathname = '/paper/' + encodeURIComponent(id);
+  } else if (['trending', 'saved'].includes(params.get('scope'))) {
+    url.searchParams.set('scope', params.get('scope'));
+    if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(params.get('date'))) url.searchParams.set('date', params.get('date'));
+  }
+  url.hash = location.hash;
+  location.replace(url.href);
+</script>
 </head>
-<body>
-<div class="page briefing">
-  <header>
-    <a class="back" href="/#projects">← All projects</a>
-    <nav aria-label="Language">
-      <a href="/ai-briefing/ko/" lang="ko" hreflang="ko">한국어</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div>
-        <h1 id="title">AI Research Briefing</h1>
-        <p>Explore trending AI papers from Hugging Face. Each daily briefing explains the question, method, results, and limitations.</p>
-        <div class="actions">
-          <a class="primary" href="https://research-briefing-papers.dsliner.chatgpt.site/?lang=en">Open briefing <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/DsLiner/research-briefing-papers">View on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <small>The site may require sign-in. The GitHub archive is public.</small>
-      </div>
-      <img src="/ai-briefing/assets/card-en.webp" width="1536" height="1024" alt="">
-    </section>
-    <section class="sample" aria-labelledby="question">
-      <p class="kicker">Sample briefing · 3DGameAgentBench</p>
-      <h2 id="question">When a coding agent adds a feature, does the old one still work?</h2>
-      <p>The researchers checked whether games still met earlier requirements after each change. Of 53 builds that passed every test for the final request, 25 broke an earlier requirement that still applied.</p>
-      <div class="sources">
-        <a href="https://github.com/DsLiner/research-briefing-papers/blob/main/data/papers/2612.41291.json">Korean briefing (JSON) <span aria-hidden="true">↗</span></a>
-        <a href="https://arxiv.org/abs/2612.41291">Paper on arXiv <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <a href="/">DsLiner</a>
-    <a href="https://github.com/DsLiner/research-briefing-papers/tree/main/data/papers">Browse all papers <span aria-hidden="true">↗</span></a>
-  </footer>
-</div>
-</body>
+<body><a href="https://research-briefing-papers.dsliner.chatgpt.site/?lang=en">AI Research Briefing</a></body>
 </html>

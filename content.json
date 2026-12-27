@@ -22,9 +22,13 @@
         "ko": "AI 브리핑"
       },
       "folder": "ai-briefing",
+      "url": {
+        "en": "https://research-briefing-papers.dsliner.chatgpt.site/?lang=en",
+        "ko": "https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko"
+      },
       "description": {
-        "en": "Explore trending AI papers in Korean, from the methods to the results and limitations.",
-        "ko": "주목받는 AI 논문의 핵심 방법과 실험 결과, 한계를 한국어로 읽어보세요."
+        "en": "Explore the methods, results, and limitations of trending AI papers.",
+        "ko": "주목받는 AI 논문의 핵심 방법과 실험 결과, 한계를 살펴보세요."
       },
       "status": {
         "en": "Updated daily",
