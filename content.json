@@ -1,25 +1,8 @@
 {
-  "intro": {
-    "en": "AI Agent Researcher · Software Engineer",
-    "ko": "AI 에이전트 연구자 · 소프트웨어 엔지니어"
-  },
   "projects": [
     {
-      "name": "DiskFerry",
-      "folder": "diskferry",
-      "description": {
-        "en": "Save files to the NTFS drive you plug into your Android phone.",
-        "ko": "휴대폰에 꽂은 NTFS 외장하드에 파일을 저장하는 안드로이드 앱"
-      },
-      "status": {
-        "en": "Coming to Google Play",
-        "ko": "Google Play 출시 준비 중"
-      }
-    },
-    {
       "name": {
-        "en": "AI Research Briefing",
-        "ko": "AI 브리핑"
+        "message": "briefing"
       },
       "folder": "ai-briefing",
       "url": {
@@ -27,12 +10,20 @@
         "ko": "https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko"
       },
       "description": {
-        "en": "Explore the methods, results, and limitations of trending AI papers.",
-        "ko": "주목받는 AI 논문의 핵심 방법과 실험 결과, 한계를 살펴보세요."
+        "message": "briefingText"
       },
       "status": {
-        "en": "Updated daily",
-        "ko": "매일 업데이트"
+        "message": "briefingStatus"
+      }
+    },
+    {
+      "name": "DiskFerry",
+      "folder": "diskferry",
+      "description": {
+        "message": "diskText"
+      },
+      "status": {
+        "message": "diskStatus"
       }
     }
   ],

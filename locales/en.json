@@ -1,0 +1,75 @@
+{
+  "language": "English",
+  "switchLanguage": "Change language",
+  "intro": "AI Agent Researcher · Software Engineer",
+  "degree": "Ph.D. in Computer Engineering, Korea Aerospace University · View dissertation",
+  "nav": "Navigation",
+  "projects": "Projects",
+  "publications": "Publications",
+  "bio": "I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.",
+  "description": "Public projects and research publications by Hyun-geun Kim (DsLiner).",
+  "back": "Back to top",
+  "filter": "Publication type",
+  "all": "All",
+  "journal": "Journal",
+  "conference": "Conference",
+  "poster": "Poster",
+  "thesis": "Thesis",
+  "credit": "equal contribution",
+  "translation": "English translation",
+  "university": "Korea Aerospace University",
+  "program": "Program",
+  "briefing": "AI Research Briefing",
+  "briefingText": "Explore the methods, results, and limitations of trending AI papers.",
+  "briefingStatus": "Updated daily",
+  "briefingLanguage": "Available in English and Korean",
+  "diskText": "Save files to an NTFS drive connected to your Android phone.",
+  "diskStatus": "Coming to Google Play",
+  "readme": {
+    "home": "Website",
+    "guide": "Maintaining this site",
+    "research": "Browse articles, conference papers, posters, and theses by year or filter by publication type. Each record links to the paper or its publication details.",
+    "update": "Edit the project list and publications in {content}. Update the translated text in {locale}. Run {build} with Node.js 18 or later to regenerate the site and the README files. No packages are required.",
+    "publish": "Commit the source files and the generated pages together. GitHub Pages publishes the contents of {main}. Only include material intended for public access.",
+    "instructions": "Editing guide",
+    "legal": "Keep the privacy policy and terms of service at their current URLs. Google Play uses both addresses."
+  },
+  "disk": {
+    "title": "Save files to NTFS drives from your phone",
+    "description": "Save, move and delete files on NTFS drives from an Android phone or tablet. No root needed. Use Samsung DeX for desktop controls.",
+    "headline": "Your NTFS drive, no longer read-only.",
+    "lead": "If your phone can only read a Windows-formatted NTFS drive, open it with DiskFerry to save, move and delete files. No root needed.",
+    "desktop": "On Samsung DeX, it works like a PC app",
+    "steps": [
+      "Drag files from My Files onto the drive or from the drive into another window.",
+      "Right-click for a menu and use familiar shortcuts like Ctrl+C, Ctrl+V, F2 and Delete.",
+      "Keep working in other windows while files copy."
+    ],
+    "alt": "Three files being dragged onto a folder in DiskFerry on Samsung DeX",
+    "caption": "The actual app with sample files",
+    "transfer": "Between phone and drive",
+    "files": [
+      "Save photos, videos and documents by the folder, including files larger than 4 GB.",
+      "Copy files back to your phone.",
+      "Create folders and rename, move or delete files."
+    ],
+    "safety": "Protecting your files",
+    "safeguards": [
+      "DiskFerry reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.",
+      "If the drive wasn’t safely removed from Windows, DiskFerry opens it in read-only mode and explains why.",
+      "Choose Safely remove to finish saving your files and see when you can unplug the drive."
+    ],
+    "requirements": "What you need",
+    "needs": [
+      "A phone or tablet running Android 8.0 or later with USB host (OTG) support.",
+      "An OTG cable or a DeX hub. For a 2.5-inch hard drive, use a powered hub.",
+      "BitLocker-encrypted drives and hardware RAID are not supported."
+    ],
+    "price": "Free with ads. A single purchase removes all ads.",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "engine": "NTFS engine source code",
+    "other": "Other DsLiner projects",
+    "trademarks": "NTFS and Windows are trademarks of Microsoft Corporation. Samsung DeX is a trademark of Samsung Electronics. Neither company is affiliated with or endorses DiskFerry."
+  }
+}

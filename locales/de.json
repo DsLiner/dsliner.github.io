@@ -1,0 +1,75 @@
+{
+  "language": "Deutsch",
+  "switchLanguage": "Sprache wechseln",
+  "intro": "Forscher für KI-Agenten · Softwareentwickler",
+  "degree": "Promotion in Computer Engineering, Korea Aerospace University · Dissertation ansehen",
+  "nav": "Navigation",
+  "projects": "Projekte",
+  "publications": "Publikationen",
+  "bio": "Ich bin Hyun-geun Kim (DsLiner). Ich erforsche KI-Agenten und entwickle Software für alltägliche Aufgaben.",
+  "description": "Öffentliche Projekte und wissenschaftliche Publikationen von Hyun-geun Kim (DsLiner).",
+  "back": "Nach oben",
+  "filter": "Art der Publikation",
+  "all": "Alle",
+  "journal": "Fachzeitschrift",
+  "conference": "Konferenz",
+  "poster": "Poster",
+  "thesis": "Abschlussarbeiten",
+  "credit": "zu gleichen Teilen beigetragen",
+  "translation": "Englische Übersetzung",
+  "university": "Korea Aerospace University",
+  "program": "Programm",
+  "briefing": "Aktuelle KI-Forschung",
+  "briefingText": "Entdecke die Methoden, Ergebnisse und Grenzen viel diskutierter Arbeiten aus der KI-Forschung.",
+  "briefingStatus": "Täglich aktualisiert",
+  "briefingLanguage": "Auf Englisch und Koreanisch verfügbar",
+  "diskText": "Speichere Dateien auf einem NTFS-Laufwerk, das du an dein Android-Smartphone anschließt.",
+  "diskStatus": "Bald bei Google Play",
+  "readme": {
+    "home": "Website",
+    "guide": "Website pflegen",
+    "research": "Durchsuche Fachartikel, Konferenzbeiträge, Poster und Abschlussarbeiten nach Jahr oder filtere nach Publikationsart. Jeder Eintrag führt zum Text oder zu den bibliografischen Angaben.",
+    "update": "Bearbeite die Projekte und Publikationen in {content} und aktualisiere die Übersetzungen in {locale}. Führe {build} mit Node.js ab Version 18 aus, um die Website und die README-Dateien neu zu erstellen. Zusätzliche Pakete sind nicht erforderlich.",
+    "publish": "Nimm die Quelldateien und die generierten Seiten in denselben Commit auf. GitHub Pages veröffentlicht den Inhalt von {main}. Füge nur Materialien hinzu, die für die Öffentlichkeit bestimmt sind.",
+    "instructions": "Anleitung zur Bearbeitung",
+    "legal": "Behalte die bisherigen URLs der Datenschutzerklärung und der Nutzungsbedingungen bei. Google Play verwendet beide Adressen."
+  },
+  "disk": {
+    "title": "Dateien vom Smartphone auf NTFS-Laufwerken speichern",
+    "description": "Speichere, verschiebe und lösche Dateien auf NTFS-Laufwerken direkt vom Android-Smartphone oder -Tablet aus, ohne Root-Zugriff. Mit Samsung DeX kannst du wie am PC arbeiten.",
+    "headline": "Jetzt kannst du auch auf dein NTFS-Laufwerk schreiben.",
+    "lead": "Dein Smartphone kann ein unter Windows mit NTFS formatiertes Laufwerk nur lesen? Öffne es mit DiskFerry, um Dateien zu speichern, zu verschieben und zu löschen. Du brauchst keinen Root-Zugriff.",
+    "desktop": "Mit Samsung DeX arbeitest du wie am PC",
+    "steps": [
+      "Ziehe Dateien aus der App „Eigene Dateien“ auf das Laufwerk oder vom Laufwerk in ein anderes Fenster.",
+      "Öffne das Menü per Rechtsklick und nutze die gewohnten Tastenkürzel wie Strg+C, Strg+V, F2 und Entf.",
+      "Während die Dateien kopiert werden, kannst du in anderen Fenstern weiterarbeiten."
+    ],
+    "alt": "Drei Dateien werden in DiskFerry unter Samsung DeX auf einen Ordner gezogen",
+    "caption": "Aufnahme der App mit Beispieldateien",
+    "transfer": "Zwischen Smartphone und Laufwerk",
+    "files": [
+      "Speichere ganze Ordner mit Fotos, Videos und Dokumenten. Auch Dateien über 4 GB kannst du übertragen.",
+      "Kopiere Dateien vom Laufwerk zurück auf dein Smartphone.",
+      "Erstelle Ordner und benenne Dateien um, verschiebe oder lösche sie."
+    ],
+    "safety": "So schützt DiskFerry deine Dateien",
+    "safeguards": [
+      "DiskFerry liest und schreibt Dateien mit ntfs-3g, einem seit Jahren unter Linux eingesetzten NTFS-Treiber.",
+      "Wenn das Laufwerk unter Windows nicht sicher entfernt wurde, öffnet DiskFerry es schreibgeschützt und erklärt dir den Grund.",
+      "Wähle „Sicher entfernen“. DiskFerry speichert die letzten Änderungen und zeigt dir an, wann du das Laufwerk abziehen kannst."
+    ],
+    "requirements": "Das brauchst du",
+    "needs": [
+      "Ein Smartphone oder Tablet mit Android 8.0 oder höher und Unterstützung für den USB-Hostmodus (OTG).",
+      "Ein OTG-Kabel oder einen DeX-Hub. Verwende für eine 2,5-Zoll-Festplatte einen Hub mit eigener Stromversorgung.",
+      "Mit BitLocker verschlüsselte Laufwerke und Hardware-RAID werden nicht unterstützt."
+    ],
+    "price": "Kostenlos mit Werbung. Ein einmaliger Kauf entfernt sämtliche Werbung.",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "engine": "Quellcode der NTFS-Engine",
+    "other": "Weitere Projekte von DsLiner",
+    "trademarks": "NTFS und Windows sind Marken der Microsoft Corporation. Samsung DeX ist eine Marke von Samsung Electronics. DiskFerry ist mit keinem der beiden Unternehmen verbunden und wird von ihnen nicht empfohlen."
+  }
+}

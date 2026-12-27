@@ -4,12 +4,16 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .page{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,44px)}
+header{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,44px)}
 header nav{margin-top:clamp(10px,1.6vw,24px)}
 h1{margin:0;font-weight:800;font-size:clamp(2.5rem,7vw,4.25rem);line-height:1.05;letter-spacing:-.03em}
 .identity{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px clamp(12px,1.6vw,18px)}
 .identity a{color:var(--link);font-size:clamp(1rem,2vw,1.25rem);font-weight:600;text-decoration:none}
-html[lang=en] .identity h1{font-size:clamp(1.75rem,5.6vw,4.25rem)}
+html:not([lang=ko]) .identity h1{font-size:clamp(1.75rem,5.6vw,4.25rem)}
+.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(8px,1vw,14px)}
+.identity .degree{display:inline-flex;align-items:center;gap:.25em;padding:.25em .65em;border-radius:2em;background:var(--tint);font-size:clamp(.875rem,1.45vw,1.0625rem);font-weight:700;line-height:1.35}
+.degree span{font-size:.85em}
+.identity .degree:hover{background:var(--link);color:var(--bg);text-decoration:none}
 .lead{margin:10px 0 0;text-wrap:balance;font-size:1.125rem;color:var(--soft)}
 header a,footer a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
@@ -28,7 +32,7 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
 .card .state{display:inline-block;margin-top:18px;padding:.4rem .9rem;border-radius:999px;font-weight:800;font-size:.9375rem}
 @container (min-width:720px){
   .card{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}
-  .card .about{order:-1;align-self:center;padding:0 0 60px 48px}
+  .card .about{order:-1;align-self:center;padding:0 0 60px;padding-inline-start:48px}
   .card h3{font-size:3rem}
 }
 
@@ -66,7 +70,6 @@ footer{margin-top:40px;color:var(--soft);font-size:.9375rem}
 nav,.section-head,.sources{display:flex;align-items:center;gap:clamp(16px,2.3vw,30px)}
 nav{flex-wrap:wrap}
 nav a,.section-head a,footer a,.sources a{font-weight:600;text-decoration:none}
-nav a:last-child{padding-left:clamp(16px,2.3vw,30px);border-left:1px solid var(--line);color:var(--soft)}
 .section-head{justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 h2{margin:0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.025em;line-height:1.25}
 section{scroll-margin-top:28px}
@@ -76,7 +79,7 @@ a:hover:not(.card){color:var(--link);text-decoration:underline}
 .filters{display:flex;gap:6px 10px;flex-wrap:wrap;margin-bottom:16px}
 .filters[hidden],.year[hidden],.entry[hidden]{display:none}
 .filters button{font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;color:var(--soft);background:none;border:0;padding:7px 12px;border-radius:24px}
-.filters button span{font-size:.84em;margin-left:5px;font-variant-numeric:tabular-nums}
+.filters button span{font-size:.84em;margin-inline-start:5px;font-variant-numeric:tabular-nums}
 .filters button[aria-pressed="true"],.filters button:hover{color:var(--link);background:var(--tint)}
 .filters button:focus-visible{outline:3px solid #ff9a2c;outline-offset:2px}
 .year{display:grid;grid-template-columns:clamp(78px,10vw,132px) minmax(0,1fr);border-top:1px solid var(--line)}
@@ -95,8 +98,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
 @media (max-width:700px){
   header{display:block}
   header nav{margin-top:16px}
-  nav{gap:16px;font-size:.9375rem}
-  html[lang=en] .identity h1{font-size:clamp(1.625rem,8.4vw,2.75rem)}
+  nav{gap:8px 14px;font-size:.9375rem}
+  header .language{margin-inline-start:auto}
+  html:not([lang=ko]) .identity h1{font-size:clamp(1.625rem,8.4vw,2.75rem)}
   .lead{font-size:clamp(.875rem,4.25vw,1.0625rem)}
   .year{grid-template-columns:1fr}
   .year h3{padding-top:20px;color:var(--soft);font-size:1.125rem}
@@ -106,7 +110,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
   .sources a{padding:5px 0}
   .filters{gap:5px}
   .filters button{font-size:.875rem;padding:7px 9px}
-  .filters button span{margin-left:3px}
+  .filters button span{margin-inline-start:3px}
 }
 @media (max-width:440px){
   html[lang=ko] .filters{gap:1px;justify-content:space-between}
@@ -116,6 +120,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
   html[lang=en] .filters button{padding:8px 6px}
 }
 @media (max-width:350px){
+  nav{column-gap:10px;font-size:.875rem}
   .filters button{font-size:.81rem}
 }
 @media print{
