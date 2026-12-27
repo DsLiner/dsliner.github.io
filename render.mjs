@@ -127,7 +127,7 @@ ${sections.join('\n')}
   </section>
   </main>
   <footer>
-    <span>${ko ? '문의' : 'Contact'} <a href="mailto:rgdkdlel4@gmail.com">rgdkdlel4@gmail.com</a></span>
+    <a href="https://github.com/DsLiner">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
     <a href="#top">${ko ? '맨 위로' : 'Back to top'} ↑</a>
   </footer>
 </div>
