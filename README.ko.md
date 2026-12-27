@@ -1,6 +1,6 @@
 # 김현근 · [Ph.D.](https://kau.dcollection.net/srch/srchDetail/200000746083)
 
-[English](README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+[English](README.md) · **한국어**
 
 **AI 에이전트 연구자 · 소프트웨어 엔지니어**
 
@@ -30,7 +30,7 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 ## 사이트 관리
 
-프로젝트 목록과 논문은 [`content.json`](content.json)에서, 번역 문구는 [`locales/ko.json`](locales/ko.json)에서 수정합니다. Node.js 18 이상에서 `node render.mjs`를 실행하면 홈페이지와 README를 모든 언어로 다시 만듭니다. 별도로 설치할 패키지는 없습니다.
+프로젝트 목록과 논문은 [`content.json`](content.json)에서, 번역 문구는 [`locales/ko.json`](locales/ko.json)에서 수정합니다. Node.js 18 이상에서 `node render.mjs`를 실행하면 홈페이지와 README를 영어와 한국어로 다시 만듭니다. 별도로 설치할 패키지는 없습니다.
 
 원본과 생성된 페이지를 함께 커밋합니다. GitHub Pages는 `main`의 파일을 배포하므로 공개할 자료만 넣어 주세요.
 

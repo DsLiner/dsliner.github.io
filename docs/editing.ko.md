@@ -8,18 +8,18 @@
 
 | 수정할 내용 | 파일과 항목 |
 | --- | --- |
-| 자기소개, 메뉴, 화면 문구, 프로젝트 소개 | [locales/](../locales/)의 언어별 JSON 파일. 자기소개는 `intro`에서 수정합니다. |
+| 자기소개, 메뉴, 화면 문구, 프로젝트 소개 | [영어](../locales/en.json)와 [한국어](../locales/ko.json) 파일에서 수정합니다. 자기소개는 `intro`에 입력합니다. |
 | DiskFerry 소개 페이지와 README 문구 | 언어별 JSON 파일의 `disk`와 `readme` |
 | 프로젝트 순서와 링크, 논문 서지 정보 | [content.json](../content.json)의 `projects`와 `publications` |
 | 페이지 생성 방식과 공통 디자인 | [render.mjs](../render.mjs), [assets/site.css](../assets/site.css), [diskferry/assets/home.css](../diskferry/assets/home.css) |
 | 편집 안내 | [editing.md](editing.md)와 [editing.ko.md](editing.ko.md)를 직접 수정합니다. |
 
-[en.json](../locales/en.json)의 항목 이름과 배열 순서에 맞춰 번역합니다. [ko.json](../locales/ko.json)에서 한국어 예시를 확인할 수 있습니다. 번역할 때 `{content}`, `{locale}`, `{build}`, `{main}`은 그대로 두세요.
+두 파일의 항목 이름과 배열 순서를 동일하게 유지합니다. 번역할 때 `{content}`, `{locale}`, `{build}`, `{main}`은 그대로 두세요.
 
 ## 페이지 생성과 배포
 
 1. 저장소 루트에서 Node.js 18 이상으로 `node render.mjs`를 실행합니다. 별도 패키지나 API 키는 필요 없습니다.
-2. 수정한 언어의 홈, DiskFerry 소개 페이지, README를 확인합니다. 영어는 [루트](https://dsliner.github.io/), [diskferry/](https://dsliner.github.io/diskferry/), `README.md`를 사용합니다. 나머지 16개 언어는 [ko/](https://dsliner.github.io/ko/), [diskferry/ko/](https://dsliner.github.io/diskferry/ko/), `README.ko.md`처럼 언어 코드를 붙입니다. 이 파일들은 실행할 때마다 덮어씁니다.
+2. [영어 홈](https://dsliner.github.io/), [DiskFerry 영어 소개](https://dsliner.github.io/diskferry/), [README.md](../README.md)와 [한국어 홈](https://dsliner.github.io/ko/), [DiskFerry 한국어 소개](https://dsliner.github.io/diskferry/ko/), [README.ko.md](../README.ko.md)를 확인합니다. 이 파일들은 실행할 때마다 덮어씁니다.
 3. 좁은 화면과 넓은 화면에서 언어 전환, 프로젝트 링크, [논문 필터](https://dsliner.github.io/ko/#publications)와 아래의 기존 브리핑 주소가 제대로 동작하는지 확인합니다.
 4. 수정한 원본과 생성된 HTML 및 README, 새로 추가한 파일을 함께 커밋합니다. GitHub Pages가 서버에서 별도로 빌드하지 않고 `main`의 정적 파일을 그대로 배포합니다.
 
@@ -29,12 +29,12 @@
 
 | 문구 형식 | 예시 | 용도 |
 | --- | --- | --- |
-| 문자열 | `"DiskFerry"` | 모든 언어에서 같은 문구를 표시합니다. |
-| 언어별 문구 | `{"en":"Example","ko":"예시"}` | 해당 언어의 번역이 없으면 영어를 표시합니다. |
+| 문자열 | `"DiskFerry"` | 두 언어에서 같은 문구를 표시합니다. |
+| 언어별 문구 | `{"en":"Example","ko":"예시"}` | 한국어 번역이 없으면 영어를 표시합니다. |
 | 번역 키 | `{"message":"diskText"}` | 각 언어 파일에서 해당 키의 문구를 가져옵니다. |
 
-- 폴더 이름은 영문 소문자나 숫자로 시작하고 영문 소문자, 숫자, 하이픈만 사용합니다. 프로젝트 폴더에 1120 × 904 크기의 WebP 카드 이미지를 넣습니다. 한국어에는 `assets/card-ko.webp`, 그 외 언어에는 `assets/card-en.webp`를 사용합니다.
-- 외부 서비스는 `url.en`과 `url.ko`에 HTTPS 주소를 지정합니다. 이 저장소에서 소개 페이지를 제공하면 `url`을 생략하고 프로젝트 폴더에 `index.html`과 `ko/index.html` 등 각 언어의 페이지를 준비합니다.
+- 폴더 이름은 영문 소문자나 숫자로 시작하고 영문 소문자, 숫자, 하이픈만 사용합니다. 프로젝트 폴더에 1120 × 904 크기의 WebP 카드 이미지를 넣습니다. 영어에는 `assets/card-en.webp`, 한국어에는 `assets/card-ko.webp`를 사용합니다.
+- 외부 서비스는 `url.en`과 `url.ko`에 HTTPS 주소를 지정합니다. 이 저장소에서 소개 페이지를 제공하면 `url`을 생략하고 프로젝트 폴더에 영어 페이지를 `index.html`, 한국어 페이지를 `ko/index.html`로 저장합니다.
 - 카드 색을 바꾸려면 [assets/site.css](../assets/site.css)에 폴더 이름과 같은 클래스 규칙을 추가합니다. 카드가 두 개 이상이면 화면 너비에 따라 나란히 표시됩니다.
 
 AI 연구 브리핑 카드는 [영어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en)와 [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko) 모두 운영 중인 사이트로 바로 연결됩니다. 예전 주소인 `/ai-briefing/`, `/ai-briefing/ko/`, `/ai-briefing/preview/`는 기존 북마크를 위해 리디렉션을 유지합니다. 브리핑 본문과 그림은 이 저장소에 복제하지 않습니다.
@@ -48,6 +48,7 @@ AI 연구 브리핑 카드는 [영어](https://research-briefing-papers.dsliner.
 
 ## 고정 주소와 자산
 
+- `render.mjs`는 지원을 종료한 언어의 기존 주소에 리디렉션 페이지를 생성합니다. 예전 북마크를 열면 해당 주소에 따라 영어 홈이나 DiskFerry 영어 소개로 이동합니다.
 - Google Play Console에서 사용하는 [개인정보 처리방침](https://dsliner.github.io/diskferry/privacy.html)과 [이용약관](https://dsliner.github.io/diskferry/terms.html) 주소는 유지합니다. 두 언어가 함께 담긴 이 문서들은 자동 생성 페이지와 별도로 관리합니다.
 - DiskFerry 화면 이미지는 앱 저장소의 화면 테스트(`ScreensTest`)로 실제 앱 화면을 캡처해 만들었습니다. 화면의 파일 이름은 예시입니다.
 - 모든 페이지에서 [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)를 직접 제공합니다. [라이선스](../assets/pretendard-OFL.txt)는 SIL Open Font License 1.1입니다. 글꼴 선언은 [assets/pretendard.css](../assets/pretendard.css) 한 곳에서 관리합니다.
