@@ -1,4 +1,4 @@
-// Refresh the two checked-in HTML files with: node render.mjs
+// Refresh both homepages and the two AI briefing overviews with: node render.mjs
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
@@ -92,6 +92,8 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
 <link rel="alternate" hreflang="en" href="${home}">
 <link rel="alternate" hreflang="ko" href="${home}ko/">
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/pretendard.css">
 <link rel="stylesheet" href="${root}assets/site.css?v=${styleVersion}">
 <script defer src="${root}assets/publications.js"></script>
 </head>
@@ -147,3 +149,19 @@ const ko = render('ko');
 mkdirSync(file('ko/'), {recursive:true});
 writeFileSync(file('index.html'), en);
 writeFileSync(file('ko/index.html'), ko);
+
+const template = readFileSync(file('ai-briefing/template.html'), 'utf8');
+const messages = JSON.parse(readFileSync(file('ai-briefing/messages.json'), 'utf8'));
+const briefingVersion = createHash('sha256').update(readFileSync(file('ai-briefing/assets/briefing.css'))).digest('hex').slice(0, 12);
+for (const lang of ['en', 'ko']) {
+  const ko = lang === 'ko';
+  const data = {...messages[lang], lang, other: ko ? 'en' : 'ko',
+    suffix: ko ? 'ko/' : '', otherSuffix: ko ? '' : 'ko/', styleVersion, briefingVersion};
+  const html = template.replace(/{{(\w+)}}/g, (_, key) => {
+    if (!Object.hasOwn(data, key)) throw new Error(`Missing ${lang} briefing text for ${key}`);
+    return escapeHtml(data[key]);
+  });
+  const dir = file('ai-briefing/' + data.suffix);
+  mkdirSync(dir, {recursive:true});
+  writeFileSync(new URL('index.html', dir), html);
+}

@@ -1,10 +1,8 @@
-@font-face{font-family:"Wanted Sans";src:url(wanted-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Wanted Sans";src:url(wanted-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{color-scheme:light dark;--bg:#fff;--ink:#12162a;--soft:#565d78}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0e1c;--ink:#f1f3ff;--soft:#a6aecb}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .page{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,44px)}
 header nav{margin-top:clamp(10px,1.6vw,24px)}
