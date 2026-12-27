@@ -1,6 +1,6 @@
 # Hyun-geun Kim · [Ph.D.](https://kau.dcollection.net/srch/srchDetail/200000746083)
 
-**English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+**English** · [한국어](README.ko.md)
 
 **AI Agent Researcher · Software Engineer**
 
@@ -30,7 +30,7 @@ Browse articles, conference papers, posters, and theses by year or filter by pub
 
 ## Maintaining this site
 
-Edit the project list and publications in [`content.json`](content.json). Update the translated text in [`locales/en.json`](locales/en.json). Run `node render.mjs` with Node.js 18 or later to regenerate the site and the README files. No packages are required.
+Edit the project list and publications in [`content.json`](content.json). Update the translated text in [`locales/en.json`](locales/en.json). Run `node render.mjs` with Node.js 18 or later to regenerate the site and README files in English and Korean. No packages are required.
 
 Commit the source files and the generated pages together. GitHub Pages publishes the contents of `main`. Only include material intended for public access.
 
