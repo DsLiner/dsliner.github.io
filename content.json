@@ -83,6 +83,27 @@
       "translation": "Design of a Mobile Monitoring System for Canine Health"
     },
     {
+      "year": 2024,
+      "type": "thesis",
+      "title": {
+        "ko": "국방 M&S를 위한 AI-CGF 에이전트 설계",
+        "en": "Design of AI-CGF Agent for defense M&S"
+      },
+      "authors": {
+        "ko": "김현근",
+        "en": "Hyun-geun Kim"
+      },
+      "venue": {
+        "ko": "한국항공대학교 일반대학원 컴퓨터공학과 박사학위논문 · 2024년 2월",
+        "en": "Doctoral dissertation, Computer Engineering, Korea Aerospace University · February 2024"
+      },
+      "url": "https://kau.dcollection.net/srch/srchDetail/200000746083",
+      "source": {
+        "ko": "한국항공대",
+        "en": "KAU"
+      }
+    },
+    {
       "year": 2022,
       "type": "journal",
       "title": {
@@ -186,14 +207,17 @@
       },
       "authors": {
         "ko": "김현근",
-        "en": "Hyun-geun Kim"
+        "en": "Hyungeun Kim"
       },
       "venue": {
-        "ko": "한국항공대학교 대학원 컴퓨터공학과 석사학위논문",
-        "en": "Master’s thesis, Computer Engineering, Korea Aerospace University"
+        "ko": "한국항공대학교 대학원 컴퓨터공학과 석사학위논문 · 2018년 8월",
+        "en": "Master’s thesis, Computer Engineering, Korea Aerospace University · August 2018"
       },
-      "url": "https://m.riss.kr/search/detail/DetailView.do?control_no=23234ff04f588340ffe0bdc3ef48d419&p_mat_type=be54d9b8bc7cdb09",
-      "source": "RISS"
+      "url": "https://kau.dcollection.net/srch/srchDetail/200000116266",
+      "source": {
+        "ko": "한국항공대",
+        "en": "KAU"
+      }
     },
     {
       "year": 2016,
