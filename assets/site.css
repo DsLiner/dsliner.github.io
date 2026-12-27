@@ -46,6 +46,15 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
   .diskferry::after{display:block;bottom:0;height:52px;background:url(../diskferry/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
 }
 
+/* AI Research Briefing */
+.card.ai-briefing{color:#101c40;background:#dfecfc}
+.ai-briefing .art{aspect-ratio:1120/904;object-fit:contain;background:#dfecfc}
+.ai-briefing .state{color:#fff;background:#234fce}
+@container (min-width:720px){
+  .ai-briefing .art{align-self:center}
+  .ai-briefing .about{padding-block:36px}
+}
+
 footer{margin-top:40px;color:var(--soft);font-size:.9375rem}
 
 /* Index navigation and bibliography. Project artwork and wave use the original layout. */
