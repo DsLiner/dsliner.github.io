@@ -1,0 +1,40 @@
+@font-face{font-family:"Wanted Sans";src:url(wanted-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Wanted Sans";src:url(wanted-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#12162a;--soft:#565d78}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0e1c;--ink:#f1f3ff;--soft:#a6aecb}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.page{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+h1{margin:0;font-weight:800;font-size:clamp(2.5rem,7vw,4.25rem);line-height:1.05;letter-spacing:-.03em}
+.lead{margin:10px 0 clamp(28px,4vw,44px);font-size:1.125rem;color:var(--soft)}
+header a,footer a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
+
+/* One card per project. A single card takes the whole width, two or more share the row. */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin:0;padding:0;list-style:none}
+.projects li{container-type:inline-size;display:grid}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:400px;overflow:hidden;border-radius:28px;color:#fff;text-decoration:none}
+.card .about{position:relative;z-index:2;padding:32px 28px 24px}
+.card h2{margin:0;font-weight:800;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
+.card p{margin:10px 0 0;max-width:26rem;font-size:1.0625rem;text-wrap:pretty}
+.card .state{display:inline-block;margin-top:20px;padding:.4rem .9rem;border-radius:999px;font-weight:800;font-size:.9375rem}
+.card .art{display:block;width:100%;height:auto}
+@container (min-width:720px){
+  .card{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:end;align-content:end}
+  .card .about{align-self:center;padding:40px 0 72px 48px}
+  .card h2{font-size:3rem}
+}
+.card .art{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.card .art{transition:none}}
+
+/* DiskFerry: sky, and the sea in front of the picture */
+.diskferry{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
+.diskferry .state{background:#ffc05a;color:#18236e}
+.diskferry .art{margin-bottom:33px;padding:0 20px}
+@container (min-width:720px){.diskferry .art{margin-bottom:28px}}
+.diskferry::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:url(../diskferry/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
+
+footer{margin-top:40px;color:var(--soft);font-size:.9375rem}
