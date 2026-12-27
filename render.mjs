@@ -74,7 +74,8 @@ function render(lang) {
 ${publications.filter(p => p.year === year).map(citation).join('\n')}
       </ul>
     </section>`);
-  const title = ko ? '김현근 · 프로젝트와 논문' : 'Hyun-geun Kim · Projects and Publications';
+  const name = ko ? '김현근' : 'Hyun-geun Kim';
+  const title = name + (ko ? ' · 프로젝트와 논문' : ' · Projects and Publications');
   const description = ko ? '김현근(DsLiner)의 공개 프로젝트와 연구 논문을 소개합니다.' : 'Public projects and research publications by Hyun-geun Kim (DsLiner).';
   const projectLabel = ko ? '프로젝트' : 'Projects';
   const pubLabel = ko ? '논문' : 'Publications';
@@ -98,7 +99,10 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
 <div class="page">
   <header id="top">
     <div>
-      <h1>DsLiner</h1>
+      <div class="identity">
+        <h1>${name}</h1>
+        <a href="https://github.com/DsLiner">@DsLiner</a>
+      </div>
       <p class="lead">${text(intro)}</p>
     </div>
     <nav aria-label="${ko ? '바로가기' : 'Navigation'}">
