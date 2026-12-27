@@ -1,4 +1,4 @@
-// Refresh both homepages and the two AI briefing overviews with: node render.mjs
+// Refresh both homepages and legacy briefing links with: node render.mjs
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
@@ -8,6 +8,12 @@ const {intro, projects, publications} = JSON.parse(readFileSync(file('content.js
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
 const language = value => /[가-힣]/.test(value) ? 'ko' : 'en';
+
+function projectURL(project, lang) {
+  const url = new URL(project.url[lang]);
+  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Check project URL');
+  return url.href;
+}
 
 function render(lang) {
   const ko = lang === 'ko';
@@ -24,7 +30,8 @@ function render(lang) {
   const cards = projects.map(p => {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(p.folder)) throw new Error(`Invalid folder ${p.folder}`);
     const path = root + p.folder + '/';
-    return `      <li><a class="card ${p.folder}" href="${path}${ko ? 'ko/' : ''}">
+    const href = p.url ? projectURL(p, lang) : path + (ko ? 'ko/' : '');
+    return `      <li><a class="card ${p.folder}" href="${escapeHtml(href)}">
         <img class="art" src="${path}assets/card-${lang}.webp" width="1120" height="904" alt="">
         <div class="about">
           <h3>${text(p.name)}</h3>
@@ -150,18 +157,40 @@ mkdirSync(file('ko/'), {recursive:true});
 writeFileSync(file('index.html'), en);
 writeFileSync(file('ko/index.html'), ko);
 
-const template = readFileSync(file('ai-briefing/template.html'), 'utf8');
-const messages = JSON.parse(readFileSync(file('ai-briefing/messages.json'), 'utf8'));
-const briefingVersion = createHash('sha256').update(readFileSync(file('ai-briefing/assets/briefing.css'))).digest('hex').slice(0, 12);
-for (const lang of ['en', 'ko']) {
-  const ko = lang === 'ko';
-  const data = {...messages[lang], lang, other: ko ? 'en' : 'ko',
-    suffix: ko ? 'ko/' : '', otherSuffix: ko ? '' : 'ko/', styleVersion, briefingVersion};
-  const html = template.replace(/{{(\w+)}}/g, (_, key) => {
-    if (!Object.hasOwn(data, key)) throw new Error(`Missing ${lang} briefing text for ${key}`);
-    return escapeHtml(data[key]);
-  });
-  const dir = file('ai-briefing/' + data.suffix);
+// Old bookmarks stay valid. The project cards always go straight to the hosted reader.
+const briefing = projects.find(p => p.folder === 'ai-briefing');
+for (const [suffix, lang] of [['', 'en'], ['ko/', 'ko'], ['preview/', 'ko']]) {
+  const url = projectURL(briefing, lang);
+  const target = escapeHtml(url);
+  const title = escapeHtml(briefing.name[lang]);
+  const dir = file('ai-briefing/' + suffix);
   mkdirSync(dir, {recursive:true});
-  writeFileSync(new URL('index.html', dir), html);
+  writeFileSync(new URL('index.html', dir), `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${title}</title>
+<link rel="canonical" href="${target}">
+<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+<script>
+  const url = new URL(document.querySelector('link[rel="canonical"]').href);
+  const params = new URLSearchParams(location.search);
+  const lang = params.get('lang');
+  if (lang === 'en' || lang === 'ko') url.searchParams.set('lang', lang);
+  const id = params.get('paper');
+  if (/^(?:[0-9]{4}\\.[0-9]{4,5}(?:v[0-9]+)?|vllm:[a-z0-9-]+)$/.test(id)) {
+    url.pathname = '/paper/' + encodeURIComponent(id);
+  } else if (['trending', 'saved'].includes(params.get('scope'))) {
+    url.searchParams.set('scope', params.get('scope'));
+    if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(params.get('date'))) url.searchParams.set('date', params.get('date'));
+  }
+  url.hash = location.hash;
+  location.replace(url.href);
+</script>
+</head>
+<body><a href="${target}">${title}</a></body>
+</html>
+`);
 }
