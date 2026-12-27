@@ -1,7 +1,9 @@
 // Refresh the two checked-in HTML files with: node render.mjs
+import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const file = path => new URL(path, import.meta.url);
+const styleVersion = createHash('sha256').update(readFileSync(file('assets/site.css'))).digest('hex').slice(0, 12);
 const {intro, projects, publications} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -89,7 +91,7 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
 <link rel="alternate" hreflang="en" href="${home}">
 <link rel="alternate" hreflang="ko" href="${home}ko/">
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}assets/site.css">
+<link rel="stylesheet" href="${root}assets/site.css?v=${styleVersion}">
 <script defer src="${root}assets/publications.js"></script>
 </head>
 <body>
