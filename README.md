@@ -8,16 +8,16 @@
 
 1. `content.json`에서 소개(`intro`), 프로젝트(`projects`), 논문(`publications`)을 수정합니다. 언어별 문구는 `en`과 `ko`를 함께 입력하고, 두 언어가 같으면 문자열 하나로 씁니다.
 2. 저장소 루트에서 Node.js 18 이상으로 `node render.mjs`를 실행합니다. 별도 패키지는 필요 없습니다.
-3. 영문·한국어 홈과 `ai-briefing/`의 두 소개 페이지를 브라우저에서 확인합니다. 네 파일은 생성 결과이므로 직접 고치면 다음 실행 때 수정 내용이 사라집니다.
-4. 수정한 데이터와 생성된 HTML 네 개, 추가한 파일을 함께 커밋합니다. GitHub Pages가 `main`의 정적 파일을 그대로 배포합니다. 서버 쪽 빌드나 API 키는 필요 없습니다.
+3. 영문·한국어 홈의 프로젝트 링크와 `ai-briefing/` 아래의 기존 주소 연결을 확인합니다. 생성된 HTML은 다음 실행 때 다시 만들어집니다.
+4. 수정한 데이터와 생성된 HTML, 추가한 파일을 함께 커밋합니다. GitHub Pages가 `main`의 정적 파일을 그대로 배포합니다. 서버 쪽 빌드나 API 키는 필요 없습니다.
 
 ## 프로젝트 추가
 
 - `projects` 배열에 기존 항목을 복사해 이름(`name`), 폴더(`folder`), 설명(`description`)과 선택 사항인 상태(`status`)를 바꿉니다. 배열 순서가 표시 순서입니다.
-- 폴더 이름은 영문 소문자, 숫자, 하이픈을 사용합니다. 그 안에 `index.html`, `ko/index.html`, `assets/card-en.webp`, `assets/card-ko.webp`(1120×904)를 둡니다. 프로젝트마다 자체 파일을 사용합니다.
+- 폴더 이름은 영문 소문자, 숫자, 하이픈을 사용합니다. 카드 이미지는 `assets/card-en.webp`, `assets/card-ko.webp`(1120×904)에 둡니다. 외부 서비스는 `url.en`과 `url.ko`에 HTTPS 주소를 지정합니다. `url`이 없으면 폴더의 `index.html`, `ko/index.html`로 연결합니다.
 - 카드 색을 바꾸려면 `assets/site.css`에 폴더 이름과 같은 클래스 규칙을 추가합니다. 카드가 2개 이상이면 화면 너비에 따라 나란히 표시됩니다.
 
-AI 브리핑 소개는 `ai-briefing/template.html`의 공통 구조에 `ai-briefing/messages.json`의 영문·한국어 문구를 넣어 생성합니다.
+AI 브리핑 카드는 [English](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en)와 [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko) 모두 같은 운영 사이트로 바로 연결합니다. 예전 `/ai-briefing/`, `/ai-briefing/ko/`, `/ai-briefing/preview/`는 기존 북마크를 위한 이동 경로입니다. 브리핑 본문과 그림은 이 저장소에 복제하지 않습니다.
 
 ## 논문 추가
 
