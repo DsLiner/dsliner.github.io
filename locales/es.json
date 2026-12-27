@@ -1,0 +1,75 @@
+{
+  "language": "Español",
+  "switchLanguage": "Cambiar idioma",
+  "intro": "Investigador en agentes de IA · Ingeniero de software",
+  "degree": "Doctorado en Ingeniería Informática, Korea Aerospace University · Ver tesis doctoral",
+  "nav": "Navegación",
+  "projects": "Proyectos",
+  "publications": "Publicaciones",
+  "bio": "Soy Hyun-geun Kim (DsLiner). Investigo cómo funcionan los agentes de IA y desarrollo software para tareas cotidianas.",
+  "description": "Proyectos públicos y publicaciones científicas de Hyun-geun Kim (DsLiner).",
+  "back": "Volver arriba",
+  "filter": "Tipo de publicación",
+  "all": "Todas",
+  "journal": "Revista",
+  "conference": "Congreso",
+  "poster": "Póster",
+  "thesis": "Tesis",
+  "credit": "contribución a partes iguales",
+  "translation": "Traducción al inglés",
+  "university": "Korea Aerospace University",
+  "program": "Programa",
+  "briefing": "Investigación en IA al día",
+  "briefingText": "Descubre los métodos, los resultados y las limitaciones de los estudios de IA que más interés despiertan.",
+  "briefingStatus": "Actualización diaria",
+  "briefingLanguage": "Disponible en inglés y coreano",
+  "diskText": "Guarda archivos en una unidad NTFS conectada a tu teléfono Android.",
+  "diskStatus": "Próximamente en Google Play",
+  "readme": {
+    "home": "Sitio web",
+    "guide": "Mantenimiento del sitio",
+    "research": "Consulta artículos de revista, trabajos de congresos, pósteres y tesis por año o filtra por tipo de publicación. Cada entrada enlaza al trabajo o a su ficha bibliográfica.",
+    "update": "Edita la lista de proyectos y las publicaciones en {content}. Actualiza las traducciones en {locale}. Ejecuta {build} con Node.js 18 o posterior para volver a generar el sitio y los archivos README. No hace falta instalar paquetes.",
+    "publish": "Incluye los archivos fuente y las páginas generadas en el mismo commit. GitHub Pages publica el contenido de {main}. Incluye solo material destinado al público.",
+    "instructions": "Guía de edición",
+    "legal": "Conserva las URL actuales de la política de privacidad y las condiciones del servicio. Google Play utiliza ambas direcciones."
+  },
+  "disk": {
+    "title": "Guarda archivos en unidades NTFS desde tu teléfono",
+    "description": "Guarda, mueve y elimina archivos en unidades NTFS desde tu teléfono o tablet Android sin acceso root. Con Samsung DeX puedes usar el ratón y el teclado como en un PC.",
+    "headline": "Ahora también puedes escribir en tu unidad NTFS.",
+    "lead": "Si tu teléfono solo permite leer una unidad formateada en NTFS con Windows, ábrela con DiskFerry para guardar, mover y eliminar archivos. No necesitas acceso root.",
+    "desktop": "Con Samsung DeX funciona como una aplicación de PC",
+    "steps": [
+      "Arrastra archivos desde Mis archivos a la unidad o desde la unidad a otra ventana.",
+      "Haz clic con el botón derecho para abrir el menú y usa los atajos habituales como Ctrl+C, Ctrl+V, F2 y Supr.",
+      "Sigue trabajando en otras ventanas mientras se copian los archivos."
+    ],
+    "alt": "Tres archivos que se arrastran a una carpeta de DiskFerry en Samsung DeX",
+    "caption": "Captura real de la aplicación con archivos de ejemplo",
+    "transfer": "Entre el teléfono y la unidad",
+    "files": [
+      "Guarda carpetas enteras de fotos, vídeos y documentos, incluso con archivos de más de 4 GB.",
+      "Copia archivos de la unidad al teléfono.",
+      "Crea carpetas y cambia de nombre, mueve o elimina archivos."
+    ],
+    "safety": "Cómo protegemos tus archivos",
+    "safeguards": [
+      "DiskFerry lee y escribe archivos con ntfs-3g, un controlador de NTFS con una larga trayectoria en Linux.",
+      "Si no expulsaste la unidad de forma segura en Windows, DiskFerry la abre en modo de solo lectura y te explica el motivo.",
+      "Elige «Expulsar de forma segura» para terminar de guardar los archivos. La aplicación te avisará cuando puedas desconectar la unidad."
+    ],
+    "requirements": "Qué necesitas",
+    "needs": [
+      "Un teléfono o una tablet con Android 8.0 o posterior y compatibilidad con el modo host USB (OTG).",
+      "Un cable OTG o un concentrador DeX. Para un disco duro de 2,5 pulgadas, utiliza un concentrador con alimentación propia.",
+      "No se admiten unidades cifradas con BitLocker ni sistemas RAID por hardware."
+    ],
+    "price": "Gratis con anuncios. Una sola compra elimina todos los anuncios.",
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones del servicio",
+    "engine": "Código fuente del motor NTFS",
+    "other": "Otros proyectos de DsLiner",
+    "trademarks": "NTFS y Windows son marcas comerciales de Microsoft Corporation. Samsung DeX es una marca comercial de Samsung Electronics. Ninguna de estas empresas está afiliada a DiskFerry ni lo respalda."
+  }
+}

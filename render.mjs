@@ -1,10 +1,9 @@
-// Refresh both homepages and legacy briefing links with: node render.mjs
+// Generate the localized portfolio, DiskFerry pages and READMEs. Run with node render.mjs.
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const file = path => new URL(path, import.meta.url);
-const styleVersion = createHash('sha256').update(readFileSync(file('assets/site.css'))).digest('hex').slice(0, 12);
-const {intro, projects, publications} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
+const {projects, publications} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
 const language = value => /[가-힣]/.test(value) ? 'ko' : 'en';
@@ -15,33 +14,103 @@ function projectURL(project, lang) {
   return url.href;
 }
 
+const languages = ['en','ko','ja','zh-CN','zh-TW','es','pt','fr','de','it','ru','tr','id','vi','th','hi','ar'];
+const locales = Object.fromEntries(languages.map(code => [code, JSON.parse(readFileSync(file(`locales/${code}.json`),'utf8'))]));
+const home = 'https://dsliner.github.io/';
+const pathFor = code => code === 'en' ? '' : code + '/';
+const readme = code => code === 'en' ? 'README.md' : `README.${code}.md`;
+const documentLang = code => code === 'ar' ? 'lang="ar" dir="rtl"' : `lang="${code}"`;
+const getName = code => code === 'ko' ? '김현근' : 'Hyun-geun Kim';
+const thesis = publications.find(p => p.url?.endsWith('/200000746083'));
+const briefing = projects.find(p => p.folder === 'ai-briefing');
+const strings = (value, code) => typeof value === 'string' ? value :
+  value.message ? locales[code][value.message] : value[code] ?? value.en;
+const scene = readFileSync(file('diskferry/scene.svg'), 'utf8').trim();
+const version = path => createHash('sha256').update(readFileSync(file(path))).digest('hex').slice(0,12);
+const styleVersion = version('assets/site.css');
+const engineLink = code => 'https://github.com/DsLiner/DiskFerry-engine/blob/main/' + readme(code);
+const menuVersion = version('assets/languages.css');
+const scriptVersion = version('assets/languages.js');
+const diskVersion = version('diskferry/assets/home.css');
+
+function validate(reference, value, key) {
+  if (typeof reference === 'string') {
+    const tags = str => str.match(/\{[a-z]+\}/g)?.sort().join(',') || '';
+    if (typeof value !== 'string' || !value.trim() || tags(reference) !== tags(value)) {
+      throw new Error('Missing text or invalid placeholders in ' + key);
+    }
+    return;
+  }
+  if (!value || Array.isArray(reference) !== Array.isArray(value) ||
+      (Array.isArray(reference) && reference.length !== value.length)) throw new Error('Check ' + key);
+  for (const [name, item] of Object.entries(reference)) validate(item, value[name], key + '.' + name);
+}
+
+function alternateLinks(code, section='') {
+  const base = home + section;
+  return [`<link rel="canonical" href="${base}${pathFor(code)}">`,
+    `<link rel="alternate" hreflang="x-default" href="${base}">`,
+    ...languages.map(c => `<link rel="alternate" hreflang="${c}" href="${base}${pathFor(c)}">`)
+  ].join('\n');
+}
+
+function languageMenu(code) {
+  const root = code === 'en' ? './' : '../';
+  const t = locales[code];
+  const options = languages.map(c =>
+    `        <a href="${root}${pathFor(c)}" hreflang="${c}" lang="${c}" dir="auto"${code === c ? ' aria-current="page"' : ''}>${escapeHtml(locales[c].language)}</a>`).join('\n');
+  return `<details class="language">
+      <summary aria-label="${escapeHtml(t.switchLanguage)} · ${escapeHtml(t.language)}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        ${escapeHtml(t.language)}
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </summary>
+      <div class="languages" dir="ltr">
+${options}
+      </div>
+    </details>`;
+}
+
+function menuAssets(path) {
+  return `<link rel="stylesheet" href="${path}assets/languages.css?v=${menuVersion}">
+<script defer src="${path}assets/languages.js?v=${scriptVersion}"></script>`;
+}
+
+function projectLink(project, code) {
+  if (project.url) return projectURL(project, project.url[code] ? code : 'en');
+  return (code === 'en' ? '' : '../') + project.folder + '/' + pathFor(code);
+}
+
+
 function render(lang) {
   const ko = lang === 'ko';
-  const root = ko ? '../' : '';
+  const root = lang === 'en' ? '' : '../';
+  const t = locales[lang];
   const text = value => {
-    const s = typeof value === 'string' ? value : value?.[lang];
+    const s = strings(value,lang);
     if (!s) throw new Error(`Missing ${lang} text for ${JSON.stringify(value)}`);
     return escapeHtml(s);
   };
-  const groups = ko
-    ? {all:'전체', journal:'학술지', conference:'학술대회', poster:'포스터', thesis:'학위논문'}
-    : {all:'All', journal:'Journals', conference:'Conferences', poster:'Posters', thesis:'Theses'};
-  const kinds = ko ? groups : {journal:'Journal',conference:'Conference',poster:'Poster',thesis:'Thesis'};
+  const kinds = {journal:t.journal,conference:t.conference,poster:t.poster,thesis:t.thesis};
+  const groups = lang === 'en'
+    ? {all:'All',journal:'Journals',conference:'Conferences',poster:'Posters',thesis:'Theses'}
+    : {all:t.all,...kinds};
   const cards = projects.map(p => {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(p.folder)) throw new Error(`Invalid folder ${p.folder}`);
     const path = root + p.folder + '/';
-    const href = p.url ? projectURL(p, lang) : path + (ko ? 'ko/' : '');
-    return `      <li><a class="card ${p.folder}" href="${escapeHtml(href)}">
-        <img class="art" src="${path}assets/card-${lang}.webp" width="1120" height="904" alt="">
+    const href = projectLink(p, lang);
+    const fallback = p === briefing && !p.url[lang];
+    return `      <li><a class="card ${p.folder}" href="${escapeHtml(href)}"${fallback ? ' hreflang="en"' : ''}>
+        <img class="art" src="${path}assets/card-${ko ? 'ko' : 'en'}.webp" width="1120" height="904" alt="">
         <div class="about">
           <h3>${text(p.name)}</h3>
-          <p>${text(p.description)}</p>${p.status ? `\n          <p class="state">${text(p.status)}</p>` : ''}
+          <p>${text(p.description)}</p>${p.status ? `\n          <p class="state">${text(p.status)}${fallback ? ' · English' : ''}</p>` : ''}
         </div>
       </a></li>`;
   });
   const buttons = Object.entries(groups).map(([type, name]) => {
     const n = publications.filter(p => type === 'all' || p.type === type).length;
-    return n ? `      <button type="button" data-type="${type}" aria-pressed="${type === 'all'}">${name} <span>${n}</span></button>` : '';
+    return n ? `      <button type="button" data-type="${type}" aria-pressed="${type === 'all'}">${escapeHtml(name)} <span>${n}</span></button>` : '';
   }).filter(Boolean);
   const years = [...new Set(publications.map(p => p.year))].sort((a,b) => b-a);
   const seen = new Set();
@@ -52,7 +121,7 @@ function render(lang) {
     const links = [];
     if (p.doi) links.push(['DOI', 'https://doi.org/' + p.doi]);
     if (p.pdf) links.push(['PDF', p.pdf]);
-    if (p.url) links.push([text(p.source), p.url]);
+    if (p.url) links.push([text(p.source?.en === 'Program' ? t.program : p.source), p.url]);
     if (!links.length || seen.has(links[0][1])) throw new Error(`Missing or duplicate link for ${text(p.title)}`);
     seen.add(links[0][1]);
     const sources = links.map(([label, url]) => {
@@ -63,14 +132,14 @@ function render(lang) {
       const self = /^(김현근|hyun-?geun kim)$/i.test(name);
       return (self ? `<strong>${name}</strong>` : name) + (i < p.equal ? '*' : '');
     }).join(', ');
-    const note = p.equal ? ` <span class="credit">(* ${ko ? '동등 기여' : 'equal contribution'})</span>` : '';
+    const note = p.equal ? ` <span class="credit">(* ${text(t.credit)})</span>` : '';
     const title = text(p.title);
-    const translation = (!ko && p.translation) ? `\n            <p><i>English translation · ${text(p.translation)}</i></p>` : '';
+    const translation = (!ko && p.translation) ? `\n            <p><i>${text(t.translation)} · <span lang="en" dir="ltr">${text(p.translation)}</span></i></p>` : '';
     return `        <li class="entry" data-type="${p.type}">
           <div>
-            <h4 lang="${language(title)}"><a href="${escapeHtml(links[0][1])}">${title}</a></h4>${translation}
-            <p><span lang="${language(authors)}">${authors}</span>${note}</p>
-            <p><span class="kind">${kinds[p.type]}</span> · ${text(p.venue)}</p>
+            <h4 lang="${language(title)}" dir="auto"><a href="${escapeHtml(links[0][1])}">${title}</a></h4>${translation}
+            <p><span lang="${language(authors)}" dir="ltr">${authors}</span>${note}</p>
+            <p><span class="kind">${text(kinds[p.type])}</span> · <bdi lang="${language(text(p.venue))}">${text(p.venue)}</bdi></p>
           </div>
           <div class="sources">${sources.join(' ')}</div>
         </li>`;
@@ -81,27 +150,24 @@ function render(lang) {
 ${publications.filter(p => p.year === year).map(citation).join('\n')}
       </ul>
     </section>`);
-  const name = ko ? '김현근' : 'Hyun-geun Kim';
-  const title = name + (ko ? ' · 프로젝트와 논문' : ' · Projects and Publications');
-  const description = ko ? '김현근(DsLiner)의 공개 프로젝트와 연구 논문을 소개합니다.' : 'Public projects and research publications by Hyun-geun Kim (DsLiner).';
-  const projectLabel = ko ? '프로젝트' : 'Projects';
-  const pubLabel = ko ? '논문' : 'Publications';
-  const home = 'https://dsliner.github.io/';
+  const name = getName(lang);
+  const projectLabel = text(t.projects);
+  const pubLabel = text(t.publications);
+  const title = [name + ', Ph.D.',projectLabel,pubLabel].join(' · ');
   return `<!DOCTYPE html>
-<!-- Generated by render.mjs from content.json. -->
-<html lang="${lang}">
+<!-- Generated by render.mjs from content.json and locales/. -->
+<html ${documentLang(lang)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DsLiner · ${title}</title>
-<meta name="description" content="${description}">
-<link rel="canonical" href="${home}${ko ? 'ko/' : ''}">
-<link rel="alternate" hreflang="en" href="${home}">
-<link rel="alternate" hreflang="ko" href="${home}ko/">
+<meta name="description" content="${text(t.description)}">
+${alternateLinks(lang)}
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/pretendard.css">
 <link rel="stylesheet" href="${root}assets/site.css?v=${styleVersion}">
+${menuAssets(root)}
 <script defer src="${root}assets/publications.js"></script>
 </head>
 <body>
@@ -109,15 +175,18 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
   <header id="top">
     <div>
       <div class="identity">
-        <h1>${name}</h1>
-        <a href="https://github.com/DsLiner">@DsLiner</a>
+        <div class="byline" dir="ltr">
+          <h1>${name}</h1>
+          <a class="degree" href="${thesis.url}" title="${text(t.degree)}" aria-label="Ph.D. · ${text(t.degree)}">Ph.D.<span aria-hidden="true">↗</span></a>
+        </div>
+        <a href="https://github.com/DsLiner" dir="ltr">@DsLiner</a>
       </div>
-      <p class="lead">${text(intro)}</p>
+      <p class="lead">${text(t.intro)}</p>
     </div>
-    <nav aria-label="${ko ? '바로가기' : 'Navigation'}">
+    <nav aria-label="${text(t.nav)}">
       <a href="#projects">${projectLabel}</a>
       <a href="#publications">${pubLabel}</a>
-      <a href="${ko ? '../' : 'ko/'}" lang="${ko ? 'en' : 'ko'}" hreflang="${ko ? 'en' : 'ko'}">${ko ? 'English' : '한국어'}</a>
+      ${languageMenu(lang)}
     </nav>
   </header>
   <main>
@@ -135,15 +204,15 @@ ${cards.join('\n')}
         <a href="https://scholar.google.com/citations?user=rq7bsrAAAAAJ&amp;hl=${lang}">Google Scholar<span aria-hidden="true"> ↗</span></a>
       </div>
     </div>
-    <div class="filters" role="group" aria-label="${ko ? '논문 유형' : 'Publication type'}" hidden>
+    <div class="filters" role="group" aria-label="${text(t.filter)}" hidden>
 ${buttons.join('\n')}
     </div>
 ${sections.join('\n')}
   </section>
   </main>
   <footer>
-    <a href="https://github.com/DsLiner">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
-    <a href="#top">${ko ? '맨 위로' : 'Back to top'} ↑</a>
+    <a href="https://github.com/DsLiner" dir="ltr">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
+    <a href="#top">${text(t.back)} ↑</a>
   </footer>
 </div>
 </body>
@@ -151,18 +220,170 @@ ${sections.join('\n')}
 `;
 }
 
-const en = render('en');
-const ko = render('ko');
-mkdirSync(file('ko/'), {recursive:true});
-writeFileSync(file('index.html'), en);
-writeFileSync(file('ko/index.html'), ko);
 
-// Old bookmarks stay valid. The project cards always go straight to the hosted reader.
-const briefing = projects.find(p => p.folder === 'ai-briefing');
+function renderDisk(lang) {
+  const root = lang === 'en' ? '' : '../';
+  const shared = root + '../';
+  const media = lang === 'ko' ? 'ko' : 'en';
+  const t = locales[lang];
+  const d = t.disk;
+  const text = escapeHtml;
+  const title = 'DiskFerry · ' + text(d.title);
+  const legal = lang === 'ko' ? '#ko' : '';
+  const suffix = !['ko','en'].includes(lang) ? ' (EN / 한국어)' : '';
+  const paragraphs = lines => lines.map(s => `<p>${text(s)}</p>`).join('\n        ');
+  const facts = [[d.transfer,d.files], [d.safety,d.safeguards], [d.requirements,d.needs]];
+  const illustration = scene.replace('{{image}}', root + 'assets/phone-' + media + '.webp')
+    .replace('{{label}}', () => text(t.diskText));
+  return `<!DOCTYPE html>
+<!-- Generated by render.mjs from locales/ and diskferry/scene.svg. -->
+<html ${documentLang(lang)}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${text(d.description)}">
+${alternateLinks(lang,'diskferry/')}
+<link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${text(d.description)}">
+<meta property="og:image" content="${home}diskferry/assets/preview-${media}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${home}diskferry/${pathFor(lang)}">
+<meta name="theme-color" content="#5a82ff">
+<link rel="stylesheet" href="${root}assets/base.css">
+<link rel="stylesheet" href="${root}assets/home.css?v=${diskVersion}">
+<link rel="preload" href="${shared}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${shared}assets/pretendard.css">
+${menuAssets(shared)}
+</head>
+<body>
+<div class="sky">
+  <div class="wrap">
+    <header class="top">
+      <span class="brand" dir="ltr"><img src="${root}assets/logo.svg" alt="">DiskFerry</span>
+      ${languageMenu(lang)}
+    </header>
+    <div class="hero">
+      <div class="say">
+        <h1>${text(d.headline)}</h1>
+        <p class="lead">${text(d.lead)}</p>
+        <p class="status">${text(t.diskStatus)}</p>
+      </div>
+      <div class="scene">
+${illustration}
+      </div>
+    </div>
+  </div>
+</div>
+<main class="sea">
+  <div class="wrap">
+    <section class="dex">
+      <div>
+        <h2>${text(d.desktop)}</h2>
+        ${paragraphs(d.steps)}
+      </div>
+      <figure>
+        <img src="${root}assets/dex-${media}.webp" width="1440" height="1069" alt="${text(d.alt)}">
+        <figcaption>${text(d.caption)}</figcaption>
+      </figure>
+    </section>
+    <div class="facts">
+${facts.map(([heading, lines]) => `      <section>
+        <h2>${text(heading)}</h2>
+        ${paragraphs(lines)}
+      </section>`).join('\n')}
+    </div>
+    <p class="price">${text(d.price)}</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="${root}privacy.html${legal}">${text(d.privacy)}${suffix}</a>
+      <a href="${root}terms.html${legal}">${text(d.terms)}${suffix}</a>
+      <a href="${engineLink(lang)}">${text(d.engine)}</a>
+      <a href="mailto:rgdkdlel4@gmail.com" dir="ltr">rgdkdlel4@gmail.com</a>
+      <a href="${shared}${pathFor(lang)}#projects">${text(d.other)}</a>
+    </nav>
+    <p>${text(d.trademarks)}</p>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+function renderReadme(lang) {
+  const t = locales[lang];
+  const r = t.readme;
+  const site = home + pathFor(lang);
+  const switcher = languages.map(code => code === lang ? `**${t.language}**` :
+    `[${locales[code].language}](${readme(code)})`).join(' · ');
+  const entries = projects.map(p => {
+    const href = new URL(projectLink(p,lang), site).href;
+    const status = p.status ? ` · ${strings(p.status,lang)}` : '';
+    let extra = '';
+    if (p.folder === 'diskferry') extra = `\n\n[${t.disk.engine}](${engineLink(lang)})`;
+    if (p === briefing) extra = `\n\n${t.briefingLanguage} · [English](${projectURL(p,'en')}) · [한국어](${projectURL(p,'ko')})`;
+    return `### [${strings(p.name,lang)}](${href})${status}\n\n${strings(p.description,lang)}${extra}`;
+  });
+  const update = r.update.replace('{content}', '[`content.json`](content.json)')
+    .replace('{locale}', '[`locales/' + lang + '.json`](locales/' + lang + '.json)')
+    .replace('{build}', '`node render.mjs`');
+  const legal = lang === 'ko' ? '#ko' : '';
+  return `# ${getName(lang)} · [Ph.D.](${thesis.url})
+
+${switcher}
+
+**${t.intro}**
+
+${t.bio}
+
+[${r.home}](${site}) · [${t.projects}](${site}#projects) · [${t.publications}](${site}#publications) · [@DsLiner](https://github.com/DsLiner)
+
+## ${t.projects}
+
+${entries.join('\n\n')}
+
+## [${t.publications} (${publications.length})](${site}#publications)
+
+${r.research}
+
+[Ph.D. · ${t.university} (${thesis.year})](${thesis.url}) · [ORCID](https://orcid.org/0000-0002-9688-3199) · [Google Scholar](https://scholar.google.com/citations?user=rq7bsrAAAAAJ&hl=${lang})
+
+## ${r.guide}
+
+${update}
+
+${r.publish.replace('{main}', '`main`')}
+
+${r.legal}
+
+**${r.instructions}** · [English](docs/editing.md) · [한국어](docs/editing.ko.md)
+
+[${t.disk.privacy}](${home}diskferry/privacy.html${legal}) · [${t.disk.terms}](${home}diskferry/terms.html${legal})
+`;
+}
+
+if (!thesis || !briefing) throw new Error('Check the doctoral dissertation and AI Research Briefing records');
+for (const code of languages) validate(locales.en, locales[code], code);
+for (const code of languages) {
+  const path = pathFor(code);
+  mkdirSync(file('./' + path), {recursive:true});
+  mkdirSync(file('diskferry/' + path), {recursive:true});
+  writeFileSync(file(path + 'index.html'), render(code));
+  writeFileSync(file('diskferry/' + path + 'index.html'), renderDisk(code));
+  writeFileSync(file(readme(code)), renderReadme(code));
+}
+
+// Preserve the old briefing URLs, including links with a paper ID.
 for (const [suffix, lang] of [['', 'en'], ['ko/', 'ko'], ['preview/', 'ko']]) {
   const url = projectURL(briefing, lang);
   const target = escapeHtml(url);
-  const title = escapeHtml(briefing.name[lang]);
+  const title = escapeHtml(strings(briefing.name,lang));
   const dir = file('ai-briefing/' + suffix);
   mkdirSync(dir, {recursive:true});
   writeFileSync(new URL('index.html', dir), `<!doctype html>
