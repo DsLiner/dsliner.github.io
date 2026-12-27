@@ -1,0 +1,232 @@
+{
+  "intro": {
+    "en": "I’m Hyun-geun Kim. I research AI and build apps.",
+    "ko": "AI를 연구하고 앱을 만드는 김현근입니다."
+  },
+  "projects": [
+    {
+      "name": "DiskFerry",
+      "folder": "diskferry",
+      "description": {
+        "en": "Save files to the NTFS drive you plug into your Android phone.",
+        "ko": "휴대폰에 꽂은 NTFS 외장하드에 파일을 저장하는 안드로이드 앱"
+      },
+      "status": {
+        "en": "Coming to Google Play",
+        "ko": "Google Play 출시 준비 중"
+      }
+    }
+  ],
+  "publications": [
+    {
+      "year": 2025,
+      "type": "conference",
+      "title": "Mitigating Language Confusion for Multimodal Foundation Models via Confusion-Aware Preference Optimization Pipeline",
+      "authors": "Seunghyun Hwang, Sungjun Lim, Soyeon Shin, Hyun-geun Kim, Jungwon Lim, Juncheol Kim, Byungseok Kang, Daewoo Myoung",
+      "equal": 4,
+      "venue": "IEEE/CVF ICCV Workshops · MMFM, 4224–4233",
+      "doi": "10.1109/ICCVW69036.2025.00439",
+      "pdf": "https://openaccess.thecvf.com/content/ICCV2025W/MMFM/papers/Hwang_Mitigating_Language_Confusion_for_Multimodal_Foundation_Models_via_Confusion-Aware_Preference_ICCVW_2025_paper.pdf"
+    },
+    {
+      "year": 2025,
+      "type": "journal",
+      "title": "Design of AI-CGF for Analysis and Training in Warship Combat M&S",
+      "authors": "Hyun-Geun Kim, Jae-Woo Kim, Jin-Won Kim, Bum-Joon Park, Kang-Moon Park, Sung-do Chi",
+      "venue": "IEEE Access 13, 146786–146793",
+      "doi": "10.1109/ACCESS.2025.3600862"
+    },
+    {
+      "year": 2025,
+      "type": "journal",
+      "title": "Threat Vector–Hierarchical Attack Representation Model-Based Threat Modeling and Security Assessment for Satellite Networks",
+      "authors": "Junbeom Park, Taehoon Eom, Hyungeun Kim, Hyeonsu Park, Zizung Yoon, Jongsou Park",
+      "venue": "Applied Sciences 15(5), 2751",
+      "doi": "10.3390/app15052751"
+    },
+    {
+      "year": 2024,
+      "type": "journal",
+      "title": "Design of AI-Powered Hybrid Control Algorithm of Robot Vehicle for Enhanced Driving Performance",
+      "authors": "Hyun-Geun Kim, Jinhee Myoung, Sunmyung Lee, Kang-Moon Park, Donghoon Shin",
+      "venue": "IEEE Embedded Systems Letters 16(2), 94–97",
+      "doi": "10.1109/LES.2023.3257774"
+    },
+    {
+      "year": 2024,
+      "type": "poster",
+      "title": {
+        "ko": "온라인 의류 소매에서 가상 착용 기술의 효과: 구매 촉진과 반품 감소에 대한 실증 연구",
+        "en": "The Impact of Virtual Try-On Technology on Purchase Facilitation and Return Reduction in Online Apparel Retail: An Empirical Study"
+      },
+      "authors": "최무현, 차승환, 장영근, 신봉진, 정찬희, 이유정, 김현근",
+      "venue": {
+        "ko": "한국통신학회 하계종합학술발표회, 39D-P-24",
+        "en": "KICS Summer Conference, 39D-P-24"
+      },
+      "pdf": "https://conf.kics.or.kr/2024s/media?key=site%2F2024s%2Fabs%2F0916-BPAGE.pdf"
+    },
+    {
+      "year": 2024,
+      "type": "poster",
+      "title": "모바일 기반 반려견 헬스케어를 위한 모니터링 시스템 설계에 관한 연구",
+      "authors": "임승민, 박지원, 최승우, 하광준, 김준서, 오정헌, 김현근",
+      "venue": {
+        "ko": "한국통신학회 하계종합학술발표회, 39D-P-18",
+        "en": "KICS Summer Conference, 39D-P-18"
+      },
+      "url": "https://conf.kics.or.kr/2024s/downloadProgram?type=program#page=145",
+      "source": {
+        "ko": "발표 프로그램",
+        "en": "Program"
+      },
+      "translation": "Design of a Mobile Monitoring System for Canine Health"
+    },
+    {
+      "year": 2022,
+      "type": "journal",
+      "title": {
+        "ko": "해군분석모델용 AI-CGF를 위한 시나리오 생성 모델 설계(I): 진화학습",
+        "en": "Design of Scenario Creation Model for AI-CGF based on Naval Operations, Resources Analysis Model(I): Evolutionary Learning"
+      },
+      "authors": {
+        "ko": "김현근, 강정석, 박강문, 김재우, 김장현, 박범준, 지승도",
+        "en": "Hyun-geun Kim, Jung-seok Gang, Kang-moon Park, Jae-U Kim, Jang-hyun Kim, Bum-joon Park, Sung-do Chi"
+      },
+      "venue": {
+        "ko": "한국군사과학기술학회지 25(6), 617–627",
+        "en": "Journal of the KIMST 25(6), 617–627"
+      },
+      "doi": "10.9766/KIMST.2022.25.6.617",
+      "pdf": "https://jkimst.org/upload/pdf/JKIMS-25-6-617.pdf"
+    },
+    {
+      "year": 2022,
+      "type": "journal",
+      "title": "Event-Based Emergency Detection for Safe Drone",
+      "authors": "Isaac Kim, Hyun-geun Kim, In-young Kim, Sung-yup Ohn, Sung-do Chi",
+      "venue": "Applied Sciences 12(17), 8501",
+      "doi": "10.3390/app12178501"
+    },
+    {
+      "year": 2022,
+      "type": "conference",
+      "title": {
+        "ko": "실내 주행 로봇의 종방향 및 횡방향 제어 성능 향상을 위한 모방학습 기반 하이브리드 제어 알고리즘 설계",
+        "en": "Design of an AI-powered Hybrid Control Algorithm using Imitation Learning for Enhanced Driving Performance"
+      },
+      "authors": "명진희, 이선명, 이은재, 김현근, 신동훈",
+      "venue": {
+        "ko": "제37회 제어로봇시스템학회 학술대회, 355–356",
+        "en": "37th ICROS Annual Conference, 355–356"
+      },
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11103588",
+      "source": "DBpia"
+    },
+    {
+      "year": 2021,
+      "type": "conference",
+      "title": {
+        "ko": "강건 HSV 필터를 적용한 CNN 기반의 인간행동복제를 통한 서비스 로봇차량 제어 알고리즘 구현",
+        "en": "Naturalistic Control of Autonomous Service Robot Vehicle with Robust HSV filter"
+      },
+      "authors": "조홍주, 명진희, 이선명, 신동훈, 김현근",
+      "venue": {
+        "ko": "대한기계학회 IT융합부문 춘계학술대회, 3–4",
+        "en": "KSME IT Convergence Spring Conference, 3–4"
+      },
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10567363",
+      "source": "DBpia"
+    },
+    {
+      "year": 2021,
+      "type": "conference",
+      "title": {
+        "ko": "6륜 서비스 로봇 차량의 코너링 성능 향상을 위한 CNN 기반 인간 주행패턴 복제 알고리즘 설계",
+        "en": "Design of Behavior Cloning Algorithm of Service Robot Vehicle for Enhanced Cornering Performance"
+      },
+      "authors": "명진희, 조홍주, 이선명, 신동훈, 김현근",
+      "venue": {
+        "ko": "대한기계학회 IT융합부문 춘계학술대회, 87–88",
+        "en": "KSME IT Convergence Spring Conference, 87–88"
+      },
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10567403",
+      "source": "DBpia"
+    },
+    {
+      "year": 2020,
+      "type": "journal",
+      "title": "Development of Deep Learning Based Human-Centered Threat Assessment for Application to Automated Driving Vehicle",
+      "authors": "Donghoon Shin, Hyun-geun Kim, Kang-moon Park, Kyongsu Yi",
+      "venue": "Applied Sciences 10(1), 253",
+      "doi": "10.3390/app10010253"
+    },
+    {
+      "year": 2019,
+      "type": "conference",
+      "title": "변형된 Flocking Algorithm과 LTE 통신을 이용한 편대 비행 시스템 설계",
+      "authors": {
+        "ko": "김현근, 강정석, 김인영, 윤보경, 공희산, 지승도",
+        "en": "Hyun-Geun Kim, Jung-Suk Kang, In-Young Kim, Bo-Kyeong Yoon, Hee-San Kong, Sung-Do Chi"
+      },
+      "venue": {
+        "ko": "항공우주시스템공학회 학술대회 발표집, 111–113",
+        "en": "SASE Fall Conference, 111–113"
+      },
+      "url": "https://www.riss.kr/link?id=A108469533",
+      "source": "RISS",
+      "translation": "Design of a Formation Flight System Using a Modified Flocking Algorithm and LTE Communications"
+    },
+    {
+      "year": 2018,
+      "type": "thesis",
+      "title": {
+        "ko": "감정 모델링을 이용한 대화형 인공지능 시스템 설계",
+        "en": "Design of Conversational Artificial Intelligence using Emotion Modeling"
+      },
+      "authors": {
+        "ko": "김현근",
+        "en": "Hyun-geun Kim"
+      },
+      "venue": {
+        "ko": "한국항공대학교 대학원 컴퓨터공학과 석사학위논문",
+        "en": "Master’s thesis, Computer Engineering, Korea Aerospace University"
+      },
+      "url": "https://m.riss.kr/search/detail/DetailView.do?control_no=23234ff04f588340ffe0bdc3ef48d419&p_mat_type=be54d9b8bc7cdb09",
+      "source": "RISS"
+    },
+    {
+      "year": 2016,
+      "type": "journal",
+      "title": {
+        "ko": "자율형 UAV 에이전트 검증을 위한 DEVS/Unity3D 연동 시스템 설계",
+        "en": "DEVS/Unity3D Integrated System Design for the Autonomous UAV Agent Testing"
+      },
+      "authors": {
+        "ko": "하선호, 김정호, 김현근, 신석훈, 지승도",
+        "en": "Sun-ho Ha, Jeong-ho Kim, Hyun-geun Kim, Suk-hoon Shin, Sung-do Chi"
+      },
+      "venue": {
+        "ko": "한국통신학회논문지 41(11), 1557–1565",
+        "en": "The Journal of Korean Institute of Communications and Information Sciences 41(11), 1557–1565"
+      },
+      "doi": "10.7840/kics.2016.41.11.1557",
+      "pdf": "https://engjournal.kics.or.kr/digital-library/manuscript/file/36098/NODE07064252.pdf"
+    },
+    {
+      "year": 2016,
+      "type": "conference",
+      "title": {
+        "ko": "메가번개 관측을 위한 초소형 위성 VisionCube 시스템 예비설계 연구",
+        "en": "Preliminary Design Results of the VisionCube System for Observing Megalightning"
+      },
+      "authors": "김세호, 백정훈, 박준현, 유영호, 김가람, 신성호, 김다윗, 김현근, 정동원, 한상혁, 공현철",
+      "venue": {
+        "ko": "한국항공우주학회 춘계학술대회 초록집, 322–324",
+        "en": "KSAS Spring Conference Abstracts, 322–324"
+      },
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07067984",
+      "source": "DBpia"
+    }
+  ]
+}
