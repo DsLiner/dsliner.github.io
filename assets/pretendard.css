@@ -1,0 +1,9 @@
+@font-face{
+  font-family:"Pretendard Variable";
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+  src:url("./PretendardVariable.woff2") format("woff2");
+}
+:root{--typeface:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+body,button,input,select,textarea,kbd{font-family:var(--typeface)}

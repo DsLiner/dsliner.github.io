@@ -1,6 +1,4 @@
-@font-face{font-family:"Wanted Sans";src:url(wanted-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Wanted Sans";src:url(wanted-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
-body{font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;color:#fff;background:#0e1660}
+body{line-height:1.6;color:#fff;background:#0e1660}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .sky{background:radial-gradient(60rem 34rem at 12% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6);overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
