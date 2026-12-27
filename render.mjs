@@ -115,7 +115,10 @@ ${cards.join('\n')}
   <section id="publications" aria-labelledby="pub-title">
     <div class="section-head">
       <h2 id="pub-title">${pubLabel}</h2>
-      <a href="https://orcid.org/0000-0002-9688-3199">ORCID<span aria-hidden="true"> ↗</span></a>
+      <div class="sources">
+        <a href="https://orcid.org/0000-0002-9688-3199">ORCID<span aria-hidden="true"> ↗</span></a>
+        <a href="https://scholar.google.com/citations?user=rq7bsrAAAAAJ&amp;hl=${lang}">Google Scholar<span aria-hidden="true"> ↗</span></a>
+      </div>
     </div>
     <div class="filters" role="group" aria-label="${ko ? '논문 유형' : 'Publication type'}" hidden>
 ${buttons.join('\n')}
