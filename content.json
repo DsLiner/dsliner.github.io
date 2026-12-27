@@ -239,6 +239,19 @@
       }
     },
     {
+      "year": 2017,
+      "type": "conference",
+      "title": "다중 에이전트를 이용한 캐릭터 기반 대화형 인공지능 설계",
+      "authors": "김현근, 김지선, 지승도",
+      "venue": {
+        "ko": "한국시뮬레이션학회 학술대회 논문집, 75–79",
+        "en": "Proceedings of the Korea Society for Simulation Conference, 75–79"
+      },
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=ko&cluster=16417262977968799820",
+      "source": "Scholar",
+      "translation": "Design of a Character-Based Conversational AI System Using Multiple Agents"
+    },
+    {
       "year": 2016,
       "type": "journal",
       "title": {
@@ -255,6 +268,21 @@
       },
       "doi": "10.7840/kics.2016.41.11.1557",
       "pdf": "https://engjournal.kics.or.kr/digital-library/manuscript/file/36098/NODE07064252.pdf"
+    },
+    {
+      "year": 2016,
+      "type": "conference",
+      "title": {
+        "ko": "큐브위성 VisionCube의 명령 및 데이터처리계 하드웨어 및 소프트웨어 설계 및 개발",
+        "en": "Design and Development of C&DHS Hardware and Software for the VisionCube Cubesat"
+      },
+      "authors": "김세호, 김현근, 김이삭, 정동원",
+      "venue": {
+        "ko": "한국항공우주학회 추계학술대회 초록집, 1086–1087",
+        "en": "KSAS Fall Conference Abstracts, 1086–1087"
+      },
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07090859",
+      "source": "DBpia"
     },
     {
       "year": 2016,
