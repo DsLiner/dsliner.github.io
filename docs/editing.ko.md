@@ -52,3 +52,10 @@ AI 연구 브리핑 카드는 [영어](https://research-briefing-papers.dsliner.
 - Google Play Console에서 사용하는 [개인정보 처리방침](https://dsliner.github.io/diskferry/privacy.html)과 [이용약관](https://dsliner.github.io/diskferry/terms.html) 주소는 유지합니다. 두 언어가 함께 담긴 이 문서들은 자동 생성 페이지와 별도로 관리합니다.
 - DiskFerry 화면 이미지는 앱 저장소의 화면 테스트(`ScreensTest`)로 실제 앱 화면을 캡처해 만들었습니다. 화면의 파일 이름은 예시입니다.
 - 모든 페이지에서 [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)를 직접 제공합니다. [라이선스](../assets/pretendard-OFL.txt)는 SIL Open Font License 1.1입니다. 글꼴 선언은 [assets/pretendard.css](../assets/pretendard.css) 한 곳에서 관리합니다.
+
+## 검색과 구독
+
+- `node render.mjs`로 홈과 함께 [사이트맵](../sitemap.xml), [robots.txt](../robots.txt), [영문](../rss.xml)·[한국어](../rss.ko.xml) 연구 실적 RSS를 갱신합니다. 정적 출력도 같이 커밋하세요. 연도만 있는 자료에는 임의의 상세 발행일을 넣지 않습니다. RSS 항목은 각 논문의 서지 위치로 연결됩니다.
+- 홈의 검색 제목·설명·공유 카드 대체 문구와 주제 이름은 언어 파일에서 수정합니다. 브리핑 주제와 구독 링크는 운영 사이트로 직접 연결합니다. 색인 대상에는 개인 홈과 DiskFerry의 대표 URL만 포함합니다.
+- 공유 카드 2종은 `assets/profile-{en,ko}.png`입니다. 카드 문구나 디자인 변경 시에만 Playwright와 Chromium을 설치한 환경에서 `node render-cards.cjs`를 먼저 실행합니다. 기존 Chromium 실행 파일은 `CHROMIUM_PATH`로 지정할 수 있습니다. 결과를 확인하고 `node render.mjs`로 공유 이미지 버전을 갱신합니다.
+- 검색 서비스에서 인증용 메타 태그를 발급받으면 [content.json](../content.json) 최상위의 선택 항목 `searchVerification`에 해당 공개 태그 이름과 값만 입력합니다. 지원하는 이름은 `google-site-verification`, `naver-site-verification`, `msvalidate.01`입니다. 계정 암호·쿠키·비공개 토큰을 넣지 마세요. 루트의 IndexNow 공개 확인 파일은 검색 서비스의 호스트 확인에 사용됩니다.

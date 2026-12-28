@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hyun-geun Kim · Publications RSS</title>
+    <link>https://dsliner.github.io/</link>
+    <atom:link href="https://dsliner.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <description>Browse articles, conference papers, posters, and theses by year or filter by publication type. Each record links to the paper or its publication details.</description>
+    <item>
+      <title>Mitigating Language Confusion for Multimodal Foundation Models via Confusion-Aware Preference Optimization Pipeline</title>
+      <link>https://dsliner.github.io/#publication-972808cf99917cfd</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-972808cf99917cfd</guid>
+      <category>Conference</category>
+      <description>2025 · IEEE/CVF ICCV Workshops · MMFM, 4224–4233 · Seunghyun Hwang, Sungjun Lim, Soyeon Shin, Hyun-geun Kim, Jungwon Lim, Juncheol Kim, Byungseok Kang, Daewoo Myoung</description>
+    </item>
+    <item>
+      <title>Design of AI-CGF for Analysis and Training in Warship Combat M&amp;S</title>
+      <link>https://dsliner.github.io/#publication-b0a130677566c9a6</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-b0a130677566c9a6</guid>
+      <category>Journal</category>
+      <description>2025 · IEEE Access 13, 146786–146793 · Hyun-Geun Kim, Jae-Woo Kim, Jin-Won Kim, Bum-Joon Park, Kang-Moon Park, Sung-do Chi</description>
+    </item>
+    <item>
+      <title>Threat Vector–Hierarchical Attack Representation Model-Based Threat Modeling and Security Assessment for Satellite Networks</title>
+      <link>https://dsliner.github.io/#publication-6a98c7e8348a899d</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-6a98c7e8348a899d</guid>
+      <category>Journal</category>
+      <description>2025 · Applied Sciences 15(5), 2751 · Junbeom Park, Taehoon Eom, Hyungeun Kim, Hyeonsu Park, Zizung Yoon, Jongsou Park</description>
+    </item>
+    <item>
+      <title>Design of AI-Powered Hybrid Control Algorithm of Robot Vehicle for Enhanced Driving Performance</title>
+      <link>https://dsliner.github.io/#publication-3bbd7bb58abdb5dc</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-3bbd7bb58abdb5dc</guid>
+      <category>Journal</category>
+      <description>2024 · IEEE Embedded Systems Letters 16(2), 94–97 · Hyun-Geun Kim, Jinhee Myoung, Sunmyung Lee, Kang-Moon Park, Donghoon Shin</description>
+    </item>
+    <item>
+      <title>The Impact of Virtual Try-On Technology on Purchase Facilitation and Return Reduction in Online Apparel Retail: An Empirical Study</title>
+      <link>https://dsliner.github.io/#publication-d88fa03bc310f81f</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-d88fa03bc310f81f</guid>
+      <category>Poster</category>
+      <description>2024 · KICS Summer Conference, 39D-P-24 · 최무현, 차승환, 장영근, 신봉진, 정찬희, 이유정, 김현근</description>
+    </item>
+    <item>
+      <title>Design of a Mobile Monitoring System for Canine Health</title>
+      <link>https://dsliner.github.io/#publication-b355b0f06401ce61</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-b355b0f06401ce61</guid>
+      <category>Poster</category>
+      <description>2024 · KICS Summer Conference, 39D-P-18 · 임승민, 박지원, 최승우, 하광준, 김준서, 오정헌, 김현근</description>
+    </item>
+    <item>
+      <title>Design of AI-CGF Agent for defense M&amp;S</title>
+      <link>https://dsliner.github.io/#publication-9a698bf91817ced5</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-9a698bf91817ced5</guid>
+      <category>Thesis</category>
+      <description>2024 · Doctoral dissertation, Computer Engineering, Korea Aerospace University · February 2024 · Hyun-geun Kim</description>
+    </item>
+    <item>
+      <title>Design of Scenario Creation Model for AI-CGF based on Naval Operations, Resources Analysis Model(I): Evolutionary Learning</title>
+      <link>https://dsliner.github.io/#publication-f3caaf5cde23d0b1</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-f3caaf5cde23d0b1</guid>
+      <category>Journal</category>
+      <description>2022 · Journal of the KIMST 25(6), 617–627 · Hyun-geun Kim, Jung-seok Gang, Kang-moon Park, Jae-U Kim, Jang-hyun Kim, Bum-joon Park, Sung-do Chi</description>
+    </item>
+    <item>
+      <title>Event-Based Emergency Detection for Safe Drone</title>
+      <link>https://dsliner.github.io/#publication-0c3ac25a5543fe40</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-0c3ac25a5543fe40</guid>
+      <category>Journal</category>
+      <description>2022 · Applied Sciences 12(17), 8501 · Isaac Kim, Hyun-geun Kim, In-young Kim, Sung-yup Ohn, Sung-do Chi</description>
+    </item>
+    <item>
+      <title>Design of an AI-powered Hybrid Control Algorithm using Imitation Learning for Enhanced Driving Performance</title>
+      <link>https://dsliner.github.io/#publication-2d79010b796afcef</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-2d79010b796afcef</guid>
+      <category>Conference</category>
+      <description>2022 · 37th ICROS Annual Conference, 355–356 · 명진희, 이선명, 이은재, 김현근, 신동훈</description>
+    </item>
+    <item>
+      <title>Naturalistic Control of Autonomous Service Robot Vehicle with Robust HSV filter</title>
+      <link>https://dsliner.github.io/#publication-1c9611374b52199f</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-1c9611374b52199f</guid>
+      <category>Conference</category>
+      <description>2021 · KSME IT Convergence Spring Conference, 3–4 · 조홍주, 명진희, 이선명, 신동훈, 김현근</description>
+    </item>
+    <item>
+      <title>Design of Behavior Cloning Algorithm of Service Robot Vehicle for Enhanced Cornering Performance</title>
+      <link>https://dsliner.github.io/#publication-ec634a3a352b089b</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-ec634a3a352b089b</guid>
+      <category>Conference</category>
+      <description>2021 · KSME IT Convergence Spring Conference, 87–88 · 명진희, 조홍주, 이선명, 신동훈, 김현근</description>
+    </item>
+    <item>
+      <title>Development of Deep Learning Based Human-Centered Threat Assessment for Application to Automated Driving Vehicle</title>
+      <link>https://dsliner.github.io/#publication-dc2d95651d14b826</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-dc2d95651d14b826</guid>
+      <category>Journal</category>
+      <description>2020 · Applied Sciences 10(1), 253 · Donghoon Shin, Hyun-geun Kim, Kang-moon Park, Kyongsu Yi</description>
+    </item>
+    <item>
+      <title>Design of a Formation Flight System Using a Modified Flocking Algorithm and LTE Communications</title>
+      <link>https://dsliner.github.io/#publication-5c5afc1fb9358ce1</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-5c5afc1fb9358ce1</guid>
+      <category>Conference</category>
+      <description>2019 · SASE Fall Conference, 111–113 · Hyun-Geun Kim, Jung-Suk Kang, In-Young Kim, Bo-Kyeong Yoon, Hee-San Kong, Sung-Do Chi</description>
+    </item>
+    <item>
+      <title>Design of Conversational Artificial Intelligence using Emotion Modeling</title>
+      <link>https://dsliner.github.io/#publication-6e708dd7e92d0b8f</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-6e708dd7e92d0b8f</guid>
+      <category>Thesis</category>
+      <description>2018 · Master’s thesis, Computer Engineering, Korea Aerospace University · August 2018 · Hyungeun Kim</description>
+    </item>
+    <item>
+      <title>Design of a Character-Based Conversational AI System Using Multiple Agents</title>
+      <link>https://dsliner.github.io/#publication-915bbe92691634dd</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-915bbe92691634dd</guid>
+      <category>Conference</category>
+      <description>2017 · Proceedings of the Korea Society for Simulation Conference, 75–79 · 김현근, 김지선, 지승도</description>
+    </item>
+    <item>
+      <title>DEVS/Unity3D Integrated System Design for the Autonomous UAV Agent Testing</title>
+      <link>https://dsliner.github.io/#publication-a99548f233ebb37c</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-a99548f233ebb37c</guid>
+      <category>Journal</category>
+      <description>2016 · The Journal of Korean Institute of Communications and Information Sciences 41(11), 1557–1565 · Sun-ho Ha, Jeong-ho Kim, Hyun-geun Kim, Suk-hoon Shin, Sung-do Chi</description>
+    </item>
+    <item>
+      <title>Design and Development of C&amp;DHS Hardware and Software for the VisionCube Cubesat</title>
+      <link>https://dsliner.github.io/#publication-15085d7f5a91d01f</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-15085d7f5a91d01f</guid>
+      <category>Conference</category>
+      <description>2016 · KSAS Fall Conference Abstracts, 1086–1087 · 김세호, 김현근, 김이삭, 정동원</description>
+    </item>
+    <item>
+      <title>Preliminary Design Results of the VisionCube System for Observing Megalightning</title>
+      <link>https://dsliner.github.io/#publication-dd5cf3ba2e589660</link>
+      <guid isPermaLink="true">https://dsliner.github.io/#publication-dd5cf3ba2e589660</guid>
+      <category>Conference</category>
+      <description>2016 · KSAS Spring Conference Abstracts, 322–324 · 김세호, 백정훈, 박준현, 유영호, 김가람, 신성호, 김다윗, 김현근, 정동원, 한상혁, 공현철</description>
+    </item>
+  </channel>
+</rss>

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const file = path => new URL(path, import.meta.url);
-const {projects, publications} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
+const {projects, publications, searchVerification = {}} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
 const language = value => /[가-힣]/.test(value) ? 'ko' : 'en';
@@ -68,6 +68,135 @@ function projectLink(project, code) {
   return (code === 'en' ? '' : '../') + project.folder + '/' + pathFor(code);
 }
 
+const feedName = lang => lang === 'en' ? 'rss.xml' : 'rss.ko.xml';
+const rssLabel = lang => getName(lang) + ' · ' + locales[lang].rssLabel;
+const briefingFeed = lang => new URL(lang === 'en' ? '/rss.en.xml' : '/rss.xml', projectURL(briefing,lang)).href;
+const topicIds = ['agents','rag','runtime','benchmark','rl','evolution'];
+const sourceLink = p => p.doi ? 'https://doi.org/' + p.doi : p.pdf || p.url;
+const citationId = p => 'publication-' + createHash('sha256').update(sourceLink(p)).digest('hex').slice(0,16);
+
+function discoveryMeta(lang) {
+  const t = locales[lang];
+  const title = escapeHtml(t.profileTitle);
+  const description = escapeHtml(t.description);
+  const social = `assets/profile-${lang}.png`;
+  const image = `${home}${social}?v=${version(social)}`;
+  const url = home + pathFor(lang);
+  const profile = {
+    '@context':'https://schema.org','@type':'ProfilePage','@id':url + '#profile', url,
+    inLanguage:lang, name:t.profileTitle, description:t.description,
+    mainEntity:{
+      '@type':'Person', '@id':home + '#person',
+      name:getName(lang), alternateName:[getName(lang === 'ko' ? 'en' : 'ko'),'DsLiner'],
+      url:home, description:t.bio,
+      alumniOf:{'@type':'CollegeOrUniversity', name:t.university},
+      knowsAbout:['AI agents','Reinforcement learning','Evolutionary learning','Modeling and simulation'],
+      sameAs:['https://github.com/DsLiner','https://orcid.org/0000-0002-9688-3199',
+              'https://scholar.google.com/citations?user=rq7bsrAAAAAJ']
+    }
+  };
+  const verification = Object.entries(searchVerification).map(([name,value]) => {
+    if (!['google-site-verification','naver-site-verification','msvalidate.01'].includes(name)
+        || typeof value !== 'string' || !/^[A-Za-z0-9_.=-]+$/.test(value)) {
+      throw Error('Check the public verification tokens in content.json');
+    }
+    return `<meta name="${name}" content="${value}">`;
+  });
+  return [
+    ...verification,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(rssLabel(lang))}" href="${home}${feedName(lang)}">`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(t.topicsFeed)}" href="${briefingFeed(lang)}">`,
+    '<meta name="robots" content="max-image-preview:large">',
+    '<meta property="og:type" content="profile">',
+    '<meta property="og:site_name" content="DsLiner">',
+    `<meta property="og:locale" content="${lang === 'ko' ? 'ko_KR' : 'en_US'}">`,
+    `<meta property="og:locale:alternate" content="${lang === 'ko' ? 'en_US' : 'ko_KR'}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:image" content="${image}">`,
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${escapeHtml(t.profileCard)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`,
+    `<meta name="twitter:image" content="${image}">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(t.profileCard)}">`,
+    '<script type="application/ld+json">' + JSON.stringify(profile).replaceAll('<','\\u003c') + '</script>'
+  ].join('\n');
+}
+
+function guideLinks(lang) {
+  const t = locales[lang];
+  const topics = topicIds.map(id => {
+    const url = new URL('/topics/' + id, projectURL(briefing,lang));
+    url.searchParams.set('lang',lang);
+    return `        <li><a href="${escapeHtml(url.href)}">${escapeHtml(t.topics[id])}</a></li>`;
+  });
+  return `    <aside class="reading-paths" aria-labelledby="guide-title">
+      <div class="section-head">
+        <h3 id="guide-title">${escapeHtml(t.topicsHeading)}</h3>
+        <a href="${briefingFeed(lang)}" type="application/rss+xml">${escapeHtml(t.topicsFeed)}<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <ul>
+${topics.join('\n')}
+      </ul>
+    </aside>`;
+}
+
+// The bibliography records publication years, not exact dates. Keep the
+// original identifiers stable and omit optional dates instead of inventing them.
+function renderFeed(lang) {
+  const t = locales[lang];
+  const url = home + pathFor(lang);
+  const items = [...publications].sort((a,b) => b.year-a.year).map(p => {
+    const target = url + '#' + citationId(p);
+    const title = lang === 'en' && p.translation ? p.translation : strings(p.title, lang);
+    const description = [p.year,strings(p.venue,lang),strings(p.authors,lang)].join(' · ');
+    return `    <item>
+      <title>${escapeHtml(title)}</title>
+      <link>${target}</link>
+      <guid isPermaLink="true">${target}</guid>
+      <category>${escapeHtml(t[p.type])}</category>
+      <description>${escapeHtml(description)}</description>
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeHtml(rssLabel(lang))}</title>
+    <link>${url}</link>
+    <atom:link href="${home}${feedName(lang)}" rel="self" type="application/rss+xml"/>
+    <language>${lang}</language>
+    <description>${escapeHtml(t.readme.research)}</description>
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
+// Only list self-canonical public pages emitted by this generator and the two
+// standalone DiskFerry documents. Legacy redirects stay out of the sitemap.
+function renderSitemap() {
+  const pages = ['', ...projects.filter(p => !p.url).map(p => p.folder + '/')];
+  const locations = pages.flatMap(folder => languages.map(lang => folder + pathFor(lang)));
+  locations.push('diskferry/privacy.html', 'diskferry/terms.html');
+  const urls = [...new Set(locations)].map(location => {
+    const html = readFileSync(file(location + (!location || location.endsWith('/') ? 'index.html' : '')), 'utf8');
+    if (!html.includes(`<link rel="canonical" href="${home}${location}">`) || /<meta[^>]*noindex/i.test(html)) {
+      throw Error('Check the canonical URL and indexing of ' + location);
+    }
+    return '  <url><loc>' + escapeHtml(home + location) + '</loc></url>';
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
 function render(lang) {
   const ko = lang === 'ko';
   const root = lang === 'en' ? '' : '../';
@@ -120,7 +249,7 @@ function render(lang) {
     const note = p.equal ? ` <span class="credit">(* ${text(t.credit)})</span>` : '';
     const title = text(p.title);
     const translation = (!ko && p.translation) ? `\n            <p><i>${text(t.translation)} · <span lang="en" dir="ltr">${text(p.translation)}</span></i></p>` : '';
-    return `        <li class="entry" data-type="${p.type}">
+    return `        <li class="entry" data-type="${p.type}" id="${citationId(p)}">
           <div>
             <h4 lang="${language(title)}" dir="auto"><a href="${escapeHtml(links[0][1])}">${title}</a></h4>${translation}
             <p><span lang="${language(authors)}" dir="ltr">${authors}</span>${note}</p>
@@ -138,16 +267,17 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
   const name = getName(lang);
   const projectLabel = text(t.projects);
   const pubLabel = text(t.publications);
-  const title = [name + ', Ph.D.',projectLabel,pubLabel].join(' · ');
+  const title = text(t.profileTitle);
   return `<!DOCTYPE html>
 <!-- Generated by render.mjs from content.json and locales/. -->
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DsLiner · ${title}</title>
+<title>${title}</title>
 <meta name="description" content="${text(t.description)}">
 ${alternateLinks(lang)}
+${discoveryMeta(lang)}
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/pretendard.css">
@@ -181,11 +311,13 @@ ${alternateLinks(lang)}
     <ul class="projects">
 ${cards.join('\n')}
     </ul>
+${guideLinks(lang)}
   </section>
   <section id="publications" aria-labelledby="pub-title">
     <div class="section-head">
       <h2 id="pub-title">${pubLabel}</h2>
       <div class="sources">
+        <a href="${root}${feedName(lang)}" type="application/rss+xml">${text(t.rssLabel)}</a>
         <a href="https://orcid.org/0000-0002-9688-3199">ORCID<span aria-hidden="true"> ↗</span></a>
         <a href="https://scholar.google.com/citations?user=rq7bsrAAAAAJ&amp;hl=${lang}">Google Scholar<span aria-hidden="true"> ↗</span></a>
       </div>
@@ -360,7 +492,13 @@ for (const code of languages) {
   writeFileSync(file(path + 'index.html'), render(code));
   writeFileSync(file('diskferry/' + path + 'index.html'), renderDisk(code));
   writeFileSync(file(readme(code)), renderReadme(code));
+  writeFileSync(file(feedName(code)), renderFeed(code));
 }
+writeFileSync(file('sitemap.xml'), renderSitemap());
+writeFileSync(file('robots.txt'), `User-agent: *
+Allow: /
+Sitemap: ${home}sitemap.xml
+`);
 
 // Keep previously published URLs usable without maintaining more translations.
 function redirectToEnglish(section) {

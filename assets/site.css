@@ -130,3 +130,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
   .entry{break-inside:avoid}
   #publications{margin-top:16px}
 }
+
+/* Language-specific reading paths to the live AI Research Briefing. */
+.reading-paths{margin-top:24px;padding:18px 22px;background:var(--tint);border-radius:20px}
+.reading-paths .section-head{margin:0 0 10px;gap:4px 14px}
+.reading-paths h3{font-size:1.075rem;letter-spacing:-.015em;margin:0}
+.reading-paths ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.reading-paths li a{display:block;background:var(--bg);color:var(--link);padding:8px 14px;border:1px solid var(--line);border-radius:20px;font-weight:600;font-size:.94rem;line-height:1.4;text-decoration:none}
+.reading-paths li a:hover{border-color:var(--link);text-underline-offset:3px}
+.reading-paths .section-head a{font-size:.9rem}
+.entry[id]{scroll-margin-top:16px}
+@media (max-width:480px){
+  .reading-paths{margin-top:18px;padding:16px}
+  .reading-paths li a{padding:8px 12px;font-size:.9rem}
+}

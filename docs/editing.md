@@ -52,3 +52,10 @@ The AI Research Briefing card opens the live reader directly in [English](https:
 - Google Play Console uses [the privacy policy](https://dsliner.github.io/diskferry/privacy.html) and [the terms of service](https://dsliner.github.io/diskferry/terms.html). Preserve both URLs. These bilingual files are maintained separately from the generated pages.
 - DiskFerry screenshots come from the app repository’s `ScreensTest` UI tests. They show the real app with sample filenames.
 - The site self-hosts [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9) under the [SIL Open Font License 1.1](../assets/pretendard-OFL.txt). Maintain the shared font declaration in [assets/pretendard.css](../assets/pretendard.css).
+
+## Search and subscriptions
+
+- Run `node render.mjs` and commit the refreshed [sitemap](../sitemap.xml), [robots.txt](../robots.txt), [English](../rss.xml) and [Korean](../rss.ko.xml) publication feeds alongside both home pages. Each item points to a citation on this site. Records with only a year omit the optional publication date.
+- Edit each locale to update search titles, descriptions, social card alternatives and topic names. Topic guides and the briefing feed link to the live AI Research Briefing site. The sitemap includes the portfolio and DiskFerry canonical URLs and skips redirects.
+- The checked-in cards are `assets/profile-{en,ko}.png`. Only when revising these cards, run `node render-cards.cjs` with Playwright and Chromium installed. Set `CHROMIUM_PATH` to use an existing executable. Review both cards, then run `node render.mjs` to refresh the image versions.
+- Add only issued public ownership tags to the optional top-level `searchVerification` object in [content.json](../content.json), keyed by `google-site-verification`, `naver-site-verification` or `msvalidate.01`. Keep credentials, cookies and private tokens out of this repository. The public IndexNow verification file at the site root identifies the host.
