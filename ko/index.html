@@ -35,10 +35,11 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pretendard.css">
-<link rel="stylesheet" href="../assets/site.css?v=464d202432da">
+<link rel="stylesheet" href="../assets/site.css?v=1b29628a1759">
 <link rel="stylesheet" href="../assets/languages.css?v=e86afd9668e0">
 <script defer src="../assets/languages.js?v=2db4052c76c2"></script>
 <script defer src="../assets/publications.js"></script>
+<script defer src="../assets/analytics.js?v=80970c3fbb88" data-measurement-id="G-NF4RGX84P1"></script>
 </head>
 <body>
 <div class="page">
@@ -62,6 +63,17 @@
       </a>
     </nav>
   </header>
+  <aside id="analytics-choice" aria-labelledby="analytics-heading" hidden>
+    <div>
+      <h2 id="analytics-heading" tabindex="-1">방문 통계 수집을 허용하시겠어요?</h2>
+      <p>동의하시면 Google 애널리틱스가 쿠키를 사용해 이 연구자 소개 페이지의 방문 수와 유입 사이트를 집계합니다. 선택은 화면 하단에서 언제든 변경할 수 있습니다. <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침 ↗</a></p>
+      <p role="status" hidden>이 브라우저에 선택을 저장할 수 없어 현재 페이지의 통계 수집을 껐습니다.</p>
+    </div>
+    <div class="analytics-actions">
+      <button type="button" id="analytics-no" data-withdraw="동의 철회">거부</button>
+      <button type="button" id="analytics-yes" data-keep="허용 유지">허용</button>
+    </div>
+  </aside>
   <main>
   <section id="projects" aria-labelledby="project-title">
     <div class="section-head"><h2 id="project-title">프로젝트</h2></div>
@@ -315,6 +327,7 @@
   </main>
   <footer>
     <a href="https://github.com/DsLiner" dir="ltr">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
+    <button type="button" id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" data-enabled="방문 통계 설정 · 켜짐" data-disabled="방문 통계 설정 · 꺼짐" hidden>방문 통계 설정</button>
     <a href="#top">맨 위로 ↑</a>
   </footer>
 </div>

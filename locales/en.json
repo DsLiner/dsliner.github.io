@@ -13,6 +13,19 @@
   "researchAreas": "AI agents · Reinforcement learning · Open source",
   "rssLabel": "Publications RSS",
   "topicsHeading": "AI Research Briefing guides",
+  "analytics": {
+    "heading": "Allow visit statistics?",
+    "explanation": "With your permission, Google Analytics uses cookies to count visits to this profile and show which sites readers come from. You can change your choice in the footer.",
+    "privacy": "Google Privacy Policy",
+    "accept": "Allow",
+    "decline": "Decline",
+    "withdraw": "Withdraw consent",
+    "keep": "Keep enabled",
+    "settings": "Analytics settings",
+    "enabled": "Analytics settings · On",
+    "disabled": "Analytics settings · Off",
+    "unavailable": "Your browser could not save this choice. Analytics is off on this page."
+  },
   "topicsFeed": "Briefing RSS",
   "topics": {
     "agents": "AI agents",

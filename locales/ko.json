@@ -14,6 +14,19 @@
   "rssLabel": "연구 실적 RSS",
   "topicsHeading": "AI 브리핑 주제별 가이드",
   "topicsFeed": "브리핑 RSS",
+  "analytics": {
+    "heading": "방문 통계 수집을 허용하시겠어요?",
+    "explanation": "동의하시면 Google 애널리틱스가 쿠키를 사용해 이 연구자 소개 페이지의 방문 수와 유입 사이트를 집계합니다. 선택은 화면 하단에서 언제든 변경할 수 있습니다.",
+    "privacy": "Google 개인정보처리방침",
+    "accept": "허용",
+    "decline": "거부",
+    "withdraw": "동의 철회",
+    "keep": "허용 유지",
+    "settings": "방문 통계 설정",
+    "enabled": "방문 통계 설정 · 켜짐",
+    "disabled": "방문 통계 설정 · 꺼짐",
+    "unavailable": "이 브라우저에 선택을 저장할 수 없어 현재 페이지의 통계 수집을 껐습니다."
+  },
   "topics": {
     "agents": "AI 에이전트",
     "rag": "RAG",
