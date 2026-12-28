@@ -517,7 +517,10 @@ for (const code of languages) {
   writeFileSync(file(feedName(code)), renderFeed(code));
 }
 const canonicalUrls = publicUrls();
-writeFileSync(file('sitemap.xml'), renderSitemap(canonicalUrls));
+const sitemapXml = renderSitemap(canonicalUrls);
+writeFileSync(file('sitemap.xml'), sitemapXml);
+// Keep the bytes identical when testing sitemap retrieval under a second path.
+writeFileSync(file('sitemap-pages.xml'), sitemapXml);
 writeFileSync(file('sitemap.txt'), canonicalUrls.join('\n') + '\n');
 // The second verified host mirrors the profile sitemap for cross-site discovery.
 const profileMirror = new URL('/sitemap-profile.xml', projectURL(briefing, 'en'));
