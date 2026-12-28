@@ -519,9 +519,12 @@ for (const code of languages) {
 const canonicalUrls = publicUrls();
 writeFileSync(file('sitemap.xml'), renderSitemap(canonicalUrls));
 writeFileSync(file('sitemap.txt'), canonicalUrls.join('\n') + '\n');
+// The second verified host mirrors the profile sitemap for cross-site discovery.
+const profileMirror = new URL('/sitemap-profile.xml', projectURL(briefing, 'en'));
 writeFileSync(file('robots.txt'), `User-agent: *
 Allow: /
 Sitemap: ${home}sitemap.xml
+Sitemap: ${profileMirror.href}
 `);
 
 // Keep previously published URLs usable without maintaining more translations.
