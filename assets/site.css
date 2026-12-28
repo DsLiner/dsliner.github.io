@@ -36,6 +36,15 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
   .card h3{font-size:3rem}
 }
 
+/* Newly published repositories have no local artwork or detail page. */
+.card.repository{display:flex;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:20px}
+.repository .about{align-self:stretch;min-width:0;padding:24px 28px}
+.repository .repo-label{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;font-weight:700;color:var(--link)}
+.repository h3{font-size:clamp(1.25rem,4vw,1.6rem);margin-top:10px}
+.repository p{color:var(--soft);max-width:52ch}
+.repository:hover{border-color:var(--link)}
+.repository:hover h3{text-decoration:underline;text-underline-offset:.16em}
+
 /* DiskFerry: sky, and the sea in front of the picture */
 .diskferry{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
 .diskferry .state{background:#ffc05a;color:#18236e}

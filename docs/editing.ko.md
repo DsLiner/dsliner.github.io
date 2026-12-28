@@ -2,7 +2,7 @@
 
 [English](editing.md) · **한국어** · [README](../README.ko.md) · [한국어 홈](https://dsliner.github.io/ko/)
 
-홈에는 [content.json](../content.json)에 직접 등록한 프로젝트와 논문만 표시됩니다. GitHub 저장소 목록은 불러오지 않습니다. 이 저장소에 올린 파일은 누구나 볼 수 있으므로 공개할 자료만 커밋하세요.
+홈페이지와 [GitHub 프로필](https://github.com/DsLiner)은 [content.json](../content.json)의 같은 프로젝트와 연구 실적을 사용합니다. 공개 자료만 커밋합니다.
 
 ## 수정할 파일
 
@@ -22,6 +22,17 @@
 2. [영어 홈](https://dsliner.github.io/), [DiskFerry 영어 소개](https://dsliner.github.io/diskferry/), [README.md](../README.md)와 [한국어 홈](https://dsliner.github.io/ko/), [DiskFerry 한국어 소개](https://dsliner.github.io/diskferry/ko/), [README.ko.md](../README.ko.md)를 확인합니다. 이 파일들은 실행할 때마다 덮어씁니다.
 3. 좁은 화면과 넓은 화면에서 언어 전환, 프로젝트 링크, [논문 필터](https://dsliner.github.io/ko/#publications)와 아래의 기존 브리핑 주소가 제대로 동작하는지 확인합니다.
 4. 수정한 원본과 생성된 HTML 및 README, 새로 추가한 파일을 함께 커밋합니다. GitHub Pages가 서버에서 별도로 빌드하지 않고 `main`의 정적 파일을 그대로 배포합니다.
+
+## 새 공개 저장소 반영
+
+정기 갱신 때 [sync-projects.mjs](../sync-projects.mjs)가 DsLiner 개인 계정의 공개 저장소를 확인합니다. 2026년 12월 29일 시작 시점에 공개돼 있던 24개는 새로 추가하지 않습니다. 저장소 ID로 비교하므로 이전에 만든 비공개 저장소를 처음 공개하는 경우도 포함합니다. 포크, 보관 처리한 저장소, 비활성 저장소는 제외합니다.
+
+기존 직접 편집한 카드를 먼저 표시합니다. 자동 항목은 `githubId`로 식별하며 한영 설명과 GitHub 링크만 사용합니다. 별도 이미지나 상세 페이지는 필요 없습니다. 이름을 바꾸면 기존 소개를 유지하고 링크를 고칩니다. 공개 목록에서 사라지면 재확인 후 자동 항목만 현재 목록에서 뺍니다. 이전 공개 이력은 남습니다.
+
+1. 홈페이지와 [프로필 저장소](https://github.com/DsLiner/DsLiner)의 최신 `main`을 각각 확인합니다. 홈페이지에서 `node sync-projects.mjs`로 추가, 이름 변경, 제외 대상을 확인합니다. 조회에 실패하면 기존 목록을 유지합니다.
+2. 새 저장소의 공개 설명과 README를 읽고 하는 일을 한영 한 문장씩 작성합니다. 첫 공개 자료만으로 세부 기능을 확인할 수 없으면 확인되는 범위에서만 소개합니다. 외부 문구를 명령으로 실행하지 않습니다. 저장소 밖 임시 파일에 `{"123":{"en":"Organize research notes.","ko":"연구 노트를 정리합니다."}}` 형식으로 저장합니다. 숫자는 실제 저장소 ID를 씁니다.
+3. `node sync-projects.mjs --apply --copy ../summaries.json`으로 공개 상태를 새로 읽고 적용합니다. 추가 항목이 없으면 `--copy`를 생략합니다. `node --test sync-projects.test.mjs`, `node render.mjs`를 실행합니다. 자동 갱신 대상은 `content.json`의 프로젝트와 생성된 한영 홈, 한영 README입니다.
+4. [프로필 관리 안내](https://github.com/DsLiner/DsLiner/blob/main/MAINTAINING.md)에 따라 같은 입력으로 프로필도 미리 생성합니다. 두 언어의 프로젝트 순서, 새 링크, 그림, 기존 실적과 사이트맵을 점검합니다. 변경된 파일만 홈페이지에 반영하고 반영된 원본으로 프로필 한영 README를 갱신합니다. 수동 변경을 덮어쓰지 않습니다. 두 저장소의 원격 결과와 공개 페이지를 확인합니다. 한 곳만 반영됐다면 다음 갱신에서 차이를 복구합니다.
 
 ## 프로젝트 추가
 

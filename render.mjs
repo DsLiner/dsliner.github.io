@@ -221,6 +221,16 @@ function render(lang) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(p.folder)) throw new Error(`Invalid folder ${p.folder}`);
     const path = root + p.folder + '/';
     const href = projectLink(p, lang);
+    if (p.githubId) {
+      if (href !== 'https://github.com/DsLiner/' + p.name) throw Error('Check GitHub project link');
+      return `      <li><a class="card repository" href="${escapeHtml(href)}">
+        <div class="about">
+          <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span>
+          <h3>${text(p.name)}</h3>
+          <p>${text(p.description)}</p>
+        </div>
+      </a></li>`;
+    }
     return `      <li><a class="card ${p.folder}" href="${escapeHtml(href)}">
         <img class="art" src="${path}assets/card-${lang}.webp" width="1120" height="904" alt="">
         <div class="about">
@@ -461,6 +471,10 @@ function renderReadme(lang) {
     `[${locales[code].language}](${readme(code)})`).join(' · ');
   const entries = projects.map(p => {
     const href = new URL(projectLink(p,lang), site).href;
+    if (p.githubId) {
+      const label = value => escapeHtml(strings(value,lang)).replace(/[\\[\]*`_~]/g, '\\$&');
+      return `### [${label(p.name)}](${href}) · GitHub\n\n${label(p.description)}`;
+    }
     const status = p.status ? ` · ${strings(p.status,lang)}` : '';
     let extra = '';
     if (p.folder === 'diskferry') extra = `\n\n[${t.disk.engine}](${engineLink(lang)})`;

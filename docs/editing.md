@@ -2,7 +2,7 @@
 
 **English** · [한국어](editing.ko.md) · [README](../README.md) · [Website](https://dsliner.github.io/)
 
-This public repository contains a curated portfolio. The site displays the projects and publications you list in [content.json](../content.json). It never imports a list of GitHub repositories. Commit only material intended for public access.
+The site and [GitHub profile](https://github.com/DsLiner) share the projects and publications in [content.json](../content.json). Commit only material intended for public access.
 
 ## Where to edit
 
@@ -22,6 +22,17 @@ Keep the same keys and array order in both files. Preserve the placeholders `{co
 2. Check the [English homepage](https://dsliner.github.io/), [DiskFerry page](https://dsliner.github.io/diskferry/) and [README.md](../README.md), then the [Korean homepage](https://dsliner.github.io/ko/), [DiskFerry page](https://dsliner.github.io/diskferry/ko/) and [README.ko.md](../README.ko.md). The generator overwrites these files on each run.
 3. Test language switching, project links, [publication filters](https://dsliner.github.io/#publications) and the legacy briefing links below. Check both narrow and wide layouts.
 4. Commit the inputs, generated HTML, generated READMEs and any new assets together. GitHub Pages serves the static files on `main` without a server-side build.
+
+## Sync newly public projects
+
+The regular refresh runs [sync-projects.mjs](../sync-projects.mjs) against the public repositories owned by DsLiner. It skips the 24 IDs already public at setup on December 29, 2026 (KST), forks, archived repositories and disabled repositories. An older private project can qualify when first made public.
+
+Curated cards stay first. Managed entries use a stable `githubId`, bilingual text and a direct GitHub link. They need no image or local page. Renames keep the existing descriptions. A second public scan checks withdrawals before removing managed entries from the current list. History remains public.
+
+1. Check the latest homepage and [profile](https://github.com/DsLiner/DsLiner) main branches. Preview changes with `node sync-projects.mjs`. Preserve the current list on errors.
+2. For each addition, use the public description and README as source material for a short factual description in each language. Keep the temporary JSON outside the repository. Use the actual ID in place of the example in `{"123":{"en":"Organize research notes.","ko":"연구 노트를 정리합니다."}}`.
+3. Run `node sync-projects.mjs --apply --copy ../summaries.json` to refresh and apply. Omit `--copy` when there are no additions. Run `node --test sync-projects.test.mjs` and `node render.mjs`.
+4. Preview both [profile READMEs](https://github.com/DsLiner/DsLiner/blob/main/MAINTAINING.md) from the same data. Check order, links, images, publications and sitemaps. Publish only changed project data, localized homepage HTML and READMEs. Then update the profile READMEs from the published homepage data. Respect manual edits, verify both public versions and reconcile any incomplete updates on the next run.
 
 ## Add a project
 
