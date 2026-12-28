@@ -179,17 +179,21 @@ ${items.join('\n')}
 
 // Only list self-canonical public pages emitted by this generator and the two
 // standalone DiskFerry documents. Legacy redirects stay out of the sitemap.
-function renderSitemap() {
+function publicUrls() {
   const pages = ['', ...projects.filter(p => !p.url).map(p => p.folder + '/')];
   const locations = pages.flatMap(folder => languages.map(lang => folder + pathFor(lang)));
   locations.push('diskferry/privacy.html', 'diskferry/terms.html');
-  const urls = [...new Set(locations)].map(location => {
+  return [...new Set(locations)].map(location => {
     const html = readFileSync(file(location + (!location || location.endsWith('/') ? 'index.html' : '')), 'utf8');
     if (!html.includes(`<link rel="canonical" href="${home}${location}">`) || /<meta[^>]*noindex/i.test(html)) {
       throw Error('Check the canonical URL and indexing of ' + location);
     }
-    return '  <url><loc>' + escapeHtml(home + location) + '</loc></url>';
+    return home + location;
   });
+}
+
+function renderSitemap(locations) {
+  const urls = locations.map(url => '  <url><loc>' + escapeHtml(url) + '</loc></url>');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
@@ -494,7 +498,9 @@ for (const code of languages) {
   writeFileSync(file(readme(code)), renderReadme(code));
   writeFileSync(file(feedName(code)), renderFeed(code));
 }
-writeFileSync(file('sitemap.xml'), renderSitemap());
+const canonicalUrls = publicUrls();
+writeFileSync(file('sitemap.xml'), renderSitemap(canonicalUrls));
+writeFileSync(file('sitemap.txt'), canonicalUrls.join('\n') + '\n');
 writeFileSync(file('robots.txt'), `User-agent: *
 Allow: /
 Sitemap: ${home}sitemap.xml
