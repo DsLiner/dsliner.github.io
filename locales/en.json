@@ -8,7 +8,7 @@
   "publications": "Publications",
   "bio": "I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.",
   "profileTitle": "Hyun-geun Kim, Ph.D. | AI Agents, Reinforcement Learning & Open Source",
-  "description": "Explore Hyun-geun Kim’s research on AI agents, reinforcement learning and simulation. Read publications, browse open-source projects and follow AI Research Briefing and DiskFerry.",
+  "description": "Explore Hyun-geun Kim’s research on AI agents, reinforcement learning and simulation. Read publications, browse open-source projects and follow AI Research Briefing and DiskCargo.",
   "profileCard": "Hyun-geun Kim, Ph.D. · AI agents, reinforcement learning and open source",
   "researchAreas": "AI agents · Reinforcement learning · Open source",
   "rssLabel": "Publications RSS",
@@ -50,7 +50,7 @@
   "briefingText": "Explore the methods, results, and limitations of trending AI papers.",
   "briefingStatus": "Updated daily",
   "briefingLanguage": "Available in English and Korean",
-  "diskText": "Save files to an NTFS drive connected to your Android phone.",
+  "diskText": "Read and write files on NTFS drives without rooting your Android device.",
   "diskStatus": "Coming to Google Play",
   "readme": {
     "home": "Website",
@@ -59,20 +59,20 @@
     "update": "Edit the project list and publications in {content}. Update the translated text in {locale}. Run {build} with Node.js 18 or later to regenerate the site and README files in English and Korean. No packages are required.",
     "publish": "Commit the source files and the generated pages together. GitHub Pages publishes the contents of {main}. Only include material intended for public access.",
     "instructions": "Editing guide",
-    "legal": "Keep the privacy policy and terms of service at their current URLs. Google Play uses both addresses."
+    "legal": "Keep the previous privacy policy and terms of service URLs available for Google Play."
   },
   "disk": {
-    "title": "Save files to NTFS drives from your phone",
-    "description": "Save, move and delete files on NTFS drives from an Android phone or tablet. No root needed. Use Samsung DeX for desktop controls.",
+    "title": "Read and write NTFS drives on Android",
+    "description": "DiskCargo lets you read and write files on NTFS USB drives from Android without root access. Copy files over 4 GB and drag and drop folders in Samsung DeX.",
     "headline": "Your NTFS drive, no longer read-only.",
-    "lead": "If your phone can only read a Windows-formatted NTFS drive, open it with DiskFerry to save, move and delete files. No root needed.",
+    "lead": "With DiskCargo, you can save photos and videos to an NTFS drive that Android opens as read-only. Copy files and folders in either direction without rooting your device.",
     "desktop": "On Samsung DeX, it works like a PC app",
     "steps": [
       "Drag files from My Files onto the drive or from the drive into another window.",
       "Right-click for a menu and use familiar shortcuts like Ctrl+C, Ctrl+V, F2 and Delete.",
       "Keep working in other windows while files copy."
     ],
-    "alt": "Three files being dragged onto a folder in DiskFerry on Samsung DeX",
+    "alt": "Three files being dragged onto a folder in DiskCargo on Samsung DeX",
     "caption": "The actual app with sample files",
     "transfer": "Between phone and drive",
     "files": [
@@ -82,8 +82,8 @@
     ],
     "safety": "Protecting your files",
     "safeguards": [
-      "DiskFerry reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.",
-      "If the drive wasn’t safely removed from Windows, DiskFerry opens it in read-only mode and explains why.",
+      "DiskCargo reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.",
+      "If the drive wasn’t safely removed from Windows, DiskCargo opens it in read-only mode and explains why.",
       "Choose Safely remove to finish saving your files and see when you can unplug the drive."
     ],
     "requirements": "What you need",
@@ -97,6 +97,6 @@
     "terms": "Terms of service",
     "engine": "NTFS engine source code",
     "other": "Other DsLiner projects",
-    "trademarks": "NTFS and Windows are trademarks of Microsoft Corporation. Samsung DeX is a trademark of Samsung Electronics. Neither company is affiliated with or endorses DiskFerry."
+    "trademarks": "NTFS and Windows are trademarks of Microsoft Corporation. Samsung DeX is a trademark of Samsung Electronics. Neither company is affiliated with or endorses DiskCargo."
   }
 }

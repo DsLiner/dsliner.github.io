@@ -7,7 +7,7 @@ function repo(id,name,extra={}) {
     html_url:'https://github.com/DsLiner/'+name, fork:false, archived:false, disabled:false, ...extra};
 }
 const base=[repo(1513835323,'dsliner.github.io'),repo(1515311128,'DsLiner'),repo(35535220,'old-name-changed')];
-const manual=[{folder:'ai-briefing'},{folder:'diskferry'}];
+const manual=[{folder:'ai-briefing'},{folder:'diskcargo'}];
 const project=repo(10,'My_Repo.v2',{created_at:'2011-01-01',description:'ignored metadata'});
 const labels={10:{ko:'연구 노트를 정리합니다.',en:'Organize research notes.'}};
 

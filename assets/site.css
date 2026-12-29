@@ -23,7 +23,7 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin:0;padding:0;list-style:none}
 .projects li{container-type:inline-size;display:grid}
 .card{background:var(--ink)}
-.card:not(.diskferry){color:var(--bg)}
+.card:not(.diskcargo){color:var(--bg)}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;color:#fff;text-decoration:none}
 .card .art{display:block;width:100%;height:auto}
 .card .about{position:relative;flex:1;padding:12px 28px 30px}
@@ -45,19 +45,19 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
 .repository:hover{border-color:var(--link)}
 .repository:hover h3{text-decoration:underline;text-underline-offset:.16em}
 
-/* DiskFerry: sky, and the sea in front of the picture */
-.diskferry{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
-.diskferry .state{background:#ffc05a;color:#18236e}
-.diskferry .art{margin-bottom:-4px}
-.diskferry .about{background:linear-gradient(#1e30b4,#141f86)}
-.diskferry .about::before,.diskferry::after{content:"";position:absolute;left:0;right:0;height:26px;background:url(../diskferry/assets/wave.svg) center top repeat-x}
-.diskferry .about::before{top:-16px;height:17px;background-size:306px 17px}
-.diskferry::after{display:none}
+/* DiskCargo: sky, and the sea in front of the picture */
+.diskcargo{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
+.diskcargo .state{background:#ffc05a;color:#18236e}
+.diskcargo .art{margin-bottom:-4px}
+.diskcargo .about{background:linear-gradient(#1e30b4,#141f86)}
+.diskcargo .about::before,.diskcargo::after{content:"";position:absolute;left:0;right:0;height:26px;background:url(../diskcargo/assets/wave.svg) center top repeat-x}
+.diskcargo .about::before{top:-16px;height:17px;background-size:306px 17px}
+.diskcargo::after{display:none}
 @container (min-width:720px){
-  .diskferry .about{background:none}
-  .diskferry .about::before{display:none}
-  .diskferry .art{margin-bottom:22px}
-  .diskferry::after{display:block;bottom:0;height:52px;background:url(../diskferry/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
+  .diskcargo .about{background:none}
+  .diskcargo .about::before{display:none}
+  .diskcargo .art{margin-bottom:22px}
+  .diskcargo::after{display:block;bottom:0;height:52px;background:url(../diskcargo/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
 }
 
 /* AI Research Briefing */

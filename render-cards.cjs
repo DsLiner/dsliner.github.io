@@ -28,7 +28,7 @@ async function build() {
       .rings i:nth-child(2){background:#81a4fc}.rings i:last-child{background:#315de0}
       </style><body><header>${logo} DsLiner</header><div class="rings"><i></i><i></i><i></i></div>
       <h1>${lang==='ko'?'김현근':'Hyun-geun Kim'}<small>Ph.D.</small></h1><p></p>
-      <footer>dsliner.github.io${lang==='ko'?'/ko/':'/'}<span>AI Research Briefing &nbsp; + &nbsp; DiskFerry</span></footer>
+      <footer>dsliner.github.io${lang==='ko'?'/ko/':'/'}<span>AI Research Briefing &nbsp; + &nbsp; DiskCargo</span></footer>
       </body></html>`);
       await page.locator('p').evaluate((el, value) => el.textContent = value, t.researchAreas);
       await page.evaluate(() => document.fonts.ready);

@@ -23,8 +23,8 @@
       }
     },
     {
-      "name": "DiskFerry",
-      "folder": "diskferry",
+      "name": "DiskCargo",
+      "folder": "diskcargo",
       "description": {
         "message": "diskText"
       },
