@@ -544,12 +544,11 @@ writeFileSync(file('sitemap.xml'), sitemapXml);
 // Keep the bytes identical when testing sitemap retrieval under a second path.
 writeFileSync(file('sitemap-pages.xml'), sitemapXml);
 writeFileSync(file('sitemap.txt'), canonicalUrls.join('\n') + '\n');
-// The second verified host mirrors the profile sitemap for cross-site discovery.
-const profileMirror = new URL('/sitemap-profile.xml', projectURL(briefing, 'en'));
+// Advertise only the sitemaps regenerated with the current canonical URLs.
 writeFileSync(file('robots.txt'), `User-agent: *
 Allow: /
 Sitemap: ${home}sitemap.xml
-Sitemap: ${profileMirror.href}
+Sitemap: ${home}sitemap-pages.xml
 `);
 
 // Keep previously published URLs usable without maintaining more translations.
