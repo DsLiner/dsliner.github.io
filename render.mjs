@@ -379,7 +379,8 @@ function renderDisk(lang) {
   const title = 'DiskCargo · ' + text(d.title);
   const legal = lang === 'ko' ? '#ko' : '';
   const paragraphs = lines => lines.map(s => `<p>${text(s)}</p>`).join('\n        ');
-  const facts = [[d.transfer,d.files], [d.safety,d.safeguards], [d.requirements,d.needs]];
+  const parts = [['files',d.manage,d.files,d.filesAlt], ['nas',d.nas,d.shares,d.nasAlt]];
+  const facts = [[d.drive,d.plug], [d.safety,d.safeguards], [d.requirements,d.needs]];
   const app = {
     '@context':'https://schema.org', '@type':'MobileApplication',
     name:'DiskCargo', operatingSystem:'Android 8.0+', applicationCategory:'UtilitiesApplication',
@@ -435,6 +436,15 @@ ${illustration}
 </div>
 <main class="sea">
   <div class="wrap">
+${parts.map(([name, heading, lines, alt]) => `    <section class="part" id="${name}">
+      <div>
+        <h2>${text(heading)}</h2>
+        ${paragraphs(lines)}
+      </div>
+      <figure>
+        <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}" loading="lazy">
+      </figure>
+    </section>`).join('\n')}
     <section class="dex">
       <div>
         <h2>${text(d.desktop)}</h2>
