@@ -63,7 +63,7 @@
   },
   "disk": {
     "title": "NTFS file manager for Android, with NAS access",
-    "description": "Save files from your Android phone to NTFS drives without reformatting them, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.",
+    "description": "Save files from your Android phone to NTFS drives without reformatting, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.",
     "headline": "Your NTFS drive, no longer read-only.",
     "lead": "Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. No root needed.",
     "manage": "Manage the files on your phone, too",
@@ -72,7 +72,7 @@
       "Copy, move, rename and delete files and folders, and create new folders.",
       "Send files in any direction, from phone to drive or from NAS to phone. Files over 4 GB work, too.",
       "Sort the list by name, date, size or type.",
-      "Copies to and from a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip."
+      "Copies to and from a drive or NAS go on while you use other apps. No file is overwritten unless you say so."
     ],
     "filesAlt": "The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete",
     "nas": "Your NAS in the same app",
