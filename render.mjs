@@ -370,6 +370,10 @@ ${sections.join('\n')}
 `;
 }
 
+const contact = 'rgdkdlel4@gmail.com';
+const mail = ([subject, ...lines]) => escapeHtml('mailto:' + contact + '?subject=' + encodeURIComponent(subject) +
+  '&body=' + encodeURIComponent(lines.join('\r\n')));
+
 function renderDisk(lang) {
   const root = lang === 'en' ? '' : '../';
   const shared = root + '../';
@@ -389,6 +393,13 @@ function renderDisk(lang) {
         <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}"${lazy ? ' loading="lazy"' : ''}>
       </figure>
     </section>`;
+  const actions = [
+    `<p><a class="button" href="${mail(d.test.application)}">${text(d.test.apply)}</a></p>
+          <p class="hint">${text(d.test.address)} <span class="address" dir="ltr">${contact.replace('@', '@<wbr>')}</span></p>`,
+    `<p><a class="button quiet" href="https://play.google.com/apps/testing/app.diskcargo">${text(d.test.join)}</a></p>
+          <p class="hint">${text(d.test.trouble)}</p>`,
+    `<p><a class="button quiet" href="${mail(d.test.report)}">${text(d.test.feedback)}</a></p>
+          <p class="hint">${text(d.test.stay)}</p>`];
   const facts = [[d.drive,d.plug], [d.safety,d.safeguards], [d.requirements,d.needs]];
   const app = {
     '@context':'https://schema.org', '@type':'MobileApplication',
@@ -436,6 +447,7 @@ ${alternateLinks(lang,'diskcargo/')}
         <h1>${text(d.headline)}</h1>
         <p class="lead">${text(d.lead)}</p>
         <p class="status">${text(t.diskStatus)}</p>
+        <p><a class="button" href="#test">${text(d.test.call)}</a></p>
       </div>
       <div class="scene">
 ${illustration}
@@ -445,6 +457,20 @@ ${illustration}
 </div>
 <main class="sea">
   <div class="wrap">
+    <section class="test" id="test">
+      <h2>${text(d.test.heading)}</h2>
+      <div class="about">
+        ${paragraphs(d.test.about).replace('{needs}', `<a href="#needs">${text(d.requirements)}</a>`)}
+      </div>
+      <ol role="list">
+${d.test.steps.map(([heading, line], i) => `        <li${i === 2 ? ' id="feedback"' : ''}>
+          <h3>${text(heading)}</h3>
+          <p>${text(line)}</p>
+          ${actions[i]}
+        </li>`).join('\n')}
+      </ol>
+      <p class="hint">${text(d.test.privacy)}</p>
+    </section>
 ${part(parts[0])}
     <section class="fold" id="fold">
       <h2>${text(d.fold).replace(/\S+-\S+/g, '<span>$&</span>')}</h2>
@@ -473,7 +499,7 @@ ${part(parts[1], true)}
       </figure>
     </section>
     <div class="facts">
-${facts.map(([heading, lines]) => `      <section>
+${facts.map(([heading, lines]) => `      <section${lines === d.needs ? ' id="needs"' : ''}>
         <h2>${text(heading)}</h2>
         ${paragraphs(lines)}
       </section>`).join('\n')}
@@ -487,7 +513,7 @@ ${facts.map(([heading, lines]) => `      <section>
       <a href="${root}privacy.html${legal}">${text(d.privacy)}</a>
       <a href="${root}terms.html${legal}">${text(d.terms)}</a>
       <a href="${engineLink(lang)}">${text(d.engine)}</a>
-      <a href="mailto:rgdkdlel4@gmail.com" dir="ltr">rgdkdlel4@gmail.com</a>
+      <a href="mailto:${contact}" dir="ltr">${contact}</a>
       <a href="${shared}${pathFor(lang)}#projects">${text(d.other)}</a>
     </nav>
     <p>${text(d.trademarks)}</p>

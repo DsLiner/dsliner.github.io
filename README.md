@@ -16,7 +16,7 @@ Explore the methods, results, and limitations of trending AI papers.
 
 Available in English and Korean · [English](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en) · [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko)
 
-### [DiskCargo](https://dsliner.github.io/diskcargo/) · Coming to Google Play
+### [DiskCargo](https://dsliner.github.io/diskcargo/) · In closed testing in South Korea
 
 A file manager for your phone, NTFS drives and NAS. It saves files to NTFS drives without reformatting them.
 

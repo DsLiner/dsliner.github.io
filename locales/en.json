@@ -51,7 +51,7 @@
   "briefingStatus": "Updated daily",
   "briefingLanguage": "Available in English and Korean",
   "diskText": "A file manager for your phone, NTFS drives and NAS. It saves files to NTFS drives without reformatting them.",
-  "diskStatus": "Coming to Google Play",
+  "diskStatus": "In closed testing in South Korea",
   "readme": {
     "home": "Website",
     "guide": "Maintaining this site",
@@ -66,6 +66,47 @@
     "description": "Save files from your Android phone or foldable to NTFS drives without reformatting, no root needed. A file manager for your phone, NTFS drives and NAS.",
     "headline": "Your NTFS drive, no longer read-only.",
     "lead": "Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. No root needed. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. On a book-style foldable, you can browse two of them side by side.",
+    "test": {
+      "call": "Apply to test",
+      "heading": "Testers wanted",
+      "about": [
+        "DiskCargo is in closed testing, so it doesn’t show up when you search Google Play. Only accounts on the tester list can install it.",
+        "For now, you can join only if your Google Play country is South Korea. You don’t need an NTFS drive or a NAS. See “{needs}” for supported devices. Back up important files before testing."
+      ],
+      "steps": [
+        [
+          "Apply",
+          "Send the email address of your Google Play account and your device model. To see which account you use, tap your profile picture in the Play Store app."
+        ],
+        [
+          "Join",
+          "Once you get a reply saying you’re on the tester list, join with the Google account you named in your email. You can’t join before that, and it may take a few more hours to work."
+        ],
+        [
+          "Try it",
+          "Install DiskCargo from the Google Play link you see after joining, and report anything that doesn’t work or could be better. Please stay in the test for at least 14 days, ideally until the public release."
+        ]
+      ],
+      "apply": "Apply by email",
+      "address": "You can also write to this address:",
+      "application": [
+        "DiskCargo tester application",
+        "Email address of your Google Play account: ",
+        "Device model (phone or tablet): ",
+        "NTFS drive or NAS (if any): "
+      ],
+      "join": "Join the closed test",
+      "trouble": "If you can’t sign in, open this page in Chrome.",
+      "feedback": "Send feedback",
+      "report": [
+        "DiskCargo test feedback",
+        "Device model: ",
+        "Feedback or problem: ",
+        "If something went wrong, copy the “Diagnostic log” from the app menu before you close the app, and paste it here."
+      ],
+      "stay": "Google Play requires at least 12 testers to stay in the test together for 14 days in a row before the public release.",
+      "privacy": "The email you send to apply is used only to add you to the tester list in Google Play Console and run the test. That email and your entry on the list are deleted when the test ends, or earlier if you ask."
+    },
     "manage": "Manage the files on your phone, too",
     "files": [
       "Switch between your phone (internal storage), your drives and your NAS with tabs, and browse their folders.",
@@ -134,7 +175,7 @@
       "A NAS has to be on the same network as your phone and support SMB 2 or later.",
       "DiskCargo doesn’t open or play files. Copy a file to your phone and open it with another app."
     ],
-    "price": "Free with ads. A single purchase removes all ads.",
+    "price": "Free with ads. After the public release, a single purchase will remove all ads.",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "engine": "NTFS engine source code",
