@@ -1,4 +1,10 @@
 {
+  "analyticsMeasurementId": "G-NF4RGX84P1",
+  "searchVerification": {
+    "google-site-verification": "K4xUUH6LaSYLk0LO_Wv_q_DAGPtXZyN70guGnMhPqrY",
+    "naver-site-verification": "50b63b84828a973bbb7883432ce1dda4e5ddf06e",
+    "msvalidate.01": "50D274E2544105904961583176426C4F"
+  },
   "projects": [
     {
       "name": {
@@ -17,8 +23,8 @@
       }
     },
     {
-      "name": "DiskFerry",
-      "folder": "diskferry",
+      "name": "DiskCargo",
+      "folder": "diskcargo",
       "description": {
         "message": "diskText"
       },

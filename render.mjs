@@ -1,9 +1,12 @@
-// Generate the localized portfolio, DiskFerry pages and READMEs. Run with node render.mjs.
+// Generate the localized portfolio, DiskCargo pages and READMEs. Run with node render.mjs.
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const file = path => new URL(path, import.meta.url);
-const {projects, publications} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
+const {projects, publications, searchVerification = {}, analyticsMeasurementId} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
+if (analyticsMeasurementId && !/^G-[A-Z0-9]{6,16}$/.test(analyticsMeasurementId)) {
+  throw new Error('Check the GA4 measurement ID');
+}
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
 const language = value => /[가-힣]/.test(value) ? 'ko' : 'en';
@@ -24,13 +27,13 @@ const thesis = publications.find(p => p.url?.endsWith('/200000746083'));
 const briefing = projects.find(p => p.folder === 'ai-briefing');
 const strings = (value, code) => typeof value === 'string' ? value :
   value.message ? locales[code][value.message] : value[code] ?? value.en;
-const scene = readFileSync(file('diskferry/scene.svg'), 'utf8').trim();
+const scene = readFileSync(file('diskcargo/scene.svg'), 'utf8').trim();
 const version = path => createHash('sha256').update(readFileSync(file(path))).digest('hex').slice(0,12);
 const styleVersion = version('assets/site.css');
-const engineLink = code => 'https://github.com/DsLiner/DiskFerry-engine/blob/main/' + readme(code);
+const engineLink = code => 'https://github.com/DsLiner/DiskCargo-engine/blob/main/' + readme(code);
 const menuVersion = version('assets/languages.css');
 const scriptVersion = version('assets/languages.js');
-const diskVersion = version('diskferry/assets/home.css');
+const diskVersion = version('diskcargo/assets/home.css');
 
 function validate(reference, value, key) {
   if (typeof reference === 'string') {
@@ -68,6 +71,139 @@ function projectLink(project, code) {
   return (code === 'en' ? '' : '../') + project.folder + '/' + pathFor(code);
 }
 
+const feedName = lang => lang === 'en' ? 'rss.xml' : 'rss.ko.xml';
+const rssLabel = lang => getName(lang) + ' · ' + locales[lang].rssLabel;
+const briefingFeed = lang => new URL(lang === 'en' ? '/rss.en.xml' : '/rss.xml', projectURL(briefing,lang)).href;
+const topicIds = ['agents','rag','runtime','benchmark','rl','evolution'];
+const sourceLink = p => p.doi ? 'https://doi.org/' + p.doi : p.pdf || p.url;
+const citationId = p => 'publication-' + createHash('sha256').update(sourceLink(p)).digest('hex').slice(0,16);
+
+function discoveryMeta(lang) {
+  const t = locales[lang];
+  const title = escapeHtml(t.profileTitle);
+  const description = escapeHtml(t.description);
+  const social = `assets/profile-${lang}.png`;
+  const image = `${home}${social}?v=${version(social)}`;
+  const url = home + pathFor(lang);
+  const profile = {
+    '@context':'https://schema.org','@type':'ProfilePage','@id':url + '#profile', url,
+    inLanguage:lang, name:t.profileTitle, description:t.description,
+    mainEntity:{
+      '@type':'Person', '@id':home + '#person',
+      name:getName(lang), alternateName:[getName(lang === 'ko' ? 'en' : 'ko'),'DsLiner'],
+      url:home, description:t.bio,
+      alumniOf:{'@type':'CollegeOrUniversity', name:t.university},
+      knowsAbout:['AI agents','Reinforcement learning','Evolutionary learning','Modeling and simulation'],
+      sameAs:['https://github.com/DsLiner','https://orcid.org/0000-0002-9688-3199',
+              'https://scholar.google.com/citations?user=rq7bsrAAAAAJ']
+    }
+  };
+  const verification = Object.entries(searchVerification).map(([name,value]) => {
+    if (!['google-site-verification','naver-site-verification','msvalidate.01'].includes(name)
+        || typeof value !== 'string' || !/^[A-Za-z0-9_.=-]+$/.test(value)) {
+      throw Error('Check the public verification tokens in content.json');
+    }
+    return `<meta name="${name}" content="${value}">`;
+  });
+  return [
+    ...verification,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(rssLabel(lang))}" href="${home}${feedName(lang)}">`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(t.topicsFeed)}" href="${briefingFeed(lang)}">`,
+    '<meta name="robots" content="max-image-preview:large">',
+    '<meta property="og:type" content="profile">',
+    '<meta property="og:site_name" content="DsLiner">',
+    `<meta property="og:locale" content="${lang === 'ko' ? 'ko_KR' : 'en_US'}">`,
+    `<meta property="og:locale:alternate" content="${lang === 'ko' ? 'en_US' : 'ko_KR'}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:image" content="${image}">`,
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${escapeHtml(t.profileCard)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`,
+    `<meta name="twitter:image" content="${image}">`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(t.profileCard)}">`,
+    '<script type="application/ld+json">' + JSON.stringify(profile).replaceAll('<','\\u003c') + '</script>'
+  ].join('\n');
+}
+
+function guideLinks(lang) {
+  const t = locales[lang];
+  const topics = topicIds.map(id => {
+    const url = new URL('/topics/' + id, projectURL(briefing,lang));
+    url.searchParams.set('lang',lang);
+    return `        <li><a href="${escapeHtml(url.href)}">${escapeHtml(t.topics[id])}</a></li>`;
+  });
+  return `    <aside class="reading-paths" aria-labelledby="guide-title">
+      <div class="section-head">
+        <h3 id="guide-title">${escapeHtml(t.topicsHeading)}</h3>
+        <a href="${briefingFeed(lang)}" type="application/rss+xml">${escapeHtml(t.topicsFeed)}<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <ul>
+${topics.join('\n')}
+      </ul>
+    </aside>`;
+}
+
+// The bibliography records publication years, not exact dates. Keep the
+// original identifiers stable and omit optional dates instead of inventing them.
+function renderFeed(lang) {
+  const t = locales[lang];
+  const url = home + pathFor(lang);
+  const items = [...publications].sort((a,b) => b.year-a.year).map(p => {
+    const target = url + '#' + citationId(p);
+    const title = lang === 'en' && p.translation ? p.translation : strings(p.title, lang);
+    const description = [p.year,strings(p.venue,lang),strings(p.authors,lang)].join(' · ');
+    return `    <item>
+      <title>${escapeHtml(title)}</title>
+      <link>${target}</link>
+      <guid isPermaLink="true">${target}</guid>
+      <category>${escapeHtml(t[p.type])}</category>
+      <description>${escapeHtml(description)}</description>
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeHtml(rssLabel(lang))}</title>
+    <link>${url}</link>
+    <atom:link href="${home}${feedName(lang)}" rel="self" type="application/rss+xml"/>
+    <language>${lang}</language>
+    <description>${escapeHtml(t.readme.research)}</description>
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
+// Only list self-canonical public pages emitted by this generator and the two
+// standalone DiskCargo documents. Legacy redirects stay out of the sitemap.
+function publicUrls() {
+  const pages = ['', ...projects.filter(p => !p.url).map(p => p.folder + '/')];
+  const locations = pages.flatMap(folder => languages.map(lang => folder + pathFor(lang)));
+  locations.push('diskcargo/privacy.html', 'diskcargo/terms.html');
+  return [...new Set(locations)].map(location => {
+    const html = readFileSync(file(location + (!location || location.endsWith('/') ? 'index.html' : '')), 'utf8');
+    if (!html.includes(`<link rel="canonical" href="${home}${location}">`) || /<meta[^>]*noindex/i.test(html)) {
+      throw Error('Check the canonical URL and indexing of ' + location);
+    }
+    return home + location;
+  });
+}
+
+function renderSitemap(locations) {
+  const urls = locations.map(url => '  <url><loc>' + escapeHtml(url) + '</loc></url>');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
 function render(lang) {
   const ko = lang === 'ko';
   const root = lang === 'en' ? '' : '../';
@@ -85,6 +221,16 @@ function render(lang) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(p.folder)) throw new Error(`Invalid folder ${p.folder}`);
     const path = root + p.folder + '/';
     const href = projectLink(p, lang);
+    if (p.githubId) {
+      if (href !== 'https://github.com/DsLiner/' + p.name) throw Error('Check GitHub project link');
+      return `      <li><a class="card repository" href="${escapeHtml(href)}">
+        <div class="about">
+          <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span>
+          <h3>${text(p.name)}</h3>
+          <p>${text(p.description)}</p>
+        </div>
+      </a></li>`;
+    }
     return `      <li><a class="card ${p.folder}" href="${escapeHtml(href)}">
         <img class="art" src="${path}assets/card-${lang}.webp" width="1120" height="904" alt="">
         <div class="about">
@@ -120,7 +266,7 @@ function render(lang) {
     const note = p.equal ? ` <span class="credit">(* ${text(t.credit)})</span>` : '';
     const title = text(p.title);
     const translation = (!ko && p.translation) ? `\n            <p><i>${text(t.translation)} · <span lang="en" dir="ltr">${text(p.translation)}</span></i></p>` : '';
-    return `        <li class="entry" data-type="${p.type}">
+    return `        <li class="entry" data-type="${p.type}" id="${citationId(p)}">
           <div>
             <h4 lang="${language(title)}" dir="auto"><a href="${escapeHtml(links[0][1])}">${title}</a></h4>${translation}
             <p><span lang="${language(authors)}" dir="ltr">${authors}</span>${note}</p>
@@ -138,23 +284,38 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
   const name = getName(lang);
   const projectLabel = text(t.projects);
   const pubLabel = text(t.publications);
-  const title = [name + ', Ph.D.',projectLabel,pubLabel].join(' · ');
+  const title = text(t.profileTitle);
+  const a = t.analytics;
+  const analytics = analyticsMeasurementId ? `
+  <aside id="analytics-choice" aria-labelledby="analytics-heading" hidden>
+    <div>
+      <h2 id="analytics-heading" tabindex="-1">${text(a.heading)}</h2>
+      <p>${text(a.explanation)} <a href="https://policies.google.com/privacy?hl=${lang}" target="_blank" rel="noopener noreferrer">${text(a.privacy)} ↗</a></p>
+      <p role="status" hidden>${text(a.unavailable)}</p>
+    </div>
+    <div class="analytics-actions">
+      <button type="button" id="analytics-no" data-withdraw="${text(a.withdraw)}">${text(a.decline)}</button>
+      <button type="button" id="analytics-yes" data-keep="${text(a.keep)}">${text(a.accept)}</button>
+    </div>
+  </aside>` : '';
   return `<!DOCTYPE html>
 <!-- Generated by render.mjs from content.json and locales/. -->
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DsLiner · ${title}</title>
+<title>${title}</title>
 <meta name="description" content="${text(t.description)}">
 ${alternateLinks(lang)}
+${discoveryMeta(lang)}
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/pretendard.css">
 <link rel="stylesheet" href="${root}assets/site.css?v=${styleVersion}">
 <link rel="stylesheet" href="${root}assets/languages.css?v=${menuVersion}">
 <script defer src="${root}assets/languages.js?v=${scriptVersion}"></script>
-<script defer src="${root}assets/publications.js"></script>
+<script defer src="${root}assets/publications.js"></script>${analyticsMeasurementId ? `
+<script defer src="${root}assets/analytics.js?v=${version('assets/analytics.js')}" data-measurement-id="${analyticsMeasurementId}"></script>` : ''}
 </head>
 <body>
 <div class="page">
@@ -174,18 +335,20 @@ ${alternateLinks(lang)}
       <a href="#publications">${pubLabel}</a>
       ${languageLink(lang)}
     </nav>
-  </header>
+  </header>${analytics}
   <main>
   <section id="projects" aria-labelledby="project-title">
     <div class="section-head"><h2 id="project-title">${projectLabel}</h2></div>
     <ul class="projects">
 ${cards.join('\n')}
     </ul>
+${guideLinks(lang)}
   </section>
   <section id="publications" aria-labelledby="pub-title">
     <div class="section-head">
       <h2 id="pub-title">${pubLabel}</h2>
       <div class="sources">
+        <a href="${root}${feedName(lang)}" type="application/rss+xml">${text(t.rssLabel)}</a>
         <a href="https://orcid.org/0000-0002-9688-3199">ORCID<span aria-hidden="true"> ↗</span></a>
         <a href="https://scholar.google.com/citations?user=rq7bsrAAAAAJ&amp;hl=${lang}">Google Scholar<span aria-hidden="true"> ↗</span></a>
       </div>
@@ -198,7 +361,8 @@ ${sections.join('\n')}
   </main>
   <footer>
     <a href="https://github.com/DsLiner" dir="ltr">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
-    <a href="#top">${text(t.back)} ↑</a>
+    ${analyticsMeasurementId ? `<button type="button" id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" data-enabled="${text(a.enabled)}" data-disabled="${text(a.disabled)}" hidden>${text(a.settings)}</button>
+    ` : ''}<a href="#top">${text(t.back)} ↑</a>
   </footer>
 </div>
 </body>
@@ -212,30 +376,38 @@ function renderDisk(lang) {
   const t = locales[lang];
   const d = t.disk;
   const text = escapeHtml;
-  const title = 'DiskFerry · ' + text(d.title);
+  const title = 'DiskCargo · ' + text(d.title);
   const legal = lang === 'ko' ? '#ko' : '';
   const paragraphs = lines => lines.map(s => `<p>${text(s)}</p>`).join('\n        ');
   const facts = [[d.transfer,d.files], [d.safety,d.safeguards], [d.requirements,d.needs]];
+  const app = {
+    '@context':'https://schema.org', '@type':'MobileApplication',
+    name:'DiskCargo', operatingSystem:'Android 8.0+', applicationCategory:'UtilitiesApplication',
+    url:home + 'diskcargo/' + pathFor(lang), inLanguage:lang, description:d.description,
+    author:{'@type':'Person', name:getName(lang), url:home + pathFor(lang)},
+    image:home + 'diskcargo/assets/preview-' + lang + '.png'
+  };
   const illustration = scene.replace('{{image}}', root + 'assets/phone-' + lang + '.webp')
     .replace('{{label}}', () => text(t.diskText));
   return `<!DOCTYPE html>
-<!-- Generated by render.mjs from locales/ and diskferry/scene.svg. -->
+<!-- Generated by render.mjs from locales/ and diskcargo/scene.svg. -->
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${text(d.description)}">
-${alternateLinks(lang,'diskferry/')}
+${alternateLinks(lang,'diskcargo/')}
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${text(d.description)}">
-<meta property="og:image" content="${home}diskferry/assets/preview-${lang}.png">
+<meta property="og:image" content="${home}diskcargo/assets/preview-${lang}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="${home}diskferry/${pathFor(lang)}">
+<meta property="og:url" content="${home}diskcargo/${pathFor(lang)}">
 <meta name="theme-color" content="#5a82ff">
+<script type="application/ld+json">${JSON.stringify(app).replaceAll('<','\\u003c')}</script>
 <link rel="stylesheet" href="${root}assets/base.css">
 <link rel="stylesheet" href="${root}assets/home.css?v=${diskVersion}">
 <link rel="preload" href="${shared}assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -246,7 +418,7 @@ ${alternateLinks(lang,'diskferry/')}
 <div class="sky">
   <div class="wrap">
     <header class="top">
-      <span class="brand" dir="ltr"><img src="${root}assets/logo.svg" alt="">DiskFerry</span>
+      <span class="brand" dir="ltr"><img src="${root}assets/logo.svg" alt="">DiskCargo</span>
       ${languageLink(lang)}
     </header>
     <div class="hero">
@@ -269,7 +441,7 @@ ${illustration}
         ${paragraphs(d.steps)}
       </div>
       <figure>
-        <img src="${root}assets/dex-${lang}.webp" width="1440" height="1069" alt="${text(d.alt)}">
+        <img src="${root}assets/dex-${lang}.webp" width="1024" height="720" alt="${text(d.alt)}">
         <figcaption>${text(d.caption)}</figcaption>
       </figure>
     </section>
@@ -307,9 +479,13 @@ function renderReadme(lang) {
     `[${locales[code].language}](${readme(code)})`).join(' · ');
   const entries = projects.map(p => {
     const href = new URL(projectLink(p,lang), site).href;
+    if (p.githubId) {
+      const label = value => escapeHtml(strings(value,lang)).replace(/[\\[\]*`_~]/g, '\\$&');
+      return `### [${label(p.name)}](${href}) · GitHub\n\n${label(p.description)}`;
+    }
     const status = p.status ? ` · ${strings(p.status,lang)}` : '';
     let extra = '';
-    if (p.folder === 'diskferry') extra = `\n\n[${t.disk.engine}](${engineLink(lang)})`;
+    if (p.folder === 'diskcargo') extra = `\n\n[${t.disk.engine}](${engineLink(lang)})`;
     if (p === briefing) extra = `\n\n${t.briefingLanguage} · [English](${projectURL(p,'en')}) · [한국어](${projectURL(p,'ko')})`;
     return `### [${strings(p.name,lang)}](${href})${status}\n\n${strings(p.description,lang)}${extra}`;
   });
@@ -347,7 +523,7 @@ ${r.legal}
 
 **${r.instructions}** · [English](docs/editing.md) · [한국어](docs/editing.ko.md)
 
-[${t.disk.privacy}](${home}diskferry/privacy.html${legal}) · [${t.disk.terms}](${home}diskferry/terms.html${legal})
+[${t.disk.privacy}](${home}diskcargo/privacy.html${legal}) · [${t.disk.terms}](${home}diskcargo/terms.html${legal})
 `;
 }
 
@@ -356,11 +532,24 @@ for (const code of languages) validate(locales.en, locales[code], code);
 for (const code of languages) {
   const path = pathFor(code);
   mkdirSync(file('./' + path), {recursive:true});
-  mkdirSync(file('diskferry/' + path), {recursive:true});
+  mkdirSync(file('diskcargo/' + path), {recursive:true});
   writeFileSync(file(path + 'index.html'), render(code));
-  writeFileSync(file('diskferry/' + path + 'index.html'), renderDisk(code));
+  writeFileSync(file('diskcargo/' + path + 'index.html'), renderDisk(code));
   writeFileSync(file(readme(code)), renderReadme(code));
+  writeFileSync(file(feedName(code)), renderFeed(code));
 }
+const canonicalUrls = publicUrls();
+const sitemapXml = renderSitemap(canonicalUrls);
+writeFileSync(file('sitemap.xml'), sitemapXml);
+// Keep the bytes identical when testing sitemap retrieval under a second path.
+writeFileSync(file('sitemap-pages.xml'), sitemapXml);
+writeFileSync(file('sitemap.txt'), canonicalUrls.join('\n') + '\n');
+// Advertise only the sitemaps regenerated with the current canonical URLs.
+writeFileSync(file('robots.txt'), `User-agent: *
+Allow: /
+Sitemap: ${home}sitemap.xml
+Sitemap: ${home}sitemap-pages.xml
+`);
 
 // Keep previously published URLs usable without maintaining more translations.
 function redirectToEnglish(section) {
@@ -371,7 +560,7 @@ function redirectToEnglish(section) {
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${target}">
-<title>${section ? 'DiskFerry' : 'DsLiner'} · English</title>
+<title>${section ? 'DiskCargo' : 'DsLiner'} · English</title>
 <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>
 <script>location.replace('../' + location.search + location.hash);</script>
 </head>
@@ -381,13 +570,43 @@ function redirectToEnglish(section) {
 }
 
 const formerPaths = ['ja','zh-CN','zh-TW','es','pt','fr','de','it','ru','tr','id','vi','th','hi','ar'];
-for (const section of ['', 'diskferry/']) {
+for (const section of ['', 'diskcargo/']) {
   const redirect = redirectToEnglish(section);
   for (const path of formerPaths) {
     const dir = file(section + path + '/');
     mkdirSync(dir, {recursive:true});
     writeFileSync(new URL('index.html', dir), redirect);
   }
+}
+
+// Bookmarks and Play Console links predate the app rename. Serve the policy
+// text directly on both paths, including the anchors used by Korean readers.
+mkdirSync(file('diskferry/'), {recursive:true});
+for (const name of ['privacy.html', 'terms.html']) {
+  const html = readFileSync(file('diskcargo/' + name), 'utf8');
+  writeFileSync(file('diskferry/' + name), html
+    .replaceAll('href="assets/', 'href="../diskcargo/assets/')
+    .replaceAll('src="assets/', 'src="../diskcargo/assets/')
+    .replace('href="./"', 'href="../diskcargo/"'));
+}
+for (const suffix of ['', 'ko', ...formerPaths]) {
+  const lang = suffix === 'ko' ? 'ko' : 'en';
+  const target = home + 'diskcargo/' + pathFor(lang);
+  const dir = file('diskferry/' + (suffix ? suffix + '/' : ''));
+  mkdirSync(dir, {recursive:true});
+  writeFileSync(new URL('index.html', dir), `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiskCargo</title>
+<link rel="canonical" href="${target}">
+<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+<script>location.replace('${target}' + location.search + location.hash);</script>
+</head>
+<body><a href="${target}">${lang === 'ko' ? 'DiskCargo 소개로 이동' : 'Continue to DiskCargo'}</a></body>
+</html>
+`);
 }
 
 // Preserve the old briefing URLs, including links with a paper ID.

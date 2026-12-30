@@ -16,11 +16,11 @@ Explore the methods, results, and limitations of trending AI papers.
 
 Available in English and Korean · [English](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en) · [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko)
 
-### [DiskFerry](https://dsliner.github.io/diskferry/) · Coming to Google Play
+### [DiskCargo](https://dsliner.github.io/diskcargo/) · Coming to Google Play
 
-Save files to an NTFS drive connected to your Android phone.
+Read and write files on NTFS drives without rooting your Android device.
 
-[NTFS engine source code](https://github.com/DsLiner/DiskFerry-engine/blob/main/README.md)
+[NTFS engine source code](https://github.com/DsLiner/DiskCargo-engine/blob/main/README.md)
 
 ## [Publications (19)](https://dsliner.github.io/#publications)
 
@@ -34,8 +34,8 @@ Edit the project list and publications in [`content.json`](content.json). Update
 
 Commit the source files and the generated pages together. GitHub Pages publishes the contents of `main`. Only include material intended for public access.
 
-Keep the privacy policy and terms of service at their current URLs. Google Play uses both addresses.
+Keep the previous privacy policy and terms of service URLs available for Google Play.
 
 **Editing guide** · [English](docs/editing.md) · [한국어](docs/editing.ko.md)
 
-[Privacy policy](https://dsliner.github.io/diskferry/privacy.html) · [Terms of service](https://dsliner.github.io/diskferry/terms.html)
+[Privacy policy](https://dsliner.github.io/diskcargo/privacy.html) · [Terms of service](https://dsliner.github.io/diskcargo/terms.html)

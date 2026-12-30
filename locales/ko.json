@@ -7,7 +7,34 @@
   "projects": "프로젝트",
   "publications": "논문",
   "bio": "AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 만드는 김현근(DsLiner)입니다.",
-  "description": "김현근(DsLiner)의 공개 프로젝트와 연구 논문을 소개합니다.",
+  "profileTitle": "김현근 박사 (DsLiner) | AI 에이전트·강화학습 연구 및 오픈소스",
+  "description": "김현근 박사(DsLiner)의 AI 에이전트·강화학습·시뮬레이션 연구와 오픈소스 프로젝트를 소개합니다. 논문과 학위논문, 매일 업데이트되는 AI 브리핑, DiskCargo를 살펴보세요.",
+  "profileCard": "김현근 박사 · AI 에이전트와 강화학습 연구 · 오픈소스",
+  "researchAreas": "AI 에이전트 · 강화학습 · 오픈소스",
+  "rssLabel": "연구 실적 RSS",
+  "topicsHeading": "AI 브리핑 주제별 가이드",
+  "topicsFeed": "브리핑 RSS",
+  "analytics": {
+    "heading": "방문 통계 수집을 허용하시겠어요?",
+    "explanation": "동의하시면 Google 애널리틱스가 쿠키를 사용해 이 연구자 소개 페이지의 방문 수와 유입 사이트를 집계합니다. 선택은 화면 하단에서 언제든 변경할 수 있습니다.",
+    "privacy": "Google 개인정보처리방침",
+    "accept": "허용",
+    "decline": "거부",
+    "withdraw": "동의 철회",
+    "keep": "허용 유지",
+    "settings": "방문 통계 설정",
+    "enabled": "방문 통계 설정 · 켜짐",
+    "disabled": "방문 통계 설정 · 꺼짐",
+    "unavailable": "이 브라우저에 선택을 저장할 수 없어 현재 페이지의 통계 수집을 껐습니다."
+  },
+  "topics": {
+    "agents": "AI 에이전트",
+    "rag": "RAG",
+    "runtime": "vLLM·GPU",
+    "benchmark": "모델 평가",
+    "rl": "강화학습",
+    "evolution": "진화학습"
+  },
   "back": "맨 위로",
   "filter": "논문 유형",
   "all": "전체",
@@ -23,7 +50,7 @@
   "briefingText": "주목받는 AI 논문의 핵심 방법과 실험 결과, 한계를 살펴보세요.",
   "briefingStatus": "매일 업데이트",
   "briefingLanguage": "한국어와 영어로 제공",
-  "diskText": "안드로이드 휴대폰에 연결한 NTFS 외장하드에 파일을 저장하세요.",
+  "diskText": "루팅 없이 안드로이드에서 NTFS 외장하드의 파일을 읽고 쓰세요.",
   "diskStatus": "Google Play 출시 준비 중",
   "readme": {
     "home": "홈페이지",
@@ -32,20 +59,20 @@
     "update": "프로젝트 목록과 논문은 {content}에서, 번역 문구는 {locale}에서 수정합니다. Node.js 18 이상에서 {build}를 실행하면 홈페이지와 README를 영어와 한국어로 다시 만듭니다. 별도로 설치할 패키지는 없습니다.",
     "publish": "원본과 생성된 페이지를 함께 커밋합니다. GitHub Pages는 {main}의 파일을 배포하므로 공개할 자료만 넣어 주세요.",
     "instructions": "편집 가이드",
-    "legal": "개인정보 처리방침과 서비스 약관 주소는 Google Play에서 사용하므로 변경하지 않습니다."
+    "legal": "Google Play에서 사용하는 기존 개인정보 처리방침과 서비스 약관 주소도 계속 유지합니다."
   },
   "disk": {
-    "title": "휴대폰에서 NTFS 외장하드에 저장하기",
-    "description": "휴대폰에 꽂은 NTFS 외장하드에 파일을 저장하고, 옮기고, 지우는 안드로이드 앱입니다. 루팅은 필요 없고, 삼성 DeX에서는 PC처럼 쓸 수 있습니다.",
+    "title": "안드로이드에서 NTFS 외장하드 읽기·쓰기",
+    "description": "DiskCargo로 안드로이드 휴대폰과 NTFS 외장하드 사이에 파일을 복사하세요. 루팅 없이 4GB가 넘는 동영상도 옮길 수 있고, 삼성 DeX에서는 파일을 끌어다 놓을 수 있습니다.",
     "headline": "보기만 되던 외장하드, 이제 저장도 됩니다.",
-    "lead": "휴대폰에서 Windows용 NTFS 외장하드가 읽기 전용으로 열린다면 DiskFerry를 사용해 보세요. 루팅 없이도 파일을 저장하고, 옮기고, 지울 수 있습니다.",
+    "lead": "안드로이드에서 읽기 전용으로 열리던 NTFS 외장하드에 사진과 동영상을 바로 저장하세요. DiskCargo를 쓰면 루팅 없이 휴대폰과 외장하드 사이에서 파일과 폴더를 주고받을 수 있습니다.",
     "desktop": "삼성 DeX에서는 PC처럼",
     "steps": [
       "‘내 파일’에서 끌어다 놓으면 외장하드에 저장됩니다. 반대로 다른 창으로 끌어낼 수도 있습니다.",
       "마우스 오른쪽 버튼 메뉴와 Ctrl+C, Ctrl+V, F2, Delete 같은 단축키를 그대로 씁니다.",
       "복사하는 동안 다른 창에서 하던 일을 계속할 수 있습니다."
     ],
-    "alt": "DeX 창에 띄운 DiskFerry에서 파일 세 개를 폴더 위로 끌어다 놓는 모습",
+    "alt": "DeX 창에 띄운 DiskCargo에서 파일 세 개를 폴더 위로 끌어다 놓는 모습",
     "caption": "실제 앱 화면이며, 파일은 예시입니다.",
     "transfer": "휴대폰과 외장하드 사이에서",
     "files": [
@@ -70,6 +97,6 @@
     "terms": "서비스 약관",
     "engine": "NTFS 엔진 소스 코드",
     "other": "DsLiner의 다른 프로젝트",
-    "trademarks": "NTFS와 Windows는 Microsoft Corporation의 상표이고, Samsung DeX는 삼성전자의 상표입니다. DiskFerry는 두 회사와 관련이 없으며, 두 회사의 보증이나 승인을 받지 않았습니다."
+    "trademarks": "NTFS와 Windows는 Microsoft Corporation의 상표이고, Samsung DeX는 삼성전자의 상표입니다. DiskCargo는 두 회사와 관련이 없으며, 두 회사의 보증이나 승인을 받지 않았습니다."
   }
 }

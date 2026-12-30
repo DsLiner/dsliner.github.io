@@ -16,11 +16,11 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 한국어와 영어로 제공 · [English](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en) · [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko)
 
-### [DiskFerry](https://dsliner.github.io/diskferry/ko/) · Google Play 출시 준비 중
+### [DiskCargo](https://dsliner.github.io/diskcargo/ko/) · Google Play 출시 준비 중
 
-안드로이드 휴대폰에 연결한 NTFS 외장하드에 파일을 저장하세요.
+루팅 없이 안드로이드에서 NTFS 외장하드의 파일을 읽고 쓰세요.
 
-[NTFS 엔진 소스 코드](https://github.com/DsLiner/DiskFerry-engine/blob/main/README.ko.md)
+[NTFS 엔진 소스 코드](https://github.com/DsLiner/DiskCargo-engine/blob/main/README.ko.md)
 
 ## [논문 (19)](https://dsliner.github.io/ko/#publications)
 
@@ -34,8 +34,8 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 원본과 생성된 페이지를 함께 커밋합니다. GitHub Pages는 `main`의 파일을 배포하므로 공개할 자료만 넣어 주세요.
 
-개인정보 처리방침과 서비스 약관 주소는 Google Play에서 사용하므로 변경하지 않습니다.
+Google Play에서 사용하는 기존 개인정보 처리방침과 서비스 약관 주소도 계속 유지합니다.
 
 **편집 가이드** · [English](docs/editing.md) · [한국어](docs/editing.ko.md)
 
-[개인정보 처리방침](https://dsliner.github.io/diskferry/privacy.html#ko) · [서비스 약관](https://dsliner.github.io/diskferry/terms.html#ko)
+[개인정보 처리방침](https://dsliner.github.io/diskcargo/privacy.html#ko) · [서비스 약관](https://dsliner.github.io/diskcargo/terms.html#ko)

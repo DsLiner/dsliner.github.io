@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://dsliner.github.io/sitemap.xml
+Sitemap: https://dsliner.github.io/sitemap-pages.xml

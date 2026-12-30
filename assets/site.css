@@ -23,7 +23,7 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin:0;padding:0;list-style:none}
 .projects li{container-type:inline-size;display:grid}
 .card{background:var(--ink)}
-.card:not(.diskferry){color:var(--bg)}
+.card:not(.diskcargo){color:var(--bg)}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;color:#fff;text-decoration:none}
 .card .art{display:block;width:100%;height:auto}
 .card .about{position:relative;flex:1;padding:12px 28px 30px}
@@ -36,19 +36,28 @@ a:focus-visible{outline:3px solid #ff9a2c;outline-offset:4px;border-radius:6px}
   .card h3{font-size:3rem}
 }
 
-/* DiskFerry: sky, and the sea in front of the picture */
-.diskferry{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
-.diskferry .state{background:#ffc05a;color:#18236e}
-.diskferry .art{margin-bottom:-4px}
-.diskferry .about{background:linear-gradient(#1e30b4,#141f86)}
-.diskferry .about::before,.diskferry::after{content:"";position:absolute;left:0;right:0;height:26px;background:url(../diskferry/assets/wave.svg) center top repeat-x}
-.diskferry .about::before{top:-16px;height:17px;background-size:306px 17px}
-.diskferry::after{display:none}
+/* Newly published repositories have no local artwork or detail page. */
+.card.repository{display:flex;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:20px}
+.repository .about{align-self:stretch;min-width:0;padding:24px 28px}
+.repository .repo-label{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;font-weight:700;color:var(--link)}
+.repository h3{font-size:clamp(1.25rem,4vw,1.6rem);margin-top:10px}
+.repository p{color:var(--soft);max-width:52ch}
+.repository:hover{border-color:var(--link)}
+.repository:hover h3{text-decoration:underline;text-underline-offset:.16em}
+
+/* DiskCargo: sky, and the sea in front of the picture */
+.diskcargo{background:radial-gradient(44rem 26rem at 8% -10%,rgba(255,255,255,.26),transparent),linear-gradient(120deg,#5a82ff,#304be4 50%,#1d2ca6)}
+.diskcargo .state{background:#ffc05a;color:#18236e}
+.diskcargo .art{margin-bottom:-4px}
+.diskcargo .about{background:linear-gradient(#1e30b4,#141f86)}
+.diskcargo .about::before,.diskcargo::after{content:"";position:absolute;left:0;right:0;height:26px;background:url(../diskcargo/assets/wave.svg) center top repeat-x}
+.diskcargo .about::before{top:-16px;height:17px;background-size:306px 17px}
+.diskcargo::after{display:none}
 @container (min-width:720px){
-  .diskferry .about{background:none}
-  .diskferry .about::before{display:none}
-  .diskferry .art{margin-bottom:22px}
-  .diskferry::after{display:block;bottom:0;height:52px;background:url(../diskferry/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
+  .diskcargo .about{background:none}
+  .diskcargo .about::before{display:none}
+  .diskcargo .art{margin-bottom:22px}
+  .diskcargo::after{display:block;bottom:0;height:52px;background:url(../diskcargo/assets/wave.svg) center top repeat-x,linear-gradient(#1e30b4,#141f86) 0 25px no-repeat}
 }
 
 /* AI Research Briefing */
@@ -95,6 +104,18 @@ a:hover:not(.card){color:var(--link);text-decoration:underline}
 .entry .credit{font-size:.875rem}
 .sources{flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+/* Ordinary page content, so the privacy choice never covers a project or citation. */
+#analytics-choice:not([hidden]){display:flex;gap:12px 24px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:0 0 28px}
+main+#analytics-choice{margin:32px 0 0}
+#analytics-choice>div:first-child{flex:1 1 28rem}
+#analytics-choice h2{font-size:1rem;letter-spacing:normal}
+#analytics-choice p{font-size:.9375rem;margin:4px 0 0}
+#analytics-choice a{color:var(--link);text-underline-offset:.2em}
+.analytics-actions{display:flex;gap:8px;flex-wrap:wrap}
+.analytics-actions button,#analytics-settings{font:inherit;font-size:.9375rem;font-weight:600;color:var(--link);cursor:pointer;background:none;border:0;padding:0}
+.analytics-actions button{min-height:44px;min-width:5rem;padding:8px 16px;background:var(--bg);border:1px solid var(--line);border-radius:24px}
+.analytics-actions button:hover,#analytics-settings:hover{text-decoration:underline;text-underline-offset:.2em}
+#analytics-choice :focus-visible,#analytics-settings:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 @media (max-width:700px){
   header{display:block}
   header nav{margin-top:16px}
@@ -124,9 +145,23 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border
   .filters button{font-size:.81rem}
 }
 @media print{
-  nav,.filters,footer{display:none}
+  nav,.filters,footer,#analytics-choice:not([hidden]){display:none}
   .card{print-color-adjust:exact;break-inside:avoid}
   :root{--bg:white;--ink:black;--soft:#333;--line:#ccc;--link:#253a73}
   .entry{break-inside:avoid}
   #publications{margin-top:16px}
+}
+
+/* Language-specific reading paths to the live AI Research Briefing. */
+.reading-paths{margin-top:24px;padding:18px 22px;background:var(--tint);border-radius:20px}
+.reading-paths .section-head{margin:0 0 10px;gap:4px 14px}
+.reading-paths h3{font-size:1.075rem;letter-spacing:-.015em;margin:0}
+.reading-paths ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.reading-paths li a{display:block;background:var(--bg);color:var(--link);padding:8px 14px;border:1px solid var(--line);border-radius:20px;font-weight:600;font-size:.94rem;line-height:1.4;text-decoration:none}
+.reading-paths li a:hover{border-color:var(--link);text-underline-offset:3px}
+.reading-paths .section-head a{font-size:.9rem}
+.entry[id]{scroll-margin-top:16px}
+@media (max-width:480px){
+  .reading-paths{margin-top:18px;padding:16px}
+  .reading-paths li a{padding:8px 12px;font-size:.9rem}
 }
