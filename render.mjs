@@ -407,7 +407,7 @@ ${alternateLinks(lang,'diskcargo/')}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="${home}diskcargo/${pathFor(lang)}">
-<meta name="theme-color" content="#5a82ff">
+<meta name="theme-color" content="#3f60f0">
 <script type="application/ld+json">${JSON.stringify(app).replaceAll('<','\\u003c')}</script>
 <link rel="stylesheet" href="${root}assets/base.css">
 <link rel="stylesheet" href="${root}assets/home.css?v=${diskVersion}">
@@ -436,13 +436,13 @@ ${illustration}
 </div>
 <main class="sea">
   <div class="wrap">
-${parts.map(([name, heading, lines, alt]) => `    <section class="part" id="${name}">
+${parts.map(([name, heading, lines, alt], i) => `    <section class="part" id="${name}">
       <div>
         <h2>${text(heading)}</h2>
         ${paragraphs(lines)}
       </div>
       <figure>
-        <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}" loading="lazy">
+        <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}"${i ? ' loading="lazy"' : ''}>
       </figure>
     </section>`).join('\n')}
     <section class="dex">
@@ -451,7 +451,7 @@ ${parts.map(([name, heading, lines, alt]) => `    <section class="part" id="${na
         ${paragraphs(d.steps)}
       </div>
       <figure>
-        <img src="${root}assets/dex-${lang}.webp" width="1024" height="720" alt="${text(d.alt)}">
+        <img src="${root}assets/dex-${lang}.webp" width="1024" height="720" alt="${text(d.alt)}" loading="lazy">
         <figcaption>${text(d.caption)}</figcaption>
       </figure>
     </section>

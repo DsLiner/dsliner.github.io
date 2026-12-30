@@ -4,24 +4,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DiskCargo · File manager for phone, NTFS drives and NAS</title>
-<meta name="description" content="DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.">
+<title>DiskCargo · NTFS file manager for Android, with NAS access</title>
+<meta name="description" content="Save files from your Android phone to NTFS drives without reformatting them, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.">
 <link rel="canonical" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="x-default" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="en" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="ko" href="https://dsliner.github.io/diskcargo/ko/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="DiskCargo · File manager for phone, NTFS drives and NAS">
-<meta property="og:description" content="DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.">
+<meta property="og:title" content="DiskCargo · NTFS file manager for Android, with NAS access">
+<meta property="og:description" content="Save files from your Android phone to NTFS drives without reformatting them, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.">
 <meta property="og:image" content="https://dsliner.github.io/diskcargo/assets/preview-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://dsliner.github.io/diskcargo/">
-<meta name="theme-color" content="#5a82ff">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"DiskCargo","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","url":"https://dsliner.github.io/diskcargo/","inLanguage":"en","description":"DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.","author":{"@type":"Person","name":"Hyun-geun Kim","url":"https://dsliner.github.io/"},"image":"https://dsliner.github.io/diskcargo/assets/preview-en.png"}</script>
+<meta name="theme-color" content="#3f60f0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"DiskCargo","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","url":"https://dsliner.github.io/diskcargo/","inLanguage":"en","description":"Save files from your Android phone to NTFS drives without reformatting them, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.","author":{"@type":"Person","name":"Hyun-geun Kim","url":"https://dsliner.github.io/"},"image":"https://dsliner.github.io/diskcargo/assets/preview-en.png"}</script>
 <link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/home.css?v=874d94f609e0">
+<link rel="stylesheet" href="assets/home.css?v=91cb559347c2">
 <link rel="preload" href="../assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pretendard.css">
 <link rel="stylesheet" href="../assets/languages.css?v=e86afd9668e0">
@@ -107,14 +107,14 @@
     <section class="part" id="files">
       <div>
         <h2>Manage the files on your phone, too</h2>
-        <p>Switch between your phone, your drives and your NAS with tabs, and browse their folders.</p>
+        <p>Switch between your phone (internal storage), your drives and your NAS with tabs, and browse their folders.</p>
         <p>Copy, move, rename and delete files and folders, and create new folders.</p>
         <p>Send files in any direction, from phone to drive or from NAS to phone. Files over 4 GB work, too.</p>
         <p>Sort the list by name, date, size or type.</p>
-        <p>Copies to a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip.</p>
+        <p>Copies to and from a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip.</p>
       </div>
       <figure>
-        <img src="assets/files-en.webp" width="900" height="1476" alt="The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete" loading="lazy">
+        <img src="assets/files-en.webp" width="900" height="1476" alt="The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete">
       </figure>
     </section>
     <section class="part" id="nas">
@@ -123,7 +123,7 @@
         <p>Open the shared folders (SMB) of a NAS or a PC on your network.</p>
         <p>Copy or move files and folders directly between the NAS and your phone or drive, without a computer in between.</p>
         <p>Create folders on the NAS and rename or delete its files, too.</p>
-        <p>Add several NAS devices and pick one from the list. The app saves your password only if you want it to, and encrypts it.</p>
+        <p>Add several NAS devices and switch between them. The app encrypts your password and saves it only on your phone. You can also choose not to save it.</p>
       </div>
       <figure>
         <img src="assets/nas-en.webp" width="900" height="1476" alt="Folders and files in a shared folder of a home NAS in DiskCargo; tabs switch between the phone, the NAS and the drive" loading="lazy">
@@ -132,12 +132,12 @@
     <section class="dex">
       <div>
         <h2>On Samsung DeX, it works like a PC app</h2>
+        <p>A wide window shows two file lists side by side. Drag files from one to the other to copy them.</p>
         <p>Drag files from My Files onto the drive or from the drive into another window.</p>
         <p>Right-click for a menu and use familiar shortcuts like Ctrl+C, Ctrl+V, F2 and Delete.</p>
-        <p>Keep working in other windows while files copy.</p>
       </div>
       <figure>
-        <img src="assets/dex-en.webp" width="1024" height="720" alt="Three files being dragged onto a folder in DiskCargo on Samsung DeX">
+        <img src="assets/dex-en.webp" width="1024" height="720" alt="Three files being dragged onto a folder in DiskCargo on Samsung DeX" loading="lazy">
         <figcaption>All pictures show the actual app with sample files</figcaption>
       </figure>
     </section>
@@ -151,14 +151,14 @@
       <section>
         <h2>Protecting your files</h2>
         <p>DiskCargo reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.</p>
-        <p>If Windows has marked the drive for a check, DiskCargo first opens it in read-only mode and explains why. It can’t always tell if Windows is still using the drive, so remove it safely in Windows, too.</p>
-        <p>Choose Safely remove to finish saving your files and see when you can unplug the drive.</p>
+        <p>If Windows has marked the drive for a check, DiskCargo first opens it in read-only mode and explains why. Always remove the drive safely in Windows before you unplug it from your PC. DiskCargo can’t always tell if that was skipped, and saving to the drive could then damage files.</p>
+        <p>In DiskCargo, choose “Safely remove” to finish saving your files and see when you can unplug the drive.</p>
       </section>
       <section>
         <h2>Before you start</h2>
-        <p>A phone or tablet running Android 8.0 or later with USB host (OTG) support.</p>
-        <p>An OTG cable or a DeX hub. For a 2.5-inch hard drive, use a powered hub.</p>
-        <p>Drives formatted with NTFS. DiskCargo doesn’t open exFAT or FAT32 drives, drives encrypted with BitLocker or hardware RAID.</p>
+        <p>You need a phone or tablet with Android 8.0 or later, a 64-bit ARM processor and USB host (OTG) support.</p>
+        <p>If the drive doesn’t plug straight into your phone, use an OTG cable or a hub. For a 2.5-inch hard drive, use a powered hub.</p>
+        <p>A drive has to be formatted with NTFS. DiskCargo doesn’t support exFAT or FAT32 drives, BitLocker-encrypted drives or hardware RAID.</p>
         <p>A NAS has to be on the same network as your phone and support SMB 2 or later.</p>
         <p>DiskCargo doesn’t open or play files. Copy a file to your phone and open it with another app.</p>
       </section>

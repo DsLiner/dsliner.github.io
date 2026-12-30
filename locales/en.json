@@ -62,17 +62,17 @@
     "legal": "Keep the previous privacy policy and terms of service URLs available for Google Play."
   },
   "disk": {
-    "title": "File manager for phone, NTFS drives and NAS",
-    "description": "DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.",
+    "title": "NTFS file manager for Android, with NAS access",
+    "description": "Save files from your Android phone to NTFS drives without reformatting them, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.",
     "headline": "Your NTFS drive, no longer read-only.",
     "lead": "Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. No root needed.",
     "manage": "Manage the files on your phone, too",
     "files": [
-      "Switch between your phone, your drives and your NAS with tabs, and browse their folders.",
+      "Switch between your phone (internal storage), your drives and your NAS with tabs, and browse their folders.",
       "Copy, move, rename and delete files and folders, and create new folders.",
       "Send files in any direction, from phone to drive or from NAS to phone. Files over 4 GB work, too.",
       "Sort the list by name, date, size or type.",
-      "Copies to a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip."
+      "Copies to and from a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip."
     ],
     "filesAlt": "The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete",
     "nas": "Your NAS in the same app",
@@ -80,14 +80,14 @@
       "Open the shared folders (SMB) of a NAS or a PC on your network.",
       "Copy or move files and folders directly between the NAS and your phone or drive, without a computer in between.",
       "Create folders on the NAS and rename or delete its files, too.",
-      "Add several NAS devices and pick one from the list. The app saves your password only if you want it to, and encrypts it."
+      "Add several NAS devices and switch between them. The app encrypts your password and saves it only on your phone. You can also choose not to save it."
     ],
     "nasAlt": "Folders and files in a shared folder of a home NAS in DiskCargo; tabs switch between the phone, the NAS and the drive",
     "desktop": "On Samsung DeX, it works like a PC app",
     "steps": [
+      "A wide window shows two file lists side by side. Drag files from one to the other to copy them.",
       "Drag files from My Files onto the drive or from the drive into another window.",
-      "Right-click for a menu and use familiar shortcuts like Ctrl+C, Ctrl+V, F2 and Delete.",
-      "Keep working in other windows while files copy."
+      "Right-click for a menu and use familiar shortcuts like Ctrl+C, Ctrl+V, F2 and Delete."
     ],
     "alt": "Three files being dragged onto a folder in DiskCargo on Samsung DeX",
     "caption": "All pictures show the actual app with sample files",
@@ -100,14 +100,14 @@
     "safety": "Protecting your files",
     "safeguards": [
       "DiskCargo reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.",
-      "If Windows has marked the drive for a check, DiskCargo first opens it in read-only mode and explains why. It can’t always tell if Windows is still using the drive, so remove it safely in Windows, too.",
-      "Choose Safely remove to finish saving your files and see when you can unplug the drive."
+      "If Windows has marked the drive for a check, DiskCargo first opens it in read-only mode and explains why. Always remove the drive safely in Windows before you unplug it from your PC. DiskCargo can’t always tell if that was skipped, and saving to the drive could then damage files.",
+      "In DiskCargo, choose “Safely remove” to finish saving your files and see when you can unplug the drive."
     ],
     "requirements": "Before you start",
     "needs": [
-      "A phone or tablet running Android 8.0 or later with USB host (OTG) support.",
-      "An OTG cable or a DeX hub. For a 2.5-inch hard drive, use a powered hub.",
-      "Drives formatted with NTFS. DiskCargo doesn’t open exFAT or FAT32 drives, drives encrypted with BitLocker or hardware RAID.",
+      "You need a phone or tablet with Android 8.0 or later, a 64-bit ARM processor and USB host (OTG) support.",
+      "If the drive doesn’t plug straight into your phone, use an OTG cable or a hub. For a 2.5-inch hard drive, use a powered hub.",
+      "A drive has to be formatted with NTFS. DiskCargo doesn’t support exFAT or FAT32 drives, BitLocker-encrypted drives or hardware RAID.",
       "A NAS has to be on the same network as your phone and support SMB 2 or later.",
       "DiskCargo doesn’t open or play files. Copy a file to your phone and open it with another app."
     ],
