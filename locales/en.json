@@ -63,9 +63,9 @@
   },
   "disk": {
     "title": "NTFS file manager for Android, with NAS access",
-    "description": "Save files from your Android phone to NTFS drives without reformatting, no root needed. DiskCargo is a file manager for your phone, NTFS drives and NAS.",
+    "description": "Save files from your Android phone or foldable to NTFS drives without reformatting, no root needed. A file manager for your phone, NTFS drives and NAS.",
     "headline": "Your NTFS drive, no longer read-only.",
-    "lead": "Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. No root needed.",
+    "lead": "Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. No root needed. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. On a book-style foldable, you can browse two of them side by side.",
     "manage": "Manage the files on your phone, too",
     "files": [
       "Switch between your phone (internal storage), your drives and your NAS with tabs, and browse their folders.",
@@ -75,6 +75,29 @@
       "Copies to and from a drive or NAS go on while you use other apps. No file is overwritten unless you say so."
     ],
     "filesAlt": "The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete",
+    "fold": "Two file lists side by side on book-style foldables",
+    "folds": [
+      [
+        "See both sides at once",
+        "The wide inner screen shows your phone’s files next to those on your NTFS drive or NAS. Touch and hold the files you selected and drag them to the other list to copy them."
+      ],
+      [
+        "Fold it whenever you like",
+        "Copying keeps going when you fold or unfold your phone. The files you selected in the list you’re using stay selected, and the folders you opened stay open."
+      ],
+      [
+        "Works half folded, too",
+        "When the app asks a question or you type a name, the dialog opens on one side of the fold, not across it."
+      ]
+    ],
+    "foldAlts": [
+      "DiskCargo on an unfolded phone: three files being dragged from the phone’s list on the left onto a folder in the drive’s list on the right",
+      "The outer screen of the folded phone, with files being copied to the drive"
+    ],
+    "foldNames": [
+      "Unfolded",
+      "Folded"
+    ],
     "nas": "Your NAS in the same app",
     "shares": [
       "Open the shared folders (SMB) of a NAS or a PC on your network.",
