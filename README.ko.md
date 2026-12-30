@@ -16,7 +16,7 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 한국어와 영어로 제공 · [English](https://research-briefing-papers.dsliner.chatgpt.site/?lang=en) · [한국어](https://research-briefing-papers.dsliner.chatgpt.site/?lang=ko)
 
-### [DiskCargo](https://dsliner.github.io/diskcargo/ko/) · Google Play 출시 준비 중
+### [DiskCargo](https://dsliner.github.io/diskcargo/ko/) · Google Play 비공개 테스트 중
 
 휴대폰, NTFS 외장하드, NAS의 파일을 한 앱에서 관리하세요. 외장하드를 포맷하지 않아도 저장할 수 있습니다.
 
