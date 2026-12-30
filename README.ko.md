@@ -18,7 +18,7 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 ### [DiskCargo](https://dsliner.github.io/diskcargo/ko/) · Google Play 출시 준비 중
 
-루팅 없이 안드로이드에서 NTFS 외장하드의 파일을 읽고 쓰세요.
+휴대폰, NTFS 외장하드, NAS의 파일을 한 앱에서 관리하세요. 외장하드를 포맷하지 않아도 저장할 수 있습니다.
 
 [NTFS 엔진 소스 코드](https://github.com/DsLiner/DiskCargo-engine/blob/main/README.ko.md)
 
