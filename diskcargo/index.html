@@ -4,24 +4,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DiskCargo · Read and write NTFS drives on Android</title>
-<meta name="description" content="DiskCargo lets you read and write files on NTFS USB drives from Android without root access. Copy files over 4 GB and drag and drop folders in Samsung DeX.">
+<title>DiskCargo · File manager for phone, NTFS drives and NAS</title>
+<meta name="description" content="DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.">
 <link rel="canonical" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="x-default" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="en" href="https://dsliner.github.io/diskcargo/">
 <link rel="alternate" hreflang="ko" href="https://dsliner.github.io/diskcargo/ko/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="DiskCargo · Read and write NTFS drives on Android">
-<meta property="og:description" content="DiskCargo lets you read and write files on NTFS USB drives from Android without root access. Copy files over 4 GB and drag and drop folders in Samsung DeX.">
+<meta property="og:title" content="DiskCargo · File manager for phone, NTFS drives and NAS">
+<meta property="og:description" content="DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.">
 <meta property="og:image" content="https://dsliner.github.io/diskcargo/assets/preview-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://dsliner.github.io/diskcargo/">
 <meta name="theme-color" content="#5a82ff">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"DiskCargo","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","url":"https://dsliner.github.io/diskcargo/","inLanguage":"en","description":"DiskCargo lets you read and write files on NTFS USB drives from Android without root access. Copy files over 4 GB and drag and drop folders in Samsung DeX.","author":{"@type":"Person","name":"Hyun-geun Kim","url":"https://dsliner.github.io/"},"image":"https://dsliner.github.io/diskcargo/assets/preview-en.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"DiskCargo","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","url":"https://dsliner.github.io/diskcargo/","inLanguage":"en","description":"DiskCargo is an Android file manager for your phone, your NTFS drives and your NAS. Save files to NTFS drives without reformatting them, no root needed.","author":{"@type":"Person","name":"Hyun-geun Kim","url":"https://dsliner.github.io/"},"image":"https://dsliner.github.io/diskcargo/assets/preview-en.png"}</script>
 <link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/home.css?v=0fee49df3f47">
+<link rel="stylesheet" href="assets/home.css?v=874d94f609e0">
 <link rel="preload" href="../assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pretendard.css">
 <link rel="stylesheet" href="../assets/languages.css?v=e86afd9668e0">
@@ -39,7 +39,7 @@
     <div class="hero">
       <div class="say">
         <h1>Your NTFS drive, no longer read-only.</h1>
-        <p class="lead">With DiskCargo, you can save photos and videos to an NTFS drive that Android opens as read-only. Copy files and folders in either direction without rooting your device.</p>
+        <p class="lead">Save photos, videos and documents to an NTFS drive that Android™ opens as read-only, without reformatting it. DiskCargo is a file manager for your phone, your NTFS drives and your NAS. No root needed.</p>
         <p class="status">Coming to Google Play</p>
       </div>
       <div class="scene">
@@ -104,6 +104,31 @@
 </div>
 <main class="sea">
   <div class="wrap">
+    <section class="part" id="files">
+      <div>
+        <h2>Manage the files on your phone, too</h2>
+        <p>Switch between your phone, your drives and your NAS with tabs, and browse their folders.</p>
+        <p>Copy, move, rename and delete files and folders, and create new folders.</p>
+        <p>Send files in any direction, from phone to drive or from NAS to phone. Files over 4 GB work, too.</p>
+        <p>Sort the list by name, date, size or type.</p>
+        <p>Copies to a drive or NAS go on while you use other apps. If a name is already taken, choose to overwrite, keep both or skip.</p>
+      </div>
+      <figure>
+        <img src="assets/files-en.webp" width="900" height="1476" alt="The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete" loading="lazy">
+      </figure>
+    </section>
+    <section class="part" id="nas">
+      <div>
+        <h2>Your NAS in the same app</h2>
+        <p>Open the shared folders (SMB) of a NAS or a PC on your network.</p>
+        <p>Copy or move files and folders directly between the NAS and your phone or drive, without a computer in between.</p>
+        <p>Create folders on the NAS and rename or delete its files, too.</p>
+        <p>Add several NAS devices and pick one from the list. The app saves your password only if you want it to, and encrypts it.</p>
+      </div>
+      <figure>
+        <img src="assets/nas-en.webp" width="900" height="1476" alt="Folders and files in a shared folder of a home NAS in DiskCargo; tabs switch between the phone, the NAS and the drive" loading="lazy">
+      </figure>
+    </section>
     <section class="dex">
       <div>
         <h2>On Samsung DeX, it works like a PC app</h2>
@@ -113,27 +138,29 @@
       </div>
       <figure>
         <img src="assets/dex-en.webp" width="1024" height="720" alt="Three files being dragged onto a folder in DiskCargo on Samsung DeX">
-        <figcaption>The actual app with sample files</figcaption>
+        <figcaption>All pictures show the actual app with sample files</figcaption>
       </figure>
     </section>
     <div class="facts">
       <section>
-        <h2>Between phone and drive</h2>
-        <p>Save photos, videos and documents by the folder, including files larger than 4 GB.</p>
-        <p>Copy files back to your phone.</p>
-        <p>Create folders and rename, move or delete files.</p>
+        <h2>NTFS drives</h2>
+        <p>Plug in the drive and allow access, and DiskCargo opens it by itself.</p>
+        <p>Save whole folders of photos and videos to hard drives, SSDs and USB flash drives.</p>
+        <p>With a powered hub, copy or move files between two drives.</p>
       </section>
       <section>
         <h2>Protecting your files</h2>
         <p>DiskCargo reads and writes files using ntfs-3g, a long-standing Linux driver for NTFS.</p>
-        <p>If the drive wasn’t safely removed from Windows, DiskCargo opens it in read-only mode and explains why.</p>
+        <p>If Windows has marked the drive for a check, DiskCargo first opens it in read-only mode and explains why. It can’t always tell if Windows is still using the drive, so remove it safely in Windows, too.</p>
         <p>Choose Safely remove to finish saving your files and see when you can unplug the drive.</p>
       </section>
       <section>
-        <h2>What you need</h2>
+        <h2>Before you start</h2>
         <p>A phone or tablet running Android 8.0 or later with USB host (OTG) support.</p>
         <p>An OTG cable or a DeX hub. For a 2.5-inch hard drive, use a powered hub.</p>
-        <p>BitLocker-encrypted drives and hardware RAID are not supported.</p>
+        <p>Drives formatted with NTFS. DiskCargo doesn’t open exFAT or FAT32 drives, drives encrypted with BitLocker or hardware RAID.</p>
+        <p>A NAS has to be on the same network as your phone and support SMB 2 or later.</p>
+        <p>DiskCargo doesn’t open or play files. Copy a file to your phone and open it with another app.</p>
       </section>
     </div>
     <p class="price">Free with ads. A single purchase removes all ads.</p>
@@ -148,7 +175,7 @@
       <a href="mailto:rgdkdlel4@gmail.com" dir="ltr">rgdkdlel4@gmail.com</a>
       <a href="../#projects">Other DsLiner projects</a>
     </nav>
-    <p>NTFS and Windows are trademarks of Microsoft Corporation. Samsung DeX is a trademark of Samsung Electronics. Neither company is affiliated with or endorses DiskCargo.</p>
+    <p>Android is a trademark of Google LLC. BitLocker, NTFS and Windows are trademarks of the Microsoft group of companies. Samsung DeX is a trademark of Samsung Electronics. Other names may be trademarks of their owners. DiskCargo is not affiliated with or endorsed by any of these companies.</p>
   </div>
 </footer>
 </body>
