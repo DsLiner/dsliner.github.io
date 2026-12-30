@@ -72,6 +72,7 @@
       "Copy, move, rename and delete files and folders, and create new folders.",
       "Send files in any direction, from phone to drive or from NAS to phone. Files over 4 GB work, too.",
       "Sort the list by name, date, size or type.",
+      "Unfold a book-style foldable to see two file lists side by side. You can fold or unfold it even while files are being copied.",
       "Copies to and from a drive or NAS go on while you use other apps. No file is overwritten unless you say so."
     ],
     "filesAlt": "The Download folder of a phone in DiskCargo, with one file selected and the buttons Copy, Move, Rename and Delete",
