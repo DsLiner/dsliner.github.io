@@ -380,6 +380,15 @@ function renderDisk(lang) {
   const legal = lang === 'ko' ? '#ko' : '';
   const paragraphs = lines => lines.map(s => `<p>${text(s)}</p>`).join('\n        ');
   const parts = [['files',d.manage,d.files,d.filesAlt], ['nas',d.nas,d.shares,d.nasAlt]];
+  const part = ([name, heading, lines, alt], lazy) => `    <section class="part" id="${name}">
+      <div>
+        <h2>${text(heading)}</h2>
+        ${paragraphs(lines)}
+      </div>
+      <figure>
+        <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}"${lazy ? ' loading="lazy"' : ''}>
+      </figure>
+    </section>`;
   const facts = [[d.drive,d.plug], [d.safety,d.safeguards], [d.requirements,d.needs]];
   const app = {
     '@context':'https://schema.org', '@type':'MobileApplication',
@@ -436,15 +445,23 @@ ${illustration}
 </div>
 <main class="sea">
   <div class="wrap">
-${parts.map(([name, heading, lines, alt], i) => `    <section class="part" id="${name}">
-      <div>
-        <h2>${text(heading)}</h2>
-        ${paragraphs(lines)}
+${part(parts[0])}
+    <section class="fold" id="fold">
+      <h2>${text(d.fold).replace(/\S+-\S+/g, '<span>$&</span>')}</h2>
+      <div class="phones">
+${[['open',1500,1664], ['closed',822,1920]].map(([name, width, height], i) => `        <figure class="${name}">
+          <div><img src="${root}assets/fold-${name}-${lang}.webp" width="${width}" height="${height}" alt="${text(d.foldAlts[i])}" loading="lazy"></div>
+          <figcaption>${text(d.foldNames[i])}</figcaption>
+        </figure>`).join('\n')}
       </div>
-      <figure>
-        <img src="${root}assets/${name}-${lang}.webp" width="900" height="1476" alt="${text(alt)}"${i ? ' loading="lazy"' : ''}>
-      </figure>
-    </section>`).join('\n')}
+      <div class="points">
+${d.folds.map(([heading, line]) => `        <div>
+          <h3>${text(heading)}</h3>
+          <p>${text(line)}</p>
+        </div>`).join('\n')}
+      </div>
+    </section>
+${part(parts[1], true)}
     <section class="dex">
       <div>
         <h2>${text(d.desktop)}</h2>
