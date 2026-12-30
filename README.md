@@ -18,7 +18,7 @@ Available in English and Korean · [English](https://research-briefing-papers.ds
 
 ### [DiskCargo](https://dsliner.github.io/diskcargo/) · Coming to Google Play
 
-Read and write files on NTFS drives without rooting your Android device.
+A file manager for your phone, NTFS drives and NAS. It saves files to NTFS drives without reformatting them.
 
 [NTFS engine source code](https://github.com/DsLiner/DiskCargo-engine/blob/main/README.md)
 
