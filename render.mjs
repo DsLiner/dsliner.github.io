@@ -204,11 +204,26 @@ ${urls.join('\n')}
 `;
 }
 
+// Use only credits from the named work. The source review happens before data entry.
+const isKim = name => typeof name === 'string' && /^(김현근|Hyun-?geun Kim|Kim Hyun-?geun)$/i.test(name);
+function checkCredits(names, id) {
+  if (!Array.isArray(names) || names.some(name => typeof name !== 'string' || !name.trim()) ||
+      names.filter(isKim).length !== 1) throw Error('Check named credit for ' + id);
+}
+for (const p of patents) checkCredits(p.inventors, p.application);
+for (const s of software) {
+  checkCredits(s.contributors, s.number);
+  const source = new URL(s.creditUrl);
+  if (source.protocol !== 'https:' || source.username || source.password) throw Error('Check public credits for ' + s.number);
+}
+
 function ipLabels(lang) {
-  const {counts} = locales[lang].ip;
+  const {counts, nav, title, patentsOnly} = locales[lang].ip;
   const count = (type, n) => counts[type][n === 1 ? 0 : 1].replace('{n}', String(n));
   const types = patents.map(p => p.grant ? 'grant' : p.decision ? 'decision' : 'publication');
   return {
+    nav:software.length ? nav : patentsOnly,
+    title:software.length ? title : patentsOnly,
     patents:['grant','decision','publication'].filter(type => types.includes(type))
       .map(type => count(type, types.filter(t => t === type).length)).join(' · '),
     software:count('software', software.length)
@@ -264,12 +279,13 @@ function renderIP(lang) {
     const status = p.grant ? t.grant : p.decision ? t.decision : t.publication;
     const id = p.grant ? 'KR' + p.grant.replace('-', '') + 'B1' : 'KR' + p.publication.slice(3).replace('-', '') + 'A';
     const family = (p.family || []).map(doc => link(doc, doc));
+    const inventors = p.inventors.map(name => isKim(name) ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name));
     return `        <li id="patent-${p.application}">
           ${stamp(status, p.registered || p.decision || p.published, p.grant)}
           <div>
             <h4>${link(id, local(p.title))}</h4>
             <p>${local(p.summary)}</p>
-            <p class="ip-meta">${t.applicant} · ${local(p.applicant)}<br>${t.filed} ${p.filed} · ${p.application}${p.published ? `<br>${t.published} ${p.published} · ${p.publication}` : ''}</p>${family.length ? `
+            <p class="ip-meta">${t.inventors} · <span lang="ko">${inventors.join(', ')}</span><br>${t.applicant} · ${local(p.applicant)}<br>${t.filed} ${p.filed} · ${p.application}${p.published ? `<br>${t.published} ${p.published} · ${p.publication}` : ''}</p>${family.length ? `
             <p class="ip-meta">${t.family} · ${family.join(' · ')}</p>` : ''}
           </div>
         </li>`;
@@ -279,15 +295,15 @@ function renderIP(lang) {
           <div>
             <h4><a href="https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=${s.number}&amp;w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml">${local(s.title)}<span aria-hidden="true"> ↗</span></a></h4>
             <p>${local(s.summary)}</p>
-            <p><strong>${t.role}</strong> · ${local(s.role)}</p>
+            <p><strong>${t.role}</strong> · ${local(s.role)} · <a href="${escapeHtml(s.creditUrl)}">${t.creditSource}</a></p>
             <p class="ip-meta">${t.owner} · ${local(s.owner)}${s.nameChange ? `<br>${t.nameChange} · ${s.nameChange.date} · ${local(s.nameChange.name)}` : ''}</p>
           </div>
         </li>`);
   return `  <section id="ip" aria-labelledby="ip-title">
-    <div class="section-head"><h2 id="ip-title">${t.title}</h2></div>
+    <div class="section-head"><h2 id="ip-title">${labels.title}</h2></div>
     <div class="ip-links">
-      <a href="#patents">${labels.patents}</a>
-      <a href="#copyrights">${labels.software}</a>
+      <a href="#patents">${labels.patents}</a>${programs.length ? `
+      <a href="#copyrights">${labels.software}</a>` : ''}
     </div>
     <section id="patents" aria-labelledby="patent-title">
       <h3 id="patent-title">${t.patents}</h3>
@@ -295,14 +311,14 @@ function renderIP(lang) {
       <ul>
 ${patentItems.join('\n')}
       </ul>
-    </section>
+    </section>${programs.length ? `
     <section id="copyrights" aria-labelledby="copyright-title">
       <h3 id="copyright-title">${t.software}</h3>
       <p>${t.softwareNote} <a class="registry" href="https://www.cros.or.kr/">${t.register}<span aria-hidden="true"> ↗</span></a></p>
       <ul>
 ${programs.join('\n')}
       </ul>
-    </section>
+    </section>` : ''}
   </section>`;
 }
 
@@ -388,6 +404,7 @@ ${publications.filter(p => p.year === year).map(citation).join('\n')}
   const name = getName(lang);
   const projectLabel = text(t.projects);
   const pubLabel = text(t.publications);
+  const ipNav = text(ipLabels(lang).nav);
   const title = text(t.profileTitle);
   const a = t.analytics;
   const analytics = analyticsMeasurementId ? `
@@ -437,7 +454,7 @@ ${discoveryMeta(lang)}
     <nav aria-label="${text(t.nav)}">
       <a href="#projects">${projectLabel}</a>
       <a href="#publications">${pubLabel}</a>
-      <a href="#ip" aria-label="${text(t.ip.nav)}"><span class="ip-long">${text(t.ip.nav)}</span><span class="ip-short" aria-hidden="true">IP</span></a>
+      <a href="#ip" aria-label="${ipNav}"><span class="ip-long">${ipNav}</span><span class="ip-short" aria-hidden="true">IP</span></a>
       ${languageLink(lang)}
     </nav>
   </header>${analytics}
@@ -661,7 +678,7 @@ ${switcher}
 
 ${t.bio}
 
-[${r.home}](${site}) · [${t.projects}](${site}#projects) · [${t.publications}](${site}#publications) · [${t.ip.nav}](${site}#ip) · [@DsLiner](https://github.com/DsLiner)
+[${r.home}](${site}) · [${t.projects}](${site}#projects) · [${t.publications}](${site}#publications) · [${labels.nav}](${site}#ip) · [@DsLiner](https://github.com/DsLiner)
 
 ## ${t.projects}
 
@@ -673,10 +690,10 @@ ${r.research}
 
 [Ph.D. · ${t.university} (${thesis.year})](${thesis.url}) · [ORCID](https://orcid.org/0000-0002-9688-3199) · [Google Scholar](https://scholar.google.com/citations?user=rq7bsrAAAAAJ&hl=${lang})
 
-## [${t.ip.title}](${site}#ip)
+## [${labels.title}](${site}#ip)
 
-- **${t.ip.heading}** · [${labels.patents}](${site}#patents)
-- **${t.ip.work}** · [${labels.software}](${site}#copyrights)
+- **${t.ip.heading}** · [${labels.patents}](${site}#patents)${software.length ? `
+- **${t.ip.work}** · [${labels.software}](${site}#copyrights)` : ''}
 
 ## ${r.guide}
 

@@ -8,7 +8,7 @@
   "publications": "Publications",
   "bio": "I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.",
   "profileTitle": "Hyun-geun Kim, Ph.D. | AI Agents, Reinforcement Learning & Open Source",
-  "description": "Explore Hyun-geun Kim’s work on AI agents, reinforcement learning and simulation, including publications, patents, software contributions, AI Research Briefing and DiskCargo.",
+  "description": "Explore Hyun-geun Kim’s work on AI agents, reinforcement learning and simulation, including publications, patents, open-source projects, AI Research Briefing and DiskCargo.",
   "profileCard": "Hyun-geun Kim, Ph.D. · AI agents, reinforcement learning and open source",
   "researchAreas": "AI agents · Reinforcement learning · Open source",
   "rssLabel": "Publications RSS",
@@ -186,9 +186,9 @@
     "nav": "Patents & copyright",
     "title": "Patents and software copyrights",
     "patents": "Korean patents",
-    "software": "Software copyrights from research projects",
-    "patentNote": "I am a co-inventor on these Korean patent applications. The dates show the grant, decision or publication on record. Related international filings are grouped by invention.",
-    "softwareNote": "I worked on the research project behind these programs. Each entry lists the company that held the copyright at registration and my contribution.",
+    "software": "Software copyrights",
+    "patentNote": "These Korean filings list me as an inventor. Names appear in the order shown in the Korean documents. Related publications abroad are grouped with each invention.",
+    "softwareNote": "These programs credit me by name as an author or contributor.",
     "grant": "Granted",
     "decision": "Decision to grant",
     "publication": "Published application",
@@ -200,8 +200,8 @@
     "role": "My role",
     "owner": "Copyright holder at registration",
     "register": "Korean copyright registry",
-    "heading": "Co-inventor",
-    "work": "Research project contributions",
+    "heading": "Co-inventor · Hyun-geun Kim",
+    "work": "Software contributions",
     "counts": {
       "grant": [
         "{n} Korean patent granted",
@@ -220,6 +220,9 @@
         "{n} software copyright registrations"
       ]
     },
-    "nameChange": "Company name change recorded"
+    "nameChange": "Company name change recorded",
+    "patentsOnly": "Patents",
+    "inventors": "Inventors",
+    "creditSource": "Contributor credits"
   }
 }
