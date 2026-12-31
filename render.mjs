@@ -245,6 +245,11 @@ function checkIP() {
   for (const s of software) {
     unique(s.number, /^C-\d{4}-\d{6}$/);
     date(s.registered);
+    if (s.nameChange) {
+      date(s.nameChange.date);
+      if (s.nameChange.date < s.registered) throw Error('Check company name change for ' + s.number);
+      validate(both, s.nameChange.name, s.number);
+    }
     validate({title:both, summary:both, owner:both, role:both}, s, s.number);
   }
 }
@@ -272,10 +277,10 @@ function renderIP(lang) {
   const programs = software.map(s => `        <li id="software-${s.number}">
           ${stamp(t.registered, s.registered, s.number)}
           <div>
-            <h4>${local(s.title)}</h4>
+            <h4><a href="https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=${s.number}&amp;w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml">${local(s.title)}<span aria-hidden="true"> ↗</span></a></h4>
             <p>${local(s.summary)}</p>
             <p><strong>${t.role}</strong> · ${local(s.role)}</p>
-            <p class="ip-meta">${t.owner} · ${local(s.owner)}</p>
+            <p class="ip-meta">${t.owner} · ${local(s.owner)}${s.nameChange ? `<br>${t.nameChange} · ${s.nameChange.date} · ${local(s.nameChange.name)}` : ''}</p>
           </div>
         </li>`);
   return `  <section id="ip" aria-labelledby="ip-title">
