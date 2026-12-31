@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const file = path => new URL(path, import.meta.url);
-const {projects, publications, searchVerification = {}, analyticsMeasurementId} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
+const {projects, publications, intellectualProperty:{patents, software}, searchVerification = {}, analyticsMeasurementId} = JSON.parse(readFileSync(file('content.json'), 'utf8'));
 if (analyticsMeasurementId && !/^G-[A-Z0-9]{6,16}$/.test(analyticsMeasurementId)) {
   throw new Error('Check the GA4 measurement ID');
 }
@@ -204,6 +204,105 @@ ${urls.join('\n')}
 `;
 }
 
+function ipLabels(lang) {
+  const {counts} = locales[lang].ip;
+  const count = (type, n) => counts[type][n === 1 ? 0 : 1].replace('{n}', String(n));
+  const types = patents.map(p => p.grant ? 'grant' : p.decision ? 'decision' : 'publication');
+  return {
+    patents:['grant','decision','publication'].filter(type => types.includes(type))
+      .map(type => count(type, types.filter(t => t === type).length)).join(' · '),
+    software:count('software', software.length)
+  };
+}
+
+function checkIP() {
+  const ids = new Set();
+  function unique(id, pattern) {
+    if (!pattern.test(id) || ids.has(id)) throw Error('Missing, invalid or duplicate IP identifier ' + id);
+    ids.add(id);
+  }
+  function date(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || new Date(s).toISOString().slice(0,10) !== s) throw Error('Invalid date ' + s);
+  }
+  const both = {en:'', ko:''};
+  for (const p of patents) {
+    unique(p.application, /^10-\d{4}-\d{7}$/);
+    date(p.filed);
+    if (p.grant || p.registered) {
+      unique(p.grant, /^10-\d{7}$/);
+      date(p.registered);
+    }
+    if (!p.grant || p.publication || p.published) {
+      unique(p.publication, /^10-\d{4}-\d{7}$/);
+      date(p.published);
+    }
+    if (p.decision) date(p.decision);
+    const events = [p.filed, p.published, p.decision, p.registered].filter(Boolean);
+    if (events.some((d, i) => i && events[i-1] > d)) throw Error('Check event order for ' + p.application);
+    for (const id of p.family || []) unique(id, /^[A-Z]{2}\d+[A-Z]\d$/);
+    validate({title:both, summary:both, applicant:both}, p, p.application);
+  }
+  for (const s of software) {
+    unique(s.number, /^C-\d{4}-\d{6}$/);
+    date(s.registered);
+    validate({title:both, summary:both, owner:both, role:both}, s, s.number);
+  }
+}
+
+function renderIP(lang) {
+  const t = locales[lang].ip;
+  const labels = ipLabels(lang);
+  const local = value => escapeHtml(value[lang]);
+  const link = (id, label) => `<a href="https://patents.google.com/patent/${id}/${lang}">${label}<span aria-hidden="true"> ↗</span></a>`;
+  const stamp = (what, when, id) => `<div class="ip-stamp"><span>${what}</span><time datetime="${when}">${when}</time>${id ? `<bdi>${id}</bdi>` : ''}</div>`;
+  const patentItems = patents.map(p => {
+    const status = p.grant ? t.grant : p.decision ? t.decision : t.publication;
+    const id = p.grant ? 'KR' + p.grant.replace('-', '') + 'B1' : 'KR' + p.publication.slice(3).replace('-', '') + 'A';
+    const family = (p.family || []).map(doc => link(doc, doc));
+    return `        <li id="patent-${p.application}">
+          ${stamp(status, p.registered || p.decision || p.published, p.grant)}
+          <div>
+            <h4>${link(id, local(p.title))}</h4>
+            <p>${local(p.summary)}</p>
+            <p class="ip-meta">${t.applicant} · ${local(p.applicant)}<br>${t.filed} ${p.filed} · ${p.application}${p.published ? `<br>${t.published} ${p.published} · ${p.publication}` : ''}</p>${family.length ? `
+            <p class="ip-meta">${t.family} · ${family.join(' · ')}</p>` : ''}
+          </div>
+        </li>`;
+  });
+  const programs = software.map(s => `        <li id="software-${s.number}">
+          ${stamp(t.registered, s.registered, s.number)}
+          <div>
+            <h4>${local(s.title)}</h4>
+            <p>${local(s.summary)}</p>
+            <p><strong>${t.role}</strong> · ${local(s.role)}</p>
+            <p class="ip-meta">${t.owner} · ${local(s.owner)}</p>
+          </div>
+        </li>`);
+  return `  <section id="ip" aria-labelledby="ip-title">
+    <div class="section-head"><h2 id="ip-title">${t.title}</h2></div>
+    <div class="ip-links">
+      <a href="#patents">${labels.patents}</a>
+      <a href="#copyrights">${labels.software}</a>
+    </div>
+    <section id="patents" aria-labelledby="patent-title">
+      <h3 id="patent-title">${t.patents}</h3>
+      <p>${t.patentNote}</p>
+      <ul>
+${patentItems.join('\n')}
+      </ul>
+    </section>
+    <section id="copyrights" aria-labelledby="copyright-title">
+      <h3 id="copyright-title">${t.software}</h3>
+      <p>${t.softwareNote} <a class="registry" href="https://www.cros.or.kr/">${t.register}<span aria-hidden="true"> ↗</span></a></p>
+      <ul>
+${programs.join('\n')}
+      </ul>
+    </section>
+  </section>`;
+}
+
+checkIP();
+
 function render(lang) {
   const ko = lang === 'ko';
   const root = lang === 'en' ? '' : '../';
@@ -333,6 +432,7 @@ ${discoveryMeta(lang)}
     <nav aria-label="${text(t.nav)}">
       <a href="#projects">${projectLabel}</a>
       <a href="#publications">${pubLabel}</a>
+      <a href="#ip" aria-label="${text(t.ip.nav)}"><span class="ip-long">${text(t.ip.nav)}</span><span class="ip-short" aria-hidden="true">IP</span></a>
       ${languageLink(lang)}
     </nav>
   </header>${analytics}
@@ -358,6 +458,7 @@ ${buttons.join('\n')}
     </div>
 ${sections.join('\n')}
   </section>
+${renderIP(lang)}
   </main>
   <footer>
     <a href="https://github.com/DsLiner" dir="ltr">GitHub · @DsLiner<span aria-hidden="true"> ↗</span></a>
@@ -527,6 +628,7 @@ ${facts.map(([heading, lines]) => `      <section${lines === d.needs ? ' id="nee
 function renderReadme(lang) {
   const t = locales[lang];
   const r = t.readme;
+  const labels = ipLabels(lang);
   const site = home + pathFor(lang);
   const switcher = languages.map(code => code === lang ? `**${t.language}**` :
     `[${locales[code].language}](${readme(code)})`).join(' · ');
@@ -554,7 +656,7 @@ ${switcher}
 
 ${t.bio}
 
-[${r.home}](${site}) · [${t.projects}](${site}#projects) · [${t.publications}](${site}#publications) · [@DsLiner](https://github.com/DsLiner)
+[${r.home}](${site}) · [${t.projects}](${site}#projects) · [${t.publications}](${site}#publications) · [${t.ip.nav}](${site}#ip) · [@DsLiner](https://github.com/DsLiner)
 
 ## ${t.projects}
 
@@ -565,6 +667,11 @@ ${entries.join('\n\n')}
 ${r.research}
 
 [Ph.D. · ${t.university} (${thesis.year})](${thesis.url}) · [ORCID](https://orcid.org/0000-0002-9688-3199) · [Google Scholar](https://scholar.google.com/citations?user=rq7bsrAAAAAJ&hl=${lang})
+
+## [${t.ip.title}](${site}#ip)
+
+- **${t.ip.heading}** · [${labels.patents}](${site}#patents)
+- **${t.ip.work}** · [${labels.software}](${site}#copyrights)
 
 ## ${r.guide}
 
