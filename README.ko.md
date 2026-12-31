@@ -6,7 +6,7 @@
 
 AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 만드는 김현근(DsLiner)입니다.
 
-[홈페이지](https://dsliner.github.io/ko/) · [프로젝트](https://dsliner.github.io/ko/#projects) · [논문](https://dsliner.github.io/ko/#publications) · [특허](https://dsliner.github.io/ko/#ip) · [@DsLiner](https://github.com/DsLiner)
+[홈페이지](https://dsliner.github.io/ko/) · [프로젝트](https://dsliner.github.io/ko/#projects) · [논문](https://dsliner.github.io/ko/#publications) · [특허·저작권](https://dsliner.github.io/ko/#ip) · [@DsLiner](https://github.com/DsLiner)
 
 ## 프로젝트
 
@@ -28,9 +28,10 @@ AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 �
 
 [Ph.D. · 한국항공대학교 (2024)](https://kau.dcollection.net/srch/srchDetail/200000746083) · [ORCID](https://orcid.org/0000-0002-9688-3199) · [Google Scholar](https://scholar.google.com/citations?user=rq7bsrAAAAAJ&hl=ko)
 
-## [특허](https://dsliner.github.io/ko/#ip)
+## [특허 및 소프트웨어 저작권](https://dsliner.github.io/ko/#ip)
 
 - **공동발명자 김현근** · [국내 특허 등록 6건 · 등록결정 1건](https://dsliner.github.io/ko/#patents)
+- **공동저작자 김현근** · [프로그램 저작권 4건](https://dsliner.github.io/ko/#copyrights)
 
 ## 사이트 관리
 

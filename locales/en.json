@@ -8,7 +8,7 @@
   "publications": "Publications",
   "bio": "I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.",
   "profileTitle": "Hyun-geun Kim, Ph.D. | AI Agents, Reinforcement Learning & Open Source",
-  "description": "Explore Hyun-geun Kim’s work on AI agents, reinforcement learning and simulation, including publications, patents, open-source projects, AI Research Briefing and DiskCargo.",
+  "description": "Explore Hyun-geun Kim’s research on AI agents, reinforcement learning and simulation, including publications, patents, software copyrights, open-source projects, AI Research Briefing and DiskCargo.",
   "profileCard": "Hyun-geun Kim, Ph.D. · AI agents, reinforcement learning and open source",
   "researchAreas": "AI agents · Reinforcement learning · Open source",
   "rssLabel": "Publications RSS",
@@ -188,7 +188,7 @@
     "patents": "Korean patents",
     "software": "Software copyrights",
     "patentNote": "These Korean filings list me as an inventor. Names appear in the order shown in the Korean documents. Related publications abroad are grouped with each invention.",
-    "softwareNote": "These programs credit me by name as an author or contributor.",
+    "softwareNote": "I co-authored these programs while studying at Korea Aerospace University. The names follow the order in the Korea Copyright Commission’s records.",
     "grant": "Granted",
     "decision": "Decision to grant",
     "publication": "Published application",
@@ -201,7 +201,7 @@
     "owner": "Copyright holder at registration",
     "register": "Korean copyright registry",
     "heading": "Co-inventor · Hyun-geun Kim",
-    "work": "Software contributions",
+    "work": "Co-author · Hyun-geun Kim",
     "counts": {
       "grant": [
         "{n} Korean patent granted",
@@ -223,6 +223,9 @@
     "nameChange": "Company name change recorded",
     "patentsOnly": "Patents",
     "inventors": "Inventors",
-    "creditSource": "Contributor credits"
+    "creditSource": "Registration record",
+    "coauthors": "Co-authors",
+    "contributions": "Software contributions",
+    "contributionsNote": "Credits follow the records for each program."
   }
 }
