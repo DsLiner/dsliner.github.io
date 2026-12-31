@@ -450,6 +450,13 @@
         "role": {
           "ko": "텍스트·이미지 양방향 검색 모델 개발 참여 및 과제 성과 보고",
           "en": "Contributed to the cross-modal retrieval model and reported project results"
+        },
+        "nameChange": {
+          "date": "2025-06-02",
+          "name": {
+            "ko": "㈜제논",
+            "en": "GenON Inc."
+          }
         }
       },
       {
@@ -460,7 +467,7 @@
           "en": "Minds and Company"
         },
         "title": {
-          "ko": "GenOS v1.0(제노스 v1.0)",
+          "ko": "GenOS v1.0 (제노스 v1.0)",
           "en": "GenOS v1.0"
         },
         "summary": {
@@ -470,6 +477,13 @@
         "role": {
           "ko": "연구개발 과제 성과 보고 및 저작권 등록 증빙 제출",
           "en": "Reported R&D results and submitted copyright registration documentation"
+        },
+        "nameChange": {
+          "date": "2025-06-02",
+          "name": {
+            "ko": "㈜제논",
+            "en": "GenON Inc."
+          }
         }
       }
     ]
