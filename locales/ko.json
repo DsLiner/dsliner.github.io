@@ -8,7 +8,7 @@
   "publications": "논문",
   "bio": "AI 에이전트를 연구하고 일상에서 쓸 수 있는 소프트웨어를 만드는 김현근(DsLiner)입니다.",
   "profileTitle": "김현근 박사 (DsLiner) | AI 에이전트·강화학습 연구 및 오픈소스",
-  "description": "김현근 박사(DsLiner)의 AI 에이전트·강화학습·시뮬레이션 연구를 소개합니다. 논문, 특허, 오픈소스 프로젝트와 AI 브리핑, DiskCargo를 살펴보세요.",
+  "description": "김현근 박사(DsLiner)의 AI 에이전트·강화학습·시뮬레이션 연구를 소개합니다. 논문, 특허, 소프트웨어 저작권과 오픈소스 프로젝트, AI 브리핑, DiskCargo를 살펴보세요.",
   "profileCard": "김현근 박사 · AI 에이전트와 강화학습 연구 · 오픈소스",
   "researchAreas": "AI 에이전트 · 강화학습 · 오픈소스",
   "rssLabel": "연구 실적 RSS",
@@ -188,7 +188,7 @@
     "patents": "국내 특허",
     "software": "소프트웨어 저작권",
     "patentNote": "특허 공보의 발명자 명단에 제 이름이 있는 국내 출원입니다. 같은 발명의 해외 공개 문헌은 국내 특허에 함께 표시했습니다.",
-    "softwareNote": "저작자 또는 기여자 명단에 제 이름이 기재된 프로그램입니다.",
+    "softwareNote": "한국항공대학교에서 연구하며 공동으로 개발한 프로그램입니다. 저작자 이름은 한국저작권위원회 등록부에 기재된 순서로 표시했습니다.",
     "grant": "특허 등록",
     "decision": "등록결정",
     "publication": "출원공개",
@@ -201,7 +201,7 @@
     "owner": "등록 당시 저작권자",
     "register": "저작권등록시스템",
     "heading": "공동발명자 김현근",
-    "work": "저작물 기여",
+    "work": "공동저작자 김현근",
     "counts": {
       "grant": [
         "국내 특허 등록 {n}건",
@@ -223,6 +223,9 @@
     "nameChange": "법인명 변경 등록",
     "patentsOnly": "특허",
     "inventors": "발명자",
-    "creditSource": "기여자 명단"
+    "creditSource": "등록부 보기",
+    "coauthors": "공동저작자",
+    "contributions": "프로그램 참여",
+    "contributionsNote": "저작물별로 기재된 저작자와 기여자 정보를 표시합니다."
   }
 }

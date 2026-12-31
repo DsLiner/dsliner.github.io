@@ -486,6 +486,91 @@
         ]
       }
     ],
-    "software": []
+    "software": [
+      {
+        "number": "C-2018-007061",
+        "registered": "2018-03-16",
+        "contributors": [
+          "김정호",
+          "지승도",
+          "하선호",
+          "김현근"
+        ],
+        "creditUrl": "https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=C-2018-007061&w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml",
+        "title": {
+          "ko": "무인수상정 시뮬레이션",
+          "en": "Unmanned surface vessel simulation"
+        },
+        "summary": {
+          "ko": "수상에서 운용하는 무인 선박의 움직임을 가상 환경에서 모의하는 프로그램입니다.",
+          "en": "This program simulates the movement of an unmanned vessel on the water."
+        },
+        "creditType": "coauthor"
+      },
+      {
+        "number": "C-2018-004958",
+        "registered": "2018-02-22",
+        "contributors": [
+          "김현근",
+          "김정호",
+          "하선호",
+          "지승도"
+        ],
+        "creditUrl": "https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=C-2018-004958&w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml",
+        "title": {
+          "ko": "챗봇 트레이닝 및 호스팅 프로그램",
+          "en": "Chatbot training and hosting software"
+        },
+        "summary": {
+          "ko": "챗봇을 학습시키고, 학습한 챗봇을 사용자가 대화할 수 있는 서비스로 운영하는 프로그램입니다.",
+          "en": "The software trains chatbots and hosts them as interactive services."
+        },
+        "creditType": "coauthor"
+      },
+      {
+        "number": "C-2016-030079",
+        "registered": "2016-12-01",
+        "contributors": [
+          "신석훈",
+          "하선호",
+          "김정호",
+          "김현근",
+          "이은복",
+          "지승도"
+        ],
+        "creditUrl": "https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=C-2016-030079&w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml",
+        "title": {
+          "ko": "실세계-가상환경-시뮬레이션 기반 드론 파이팅 시뮬레이션",
+          "en": "Drone combat simulation with live, virtual and constructive environments"
+        },
+        "summary": {
+          "ko": "실제 비행 환경과 가상 환경, 컴퓨터 시뮬레이션을 연동해 드론 간 대결을 모의합니다.",
+          "en": "This program connects live flight, virtual environments and computer simulations to model encounters between drones."
+        },
+        "creditType": "coauthor"
+      },
+      {
+        "number": "C-2016-030078",
+        "registered": "2016-12-01",
+        "contributors": [
+          "신석훈",
+          "하선호",
+          "김정호",
+          "김현근",
+          "이은복",
+          "지승도"
+        ],
+        "creditUrl": "https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=C-2016-030078&w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml",
+        "title": {
+          "ko": "드론 기반 재난구조 시뮬레이션 프로그램",
+          "en": "Drone-based disaster rescue simulation"
+        },
+        "summary": {
+          "ko": "재난 현장에서 드론을 활용하는 구조 임무를 가상 환경에서 모의합니다.",
+          "en": "The program simulates rescue missions in which drones assist at a disaster site."
+        },
+        "creditType": "coauthor"
+      }
+    ]
   }
 }
