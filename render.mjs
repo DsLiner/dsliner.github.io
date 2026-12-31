@@ -215,14 +215,22 @@ for (const s of software) {
   checkCredits(s.contributors, s.number);
   const source = new URL(s.creditUrl);
   if (source.protocol !== 'https:' || source.username || source.password) throw Error('Check public credits for ' + s.number);
+  if (s.creditType === 'coauthor' && (source.origin !== 'https://www.cros.or.kr' ||
+      source.searchParams.get('regId') !== s.number || s.contributors.length < 2)) {
+    throw Error('Check co-author registration for ' + s.number);
+  }
 }
 
 function ipLabels(lang) {
-  const {counts, nav, title, patentsOnly} = locales[lang].ip;
+  const t = locales[lang].ip;
+  const {counts, nav, title, patentsOnly} = t;
+  const coauthors = software.every(s => s.creditType === 'coauthor');
   const count = (type, n) => counts[type][n === 1 ? 0 : 1].replace('{n}', String(n));
   const types = patents.map(p => p.grant ? 'grant' : p.decision ? 'decision' : 'publication');
   return {
     nav:software.length ? nav : patentsOnly,
+    work:coauthors ? t.work : t.contributions,
+    softwareNote:coauthors ? t.softwareNote : t.contributionsNote,
     title:software.length ? title : patentsOnly,
     patents:['grant','decision','publication'].filter(type => types.includes(type))
       .map(type => count(type, types.filter(t => t === type).length)).join(' · '),
@@ -265,7 +273,8 @@ function checkIP() {
       if (s.nameChange.date < s.registered) throw Error('Check company name change for ' + s.number);
       validate(both, s.nameChange.name, s.number);
     }
-    validate({title:both, summary:both, owner:both, role:both}, s, s.number);
+    validate({title:both, summary:both}, s, s.number);
+    if (s.creditType !== 'coauthor') validate({owner:both, role:both}, s, s.number);
   }
 }
 
@@ -290,15 +299,22 @@ function renderIP(lang) {
           </div>
         </li>`;
   });
-  const programs = software.map(s => `        <li id="software-${s.number}">
+  const programs = software.map(s => {
+    const authors = s.contributors.map(name => isKim(name) ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name));
+    const credited = s.creditType === 'coauthor';
+    const registry = 'https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=' + s.number +
+      '&w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml';
+    return `        <li id="software-${s.number}">
           ${stamp(t.registered, s.registered, s.number)}
           <div>
-            <h4><a href="https://www.cros.or.kr/psnsys/cmmn/infoPage.do?regId=${s.number}&amp;w2xPath=%2Fui%2Ftwc%2Fcmmn%2FconvenientDtl.xml">${local(s.title)}<span aria-hidden="true"> ↗</span></a></h4>
+            <h4><a href="${escapeHtml(credited ? s.creditUrl : registry)}">${local(s.title)}<span aria-hidden="true"> ↗</span></a></h4>
             <p>${local(s.summary)}</p>
-            <p><strong>${t.role}</strong> · ${local(s.role)} · <a href="${escapeHtml(s.creditUrl)}">${t.creditSource}</a></p>
-            <p class="ip-meta">${t.owner} · ${local(s.owner)}${s.nameChange ? `<br>${t.nameChange} · ${s.nameChange.date} · ${local(s.nameChange.name)}` : ''}</p>
+            ${credited ? `<p class="ip-meta">${t.coauthors} · <span lang="ko">${authors.join(', ')}</span></p>` :
+              `<p><strong>${t.role}</strong> · ${local(s.role)} · <a href="${escapeHtml(s.creditUrl)}">${t.creditSource}</a></p>
+            <p class="ip-meta">${t.owner} · ${local(s.owner)}${s.nameChange ? `<br>${t.nameChange} · ${s.nameChange.date} · ${local(s.nameChange.name)}` : ''}</p>`}
           </div>
-        </li>`);
+        </li>`;
+  });
   return `  <section id="ip" aria-labelledby="ip-title">
     <div class="section-head"><h2 id="ip-title">${labels.title}</h2></div>
     <div class="ip-links">
@@ -314,7 +330,7 @@ ${patentItems.join('\n')}
     </section>${programs.length ? `
     <section id="copyrights" aria-labelledby="copyright-title">
       <h3 id="copyright-title">${t.software}</h3>
-      <p>${t.softwareNote} <a class="registry" href="https://www.cros.or.kr/">${t.register}<span aria-hidden="true"> ↗</span></a></p>
+      <p>${labels.softwareNote} <a class="registry" href="https://www.cros.or.kr/">${t.register}<span aria-hidden="true"> ↗</span></a></p>
       <ul>
 ${programs.join('\n')}
       </ul>
@@ -693,7 +709,7 @@ ${r.research}
 ## [${labels.title}](${site}#ip)
 
 - **${t.ip.heading}** · [${labels.patents}](${site}#patents)${software.length ? `
-- **${t.ip.work}** · [${labels.software}](${site}#copyrights)` : ''}
+- **${labels.work}** · [${labels.software}](${site}#copyrights)` : ''}
 
 ## ${r.guide}
 
