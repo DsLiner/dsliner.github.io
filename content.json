@@ -316,7 +316,15 @@
         "summary": {
           "ko": "기본 시나리오에서 환경과 양측 전술을 분리합니다. 한쪽의 전술을 고정하고 상대 전술의 조합을 진화학습으로 탐색해 시뮬레이션 시나리오를 만듭니다.",
           "en": "The generator separates environmental conditions from each side’s tactics. It fixes one side’s tactics and uses evolutionary learning to explore variations for the opposing force."
-        }
+        },
+        "inventors": [
+          "박범준",
+          "김현근",
+          "김장현",
+          "김진원",
+          "김재우",
+          "지승도"
+        ]
       },
       {
         "application": "10-2025-0058961",
@@ -334,7 +342,18 @@
         "summary": {
           "ko": "입력 언어를 바탕으로 답변에 쓸 언어를 정합니다. 언어 모델이 다음 토큰을 고를 때 다른 언어의 후보를 가려 한 답변에 여러 언어가 섞이는 현상을 줄입니다.",
           "en": "The model uses the input language to decide which languages to allow in its reply. It masks tokens from other languages at each generation step to reduce unintended language switching."
-        }
+        },
+        "inventors": [
+          "고석태",
+          "명대우",
+          "강병석",
+          "이강산",
+          "김현근",
+          "김준철",
+          "오효근",
+          "임성준",
+          "황승현"
+        ]
       },
       {
         "application": "10-2019-0108607",
@@ -352,7 +371,16 @@
         "summary": {
           "ko": "목소리에 담긴 감정과 말의 문맥에서 드러나는 감정을 따로 분석합니다. 신경망이 두 결과를 종합해 화자의 감정을 추정합니다.",
           "en": "One model analyzes vocal cues while a sentiment lexicon helps interpret the words in context. A neural network combines both signals to estimate the speaker’s emotional state."
-        }
+        },
+        "inventors": [
+          "지승도",
+          "김훈",
+          "서원진",
+          "이선정",
+          "조정래",
+          "강정석",
+          "김현근"
+        ]
       },
       {
         "application": "10-2017-0179750",
@@ -370,7 +398,15 @@
         "summary": {
           "ko": "무인 시스템이 기체 상태와 주변 환경을 살펴 목표를 달성할 수 있는지 판단합니다. 여건이 달라지면 목표와 작업을 조정하고 이동 경로와 센서 운용을 계획합니다.",
           "en": "Agents assess whether the current goal is feasible given the vehicle’s condition and surroundings. They can revise the goal, assign tasks and plan where to move and how to use the sensors."
-        }
+        },
+        "inventors": [
+          "신석훈",
+          "이은복",
+          "김정호",
+          "하선호",
+          "김현근",
+          "지승도"
+        ]
       },
       {
         "application": "10-2017-0181326",
@@ -388,7 +424,11 @@
         "summary": {
           "ko": "여러 에이전트가 사용자의 말과 감정, 대화에 따라 달라지는 AI의 감정 상태를 분석합니다. 그 결과에 따라 대화 목적을 유지하거나 조정하고 답변을 만듭니다.",
           "en": "Agents interpret the user’s words and emotions and track the AI’s own changing emotional state. They decide whether to keep or revise the conversational goal before composing a reply."
-        }
+        },
+        "inventors": [
+          "김현근",
+          "지승도"
+        ]
       },
       {
         "application": "10-2017-0117665",
@@ -406,7 +446,13 @@
         "summary": {
           "ko": "드론의 임무와 상태, 주변 물체를 파악하는 일을 여러 에이전트가 나눠 맡습니다. 계획 에이전트가 비행 방향을 정하면 행동 에이전트가 군집 비행 규칙에 따라 드론을 제어합니다.",
           "en": "Agents assess the drone’s mission, its state and nearby objects. A planning agent selects a direction and an action agent applies flocking rules to control the flight."
-        }
+        },
+        "inventors": [
+          "하선호",
+          "강정석",
+          "김현근",
+          "지승도"
+        ]
       },
       {
         "application": "10-2015-0126061",
@@ -428,64 +474,18 @@
         "family": [
           "WO2017043687A1",
           "US20170069218A1"
+        ],
+        "inventors": [
+          "신석훈",
+          "이은복",
+          "박강문",
+          "김정호",
+          "하선호",
+          "김현근",
+          "지승도"
         ]
       }
     ],
-    "software": [
-      {
-        "number": "C-2024-054430",
-        "registered": "2024-12-23",
-        "owner": {
-          "ko": "㈜마인즈앤컴퍼니",
-          "en": "Minds and Company"
-        },
-        "title": {
-          "ko": "텍스트 이미지 복합 검색엔진",
-          "en": "Text and image search engine"
-        },
-        "summary": {
-          "ko": "글이나 이미지를 입력하면 의미가 가까운 문서와 이미지를 찾습니다. 두 종류의 데이터를 벡터로 표현해 서로 비교합니다.",
-          "en": "The engine represents text and images as vectors so a query in either format can retrieve related documents and images."
-        },
-        "role": {
-          "ko": "텍스트·이미지 양방향 검색 모델 개발 참여 및 과제 성과 보고",
-          "en": "Contributed to the cross-modal retrieval model and reported project results"
-        },
-        "nameChange": {
-          "date": "2025-06-02",
-          "name": {
-            "ko": "㈜제논",
-            "en": "GenON Inc."
-          }
-        }
-      },
-      {
-        "number": "C-2024-045444",
-        "registered": "2024-11-20",
-        "owner": {
-          "ko": "㈜마인즈앤컴퍼니",
-          "en": "Minds and Company"
-        },
-        "title": {
-          "ko": "GenOS v1.0 (제노스 v1.0)",
-          "en": "GenOS v1.0"
-        },
-        "summary": {
-          "ko": "기업 내부 문서에서 질문과 관련된 내용을 검색하고, 이를 근거로 생성형 AI가 답변을 작성하는 플랫폼입니다.",
-          "en": "An enterprise AI platform that retrieves relevant passages from internal documents and uses them to generate answers."
-        },
-        "role": {
-          "ko": "연구개발 과제 성과 보고 및 저작권 등록 증빙 제출",
-          "en": "Reported R&D results and submitted copyright registration documentation"
-        },
-        "nameChange": {
-          "date": "2025-06-02",
-          "name": {
-            "ko": "㈜제논",
-            "en": "GenON Inc."
-          }
-        }
-      }
-    ]
+    "software": []
   }
 }
