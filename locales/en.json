@@ -8,7 +8,7 @@
   "publications": "Publications",
   "bio": "I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.",
   "profileTitle": "Hyun-geun Kim, Ph.D. | AI Agents, Reinforcement Learning & Open Source",
-  "description": "Explore Hyun-geun Kim’s research on AI agents, reinforcement learning and simulation. Read publications, browse open-source projects and follow AI Research Briefing and DiskCargo.",
+  "description": "Explore Hyun-geun Kim’s work on AI agents, reinforcement learning and simulation, including publications, patents, software contributions, AI Research Briefing and DiskCargo.",
   "profileCard": "Hyun-geun Kim, Ph.D. · AI agents, reinforcement learning and open source",
   "researchAreas": "AI agents · Reinforcement learning · Open source",
   "rssLabel": "Publications RSS",
@@ -181,5 +181,44 @@
     "engine": "NTFS engine source code",
     "other": "Other DsLiner projects",
     "trademarks": "Android is a trademark of Google LLC. BitLocker, NTFS and Windows are trademarks of the Microsoft group of companies. Samsung DeX is a trademark of Samsung Electronics. Other names may be trademarks of their owners. DiskCargo is not affiliated with or endorsed by any of these companies."
+  },
+  "ip": {
+    "nav": "Patents & copyright",
+    "title": "Patents and software copyrights",
+    "patents": "Korean patents",
+    "software": "Software copyrights from research projects",
+    "patentNote": "I am a co-inventor on these Korean patent applications. The dates show the grant, decision or publication on record. Related international filings are grouped by invention.",
+    "softwareNote": "I worked on the research project behind these programs. Each entry lists the company that held the copyright at registration and my contribution.",
+    "grant": "Granted",
+    "decision": "Decision to grant",
+    "publication": "Published application",
+    "registered": "Registered",
+    "filed": "Filed",
+    "published": "Published",
+    "applicant": "Applicant",
+    "family": "Related publications abroad",
+    "role": "My role",
+    "owner": "Copyright holder at registration",
+    "register": "Korean copyright registry",
+    "heading": "Co-inventor",
+    "work": "Research project contributions",
+    "counts": {
+      "grant": [
+        "{n} Korean patent granted",
+        "{n} Korean patents granted"
+      ],
+      "decision": [
+        "{n} decision to grant",
+        "{n} decisions to grant"
+      ],
+      "publication": [
+        "{n} published application",
+        "{n} published applications"
+      ],
+      "software": [
+        "{n} software copyright registration",
+        "{n} software copyright registrations"
+      ]
+    }
   }
 }

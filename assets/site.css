@@ -165,3 +165,34 @@ main+#analytics-choice{margin:32px 0 0}
   .reading-paths{margin-top:18px;padding:16px}
   .reading-paths li a{padding:8px 12px;font-size:.9rem}
 }
+
+/* Patents and project software use independent anchors and stay visible under paper filters. */
+#ip{margin-top:clamp(44px,6vw,72px)}
+.ip-links{display:flex;flex-wrap:wrap;gap:10px}
+.ip-links a{padding:7px 14px;color:var(--link);background:var(--tint);border-radius:18px;font-size:.9375rem;font-weight:600;text-decoration:none}
+#ip section{margin-top:32px}
+#ip h3{margin:0;font-size:1.375rem;line-height:1.35;letter-spacing:-.02em}
+#ip p{margin:6px 0 0;text-wrap:pretty}
+#ip section>p,#ip .ip-meta,.ip-stamp{color:var(--soft);font-size:.9375rem}
+#ip ul{list-style:none;padding:0;margin:16px 0 0}
+#ip li{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:20px;scroll-margin-top:16px;break-inside:avoid}
+.ip-stamp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-variant-numeric:tabular-nums}
+.ip-stamp span,#ip strong{color:var(--link);font-weight:700}
+.ip-stamp bdi{white-space:nowrap}
+#ip h4{margin:0;font-size:1.15rem;line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
+#ip h4 a{color:inherit;text-decoration:none}
+#ip a:hover,#ip a:focus-visible{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+#ip .ip-meta{margin-top:10px}
+#ip .registry,#ip .ip-meta a,#ip h4 span{color:var(--link)}
+.ip-short{display:none}
+@media(max-width:700px){
+  #ip li{grid-template-columns:minmax(0,1fr);padding:18px 0;gap:10px}
+  .ip-stamp{flex-direction:row;flex-wrap:wrap;gap:2px 12px;font-size:.875rem}
+  #ip h4{font-size:1.0625rem}
+  #ip h3{font-size:1.2rem}
+}
+@media(max-width:460px){
+  html[lang=en] .ip-long{display:none}
+  html[lang=en] .ip-short{display:inline}
+  .ip-links a{font-size:.875rem}
+}

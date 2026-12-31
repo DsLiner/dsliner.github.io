@@ -6,7 +6,7 @@
 
 I’m Hyun-geun Kim (DsLiner). I research AI agents and build software for everyday tasks.
 
-[Website](https://dsliner.github.io/) · [Projects](https://dsliner.github.io/#projects) · [Publications](https://dsliner.github.io/#publications) · [@DsLiner](https://github.com/DsLiner)
+[Website](https://dsliner.github.io/) · [Projects](https://dsliner.github.io/#projects) · [Publications](https://dsliner.github.io/#publications) · [Patents & copyright](https://dsliner.github.io/#ip) · [@DsLiner](https://github.com/DsLiner)
 
 ## Projects
 
@@ -27,6 +27,11 @@ A file manager for your phone, NTFS drives and NAS. It saves files to NTFS drive
 Browse articles, conference papers, posters, and theses by year or filter by publication type. Each record links to the paper or its publication details.
 
 [Ph.D. · Korea Aerospace University (2024)](https://kau.dcollection.net/srch/srchDetail/200000746083) · [ORCID](https://orcid.org/0000-0002-9688-3199) · [Google Scholar](https://scholar.google.com/citations?user=rq7bsrAAAAAJ&hl=en)
+
+## [Patents and software copyrights](https://dsliner.github.io/#ip)
+
+- **Co-inventor** · [6 Korean patents granted · 1 decision to grant](https://dsliner.github.io/#patents)
+- **Research project contributions** · [2 software copyright registrations](https://dsliner.github.io/#copyrights)
 
 ## Maintaining this site
 

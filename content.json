@@ -296,5 +296,182 @@
       "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07067984",
       "source": "DBpia"
     }
-  ]
+  ],
+  "intellectualProperty": {
+    "patents": [
+      {
+        "application": "10-2024-0060995",
+        "filed": "2024-05-09",
+        "publication": "10-2025-0079839",
+        "published": "2025-06-04",
+        "decision": "2026-09-29",
+        "applicant": {
+          "ko": "(주)아레스",
+          "en": "ARES Co., Ltd."
+        },
+        "title": {
+          "ko": "해군분석모델용 인공지능 가상군을 위한 시나리오 생성 모델 설계 방법 및 이를 위한 시스템",
+          "en": "Designing a scenario generator for AI computer-generated forces in a naval analysis model"
+        },
+        "summary": {
+          "ko": "기본 시나리오에서 환경과 양측 전술을 분리합니다. 한쪽의 전술을 고정하고 상대 전술의 조합을 진화학습으로 탐색해 시뮬레이션 시나리오를 만듭니다.",
+          "en": "The generator separates environmental conditions from each side’s tactics. It fixes one side’s tactics and uses evolutionary learning to explore variations for the opposing force."
+        }
+      },
+      {
+        "application": "10-2025-0058961",
+        "filed": "2025-05-07",
+        "grant": "10-2944016",
+        "registered": "2026-03-23",
+        "applicant": {
+          "ko": "주식회사 제논",
+          "en": "GenON Inc."
+        },
+        "title": {
+          "ko": "마스킹 기반 자연어 생성 장치 및 그 장치의 구동방법",
+          "en": "Masking-based natural language generation apparatus and operating method"
+        },
+        "summary": {
+          "ko": "입력 언어를 바탕으로 답변에 쓸 언어를 정합니다. 언어 모델이 다음 토큰을 고를 때 다른 언어의 후보를 가려 한 답변에 여러 언어가 섞이는 현상을 줄입니다.",
+          "en": "The model uses the input language to decide which languages to allow in its reply. It masks tokens from other languages at each generation step to reduce unintended language switching."
+        }
+      },
+      {
+        "application": "10-2019-0108607",
+        "filed": "2019-09-03",
+        "grant": "10-2299455",
+        "registered": "2021-09-01",
+        "applicant": {
+          "ko": "한국항공대학교산학협력단",
+          "en": "Korea Aerospace University Industry–Academic Cooperation Foundation"
+        },
+        "title": {
+          "ko": "신경망 기반 감정 분석 방법 및 장치, 및 그에 기반한 감정 치료 장치",
+          "en": "Neural network method and device for emotion analysis and an associated therapeutic device"
+        },
+        "summary": {
+          "ko": "목소리에 담긴 감정과 말의 문맥에서 드러나는 감정을 따로 분석합니다. 신경망이 두 결과를 종합해 화자의 감정을 추정합니다.",
+          "en": "One model analyzes vocal cues while a sentiment lexicon helps interpret the words in context. A neural network combines both signals to estimate the speaker’s emotional state."
+        }
+      },
+      {
+        "application": "10-2017-0179750",
+        "filed": "2017-12-26",
+        "grant": "10-2070110",
+        "registered": "2020-01-20",
+        "applicant": {
+          "ko": "한국항공대학교산학협력단",
+          "en": "Korea Aerospace University Industry–Academic Cooperation Foundation"
+        },
+        "title": {
+          "ko": "자율 무인 시스템을 위한 지능 에이전트 시스템",
+          "en": "Intelligent agent system for autonomous unmanned systems"
+        },
+        "summary": {
+          "ko": "무인 시스템이 기체 상태와 주변 환경을 살펴 목표를 달성할 수 있는지 판단합니다. 여건이 달라지면 목표와 작업을 조정하고 이동 경로와 센서 운용을 계획합니다.",
+          "en": "Agents assess whether the current goal is feasible given the vehicle’s condition and surroundings. They can revise the goal, assign tasks and plan where to move and how to use the sensors."
+        }
+      },
+      {
+        "application": "10-2017-0181326",
+        "filed": "2017-12-27",
+        "grant": "10-2051384",
+        "registered": "2019-11-27",
+        "applicant": {
+          "ko": "한국항공대학교산학협력단",
+          "en": "Korea Aerospace University Industry–Academic Cooperation Foundation"
+        },
+        "title": {
+          "ko": "대화형 인공지능을 위한 다중 에이전트 시스템",
+          "en": "Multi-agent system for conversational AI"
+        },
+        "summary": {
+          "ko": "여러 에이전트가 사용자의 말과 감정, 대화에 따라 달라지는 AI의 감정 상태를 분석합니다. 그 결과에 따라 대화 목적을 유지하거나 조정하고 답변을 만듭니다.",
+          "en": "Agents interpret the user’s words and emotions and track the AI’s own changing emotional state. They decide whether to keep or revise the conversational goal before composing a reply."
+        }
+      },
+      {
+        "application": "10-2017-0117665",
+        "filed": "2017-09-14",
+        "grant": "10-1946429",
+        "registered": "2019-01-31",
+        "applicant": {
+          "ko": "한국항공대학교산학협력단",
+          "en": "Korea Aerospace University Industry–Academic Cooperation Foundation"
+        },
+        "title": {
+          "ko": "다중 에이전트 구조를 이용하는 임무형 플로킹 알고리즘에 의한 드론 비행 제어 시스템 및 방법",
+          "en": "Drone flight control using a multi-agent architecture and mission-based flocking"
+        },
+        "summary": {
+          "ko": "드론의 임무와 상태, 주변 물체를 파악하는 일을 여러 에이전트가 나눠 맡습니다. 계획 에이전트가 비행 방향을 정하면 행동 에이전트가 군집 비행 규칙에 따라 드론을 제어합니다.",
+          "en": "Agents assess the drone’s mission, its state and nearby objects. A planning agent selects a direction and an action agent applies flocking rules to control the flight."
+        }
+      },
+      {
+        "application": "10-2015-0126061",
+        "filed": "2015-09-07",
+        "grant": "10-1797208",
+        "registered": "2017-11-07",
+        "applicant": {
+          "ko": "한국항공대학교산학협력단",
+          "en": "Korea Aerospace University Industry–Academic Cooperation Foundation"
+        },
+        "title": {
+          "ko": "L-V-C 운용 시스템, 이를 이용한 무인기 훈련/실험 방법",
+          "en": "L-V-C operating system and method for unmanned aircraft training and testing"
+        },
+        "summary": {
+          "ko": "실제 무인기, 조종 시뮬레이터, 컴퓨터가 모의하는 가상 개체가 서로 상태 정보를 주고받습니다. 실기체와 가상 기체를 같은 훈련이나 실험에 투입할 수 있습니다.",
+          "en": "The system shares state information across live aircraft, virtual simulators and computer-generated entities. Real and simulated aircraft can take part in the same training exercise or experiment."
+        },
+        "family": [
+          "WO2017043687A1",
+          "US20170069218A1"
+        ]
+      }
+    ],
+    "software": [
+      {
+        "number": "C-2024-054430",
+        "registered": "2024-12-23",
+        "owner": {
+          "ko": "㈜마인즈앤컴퍼니",
+          "en": "Minds and Company"
+        },
+        "title": {
+          "ko": "텍스트 이미지 복합 검색엔진",
+          "en": "Text and image search engine"
+        },
+        "summary": {
+          "ko": "글이나 이미지를 입력하면 의미가 가까운 문서와 이미지를 찾습니다. 두 종류의 데이터를 벡터로 표현해 서로 비교합니다.",
+          "en": "The engine represents text and images as vectors so a query in either format can retrieve related documents and images."
+        },
+        "role": {
+          "ko": "텍스트·이미지 양방향 검색 모델 개발 참여 및 과제 성과 보고",
+          "en": "Contributed to the cross-modal retrieval model and reported project results"
+        }
+      },
+      {
+        "number": "C-2024-045444",
+        "registered": "2024-11-20",
+        "owner": {
+          "ko": "㈜마인즈앤컴퍼니",
+          "en": "Minds and Company"
+        },
+        "title": {
+          "ko": "GenOS v1.0(제노스 v1.0)",
+          "en": "GenOS v1.0"
+        },
+        "summary": {
+          "ko": "기업 내부 문서에서 질문과 관련된 내용을 검색하고, 이를 근거로 생성형 AI가 답변을 작성하는 플랫폼입니다.",
+          "en": "An enterprise AI platform that retrieves relevant passages from internal documents and uses them to generate answers."
+        },
+        "role": {
+          "ko": "연구개발 과제 성과 보고 및 저작권 등록 증빙 제출",
+          "en": "Reported R&D results and submitted copyright registration documentation"
+        }
+      }
+    ]
+  }
 }
