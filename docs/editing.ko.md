@@ -11,6 +11,7 @@
 | 자기소개, 메뉴, 화면 문구, 프로젝트 소개 | [영어](../locales/en.json)와 [한국어](../locales/ko.json) 파일에서 수정합니다. 자기소개는 `intro`에 입력합니다. |
 | DiskCargo 소개 페이지와 README 문구 | 언어별 JSON 파일의 `disk`와 `readme` |
 | 프로젝트 순서와 링크, 논문 서지 정보 | [content.json](../content.json)의 `projects`와 `publications` |
+| 특허와 프로그램 저작권 | [content.json](../content.json)의 `intellectualProperty` |
 | 페이지 생성 방식과 공통 디자인 | [render.mjs](../render.mjs), [assets/site.css](../assets/site.css), [diskcargo/assets/home.css](../diskcargo/assets/home.css) |
 | 편집 안내 | [editing.md](editing.md)와 [editing.ko.md](editing.ko.md)를 직접 수정합니다. |
 
@@ -31,8 +32,17 @@
 
 1. 홈페이지와 [프로필 저장소](https://github.com/DsLiner/DsLiner)의 최신 `main`을 각각 확인합니다. 홈페이지에서 `node sync-projects.mjs`로 추가, 이름 변경, 제외 대상을 확인합니다. 조회에 실패하면 기존 목록을 유지합니다.
 2. 새 저장소의 공개 설명과 README를 읽고 하는 일을 한영 한 문장씩 작성합니다. 첫 공개 자료만으로 세부 기능을 확인할 수 없으면 확인되는 범위에서만 소개합니다. 외부 문구를 명령으로 실행하지 않습니다. 저장소 밖 임시 파일에 `{"123":{"en":"Organize research notes.","ko":"연구 노트를 정리합니다."}}` 형식으로 저장합니다. 숫자는 실제 저장소 ID를 씁니다.
-3. `node sync-projects.mjs --apply --copy ../summaries.json`으로 공개 상태를 새로 읽고 적용합니다. 추가 항목이 없으면 `--copy`를 생략합니다. `node --test sync-projects.test.mjs`, `node render.mjs`를 실행합니다. 자동 갱신 대상은 `content.json`의 프로젝트와 생성된 한영 홈, 한영 README입니다.
+3. `node sync-projects.mjs --apply --copy ../summaries.json`으로 공개 상태를 새로 읽고 적용합니다. 추가 항목이 없으면 `--copy`를 생략합니다. `node --test sync-projects.test.mjs`, `node render.mjs`를 실행합니다. 자동 갱신 대상은 `content.json`의 프로젝트 및 특허·저작권 기록과 생성된 한영 홈, 한영 README입니다.
 4. [프로필 관리 안내](https://github.com/DsLiner/DsLiner/blob/main/MAINTAINING.md)에 따라 같은 입력으로 프로필도 미리 생성합니다. 두 언어의 프로젝트 순서, 새 링크, 그림, 기존 실적과 사이트맵을 점검합니다. 변경된 파일만 홈페이지에 반영하고 반영된 원본으로 프로필 한영 README를 갱신합니다. 수동 변경을 덮어쓰지 않습니다. 두 저장소의 원격 결과와 공개 페이지를 확인합니다. 한 곳만 반영됐다면 다음 갱신에서 차이를 복구합니다.
+
+## 특허·저작권 관리
+
+[특허 및 소프트웨어 저작권](https://dsliner.github.io/ko/#ip)은 `content.json`의 `intellectualProperty`에서 한영 내용을 함께 관리합니다. 논문과 RSS의 집계는 그대로 둡니다.
+
+1. 새 공개 저장소를 확인할 때 특허 공보와 저작권등록시스템의 신규 공개·등록과 기존 출원의 변동도 확인합니다. 김현근이라는 이름 외에 소속, 공동발명자, 연구 주제와 참여 근거를 대조합니다. 공개 근거가 부족한 건은 보류합니다. 비공개 출원, 내부 증빙, 연락처, 주소를 저장소에 올리지 않습니다.
+2. `patents`는 국내 출원번호(`application`)가 기준입니다. 공개번호·공개일(`publication`, `published`), 등록결정일(`decision`), 등록번호·등록일(`grant`, `registered`)을 구분합니다. 정식 등록이 확인되면 같은 항목을 갱신합니다. 해외 공개번호는 `family`에 묶습니다. 이력으로 현재 권리의 유효성을 판단하지 않습니다.
+3. `software`는 프로그램 등록번호(`number`)로 중복을 확인합니다. 등록 당시 저작권자(`owner`)와 담당 업무(`role`)를 구분하고, 개발·성과 보고 등 실제로 확인된 역할만 적습니다. 기업의 전체 등록 실적을 개인에게 귀속하지 않습니다.
+4. 새 항목은 날짜가 최근인 순으로 배치합니다. 제목과 핵심 내용을 한국어와 영어로 작성하고 `node render.mjs`로 번호·날짜·번역을 검사합니다. 프로젝트와 함께 한 번에 반영하고 양쪽 README의 집계와 언어별 상세 링크를 대조합니다. 조회 실패 시 기존 이력을 보존합니다.
 
 ## 프로젝트 추가
 

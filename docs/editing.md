@@ -10,6 +10,7 @@ The site and [GitHub profile](https://github.com/DsLiner) share the projects and
 | --- | --- |
 | Profile, navigation, labels and project copy | [English](../locales/en.json) and [Korean](../locales/ko.json) · edit `intro` for the profile |
 | DiskCargo page and README copy | The `disk` and `readme` sections of each locale file |
+| Patents and software copyrights | `intellectualProperty` in [content.json](../content.json) |
 | Project order, destinations and bibliography | `projects` and `publications` in [content.json](../content.json) |
 | Page generation and shared layout | [render.mjs](../render.mjs), [assets/site.css](../assets/site.css) and [diskcargo/assets/home.css](../diskcargo/assets/home.css) |
 | These guides | Edit [editing.md](editing.md) and [editing.ko.md](editing.ko.md) by hand |
@@ -32,7 +33,16 @@ Curated cards stay first. Managed entries use a stable `githubId`, bilingual tex
 1. Check the latest homepage and [profile](https://github.com/DsLiner/DsLiner) main branches. Preview changes with `node sync-projects.mjs`. Preserve the current list on errors.
 2. For each addition, use the public description and README as source material for a short factual description in each language. Keep the temporary JSON outside the repository. Use the actual ID in place of the example in `{"123":{"en":"Organize research notes.","ko":"연구 노트를 정리합니다."}}`.
 3. Run `node sync-projects.mjs --apply --copy ../summaries.json` to refresh and apply. Omit `--copy` when there are no additions. Run `node --test sync-projects.test.mjs` and `node render.mjs`.
-4. Preview both [profile READMEs](https://github.com/DsLiner/DsLiner/blob/main/MAINTAINING.md) from the same data. Check order, links, images, publications and sitemaps. Publish only changed project data, localized homepage HTML and READMEs. Then update the profile READMEs from the published homepage data. Respect manual edits, verify both public versions and reconcile any incomplete updates on the next run.
+4. Preview both [profile READMEs](https://github.com/DsLiner/DsLiner/blob/main/MAINTAINING.md) from the same data. Check order, links, images, publications and sitemaps. Publish only changed project and intellectual property records, localized homepage HTML and READMEs. Then update the profile READMEs from the published homepage data. Respect manual edits, verify both public versions and reconcile any incomplete updates on the next run.
+
+## Maintain patents and software copyrights
+
+Edit both languages under `intellectualProperty` in [content.json](../content.json). Keep [these records](https://dsliner.github.io/#ip) separate from paper counts and publication feeds.
+
+1. During project sync, check public patent documents and the Korean copyright registry for new records and changes. Match the name with affiliation, co-inventors, subject and documented contributions. Hold unverified entries. Keep unpublished filings, internal evidence, contact details and addresses out of the repository.
+2. Key `patents` by Korean application number (`application`). Distinguish publication (`publication`, `published`), a decision to grant (`decision`) and registration (`grant`, `registered`). Update the same item when a grant is confirmed. Group overseas publications in `family`. These events do not establish current validity.
+3. Deduplicate `software` by registration `number`. Record the copyright holder at registration (`owner`) separately from the documented contribution (`role`), including any development or project reporting work.
+4. Order entries by most recent event. Write the title and technical summary in both languages. Run `node render.mjs` to check identifiers, dates and translations. Publish with project changes and verify the counts and localized links in both repositories. Preserve existing records if a lookup fails.
 
 ## Add a project
 
